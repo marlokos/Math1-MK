@@ -423,7 +423,9 @@ const baseURL=()=>location.href.split(/[?#]/)[0];
 const cleanName=s=>String(s||'').replace(/[^\p{L}\p{M}' .-]/gu,'').replace(/\s+/g,' ').trim().slice(0,14);
 const TITLE=`<h1>Regression <span>Jeopardy!</span></h1>`;
 const PRACTICE=`<p class="err" style="font-weight:400"><b>Practice mode.</b> Firebase isn’t set up in this file yet, so the game only syncs between tabs in this one browser.</p>`;
-function pickDD(){const c=Math.floor(Math.random()*5),r=2+Math.floor(Math.random()*3);return c+'-'+r;}
+const DD_COUNT=3;
+function pickDD(){const cols=[0,1,2,3,4].sort(()=>Math.random()-.5).slice(0,DD_COUNT);return cols.map(c=>c+'-'+(2+Math.floor(Math.random()*3)));}
+const isDD=k=>Array.isArray(H.dd)?H.dd.includes(k):k===H.dd;
 function clueData(k){if(k==='final')return{c:{name:FINAL.cat},clue:FINAL,v:null};const [c,r]=k.split('-').map(Number);return{c:CATS[c],clue:CATS[c].clues[r],v:VALUES[r]};}
 const $app=document.getElementById('app'),$over=document.getElementById('over'),$pan=document.getElementById('pan'),$top=document.getElementById('top3');
 
@@ -441,7 +443,7 @@ const ranked=()=>pids().map(cid=>({cid,name:H.players[cid].name,s:score(cid)})).
 const rankOf=cid=>{const s=score(cid);return 1+pids().filter(c=>score(c)>s).length;};
 const pname=cid=>H.players[cid]?H.players[cid].name:'(left)';
 const isOn=cid=>!!(H.players[cid]&&H.players[cid].on);
-const isWagerClue=k=>k==='final'||k===H.dd;
+const isWagerClue=k=>k==='final'||isDD(k);
 const preScore=(cid,k)=>H.log.reduce((a,e)=>a+(e.cid===cid&&e.k!==k?e.d:0),0);
 const maxWager=(cid,k)=>k==='final'?Math.max(preScore(cid,k),0):Math.max(preScore(cid,k),500);
 function watch(key,path,cb){if(unsubs[key])unsubs[key]();unsubs[key]=path?DB.on(path,cb):null;}
@@ -455,7 +457,7 @@ async function hostInit(){
   H=LS.get(HKEY);
   try{
     if(!H||!H.code||!H.players){H=blankH(await freeCode());}
-    if(!H.shown)H.shown={};if(!H.rev)H.rev={};
+    if(!H.shown)H.shown={};if(!H.rev)H.rev={};if(!Array.isArray(H.dd)){const old=H.dd;H.dd=pickDD();if(old&&!H.dd.includes(old))H.dd[0]=old;}
     await openSession();
   }catch(e){
     $app.innerHTML=`<header>${TITLE}</header><p class="err">Could not reach Firebase. Check the config in this file and your database rules, then reload.</p>`;return;
@@ -498,7 +500,7 @@ function publish(){
     const {c,v}=clueData(k);
     Object.assign(st,{cur:k,stage:H.stage,locked:!!H.locked,cat:k==='final'?FINAL.cat:c.name,opts:MC[k].o});
     if(v)st.val=v;
-    if(k==='final')st.kind='Final Jeopardy';else if(k===H.dd)st.kind='Daily Double';
+    if(k==='final')st.kind='Final Jeopardy';else if(isDD(k))st.kind='Daily Double';
     if(H.stage==='wager'){st.maxw={};pids().forEach(cid=>st.maxw[cid]=maxWager(cid,k));}
     if(H.stage==='clue'&&isWagerClue(k)){st.wg={};pids().forEach(cid=>st.wg[cid]=+(H.wag[k]||{})[cid]||0);}
     if(H.stage==='reveal'){st.right=MC[k].c;st.res={};H.log.filter(x=>x.k===k).forEach(x=>st.res[x.cid]=x.d);}
@@ -551,7 +553,7 @@ function renderBoard(){
    <div class="board" role="grid">`;
   CATS.forEach(c=>h+=`<div class="cat" role="columnheader">${c.name}</div>`);
   VALUES.forEach((v,r)=>CATS.forEach((c,ci)=>{const k=ci+'-'+r,u=H.used[k];h+=`<button class="tile${u?' used':''}" data-clue="${k}" aria-label="${c.name} for ${v}${u?', already played':''}">${u?'✓':v}</button>`;}));
-  h+=`</div><p class="note">${usedN} of 25 clues played. Everyone answers every clue on their device. One tile hides a Daily Double.</p>`;
+  h+=`</div><p class="note">${usedN} of 25 clues played. Everyone answers every clue on their device. Three tiles hide Daily Doubles.</p>`;
   $app.innerHTML=h;
 }
 function renderTop(){
@@ -574,12 +576,12 @@ function renderClue(){
   if($over.hidden)return;
   if(H.phase==='over'&&!H.cur)return renderOver();
   const k=H.cur;if(!k)return;
-  const {c,clue,v}=clueData(k),isDD=k===H.dd,isFin=k==='final',ps=pids(),m=MC[k];
-  let h=`<div class="card"><div class="chead"><span class="cname">${esc(c.name)}${isDD?' · Daily Double':''}${isFin?' · Final Jeopardy':''}</span>${v?`<span class="val">${v}</span>`:''}<button class="btn dark" data-act="close">Back to board</button></div>`;
+  const {c,clue,v}=clueData(k),isDDk=isDD(k),isFin=k==='final',ps=pids(),m=MC[k];
+  let h=`<div class="card"><div class="chead"><span class="cname">${esc(c.name)}${isDDk?' · Daily Double':''}${isFin?' · Final Jeopardy':''}</span>${v?`<span class="val">${v}</span>`:''}<button class="btn dark" data-act="close">Back to board</button></div>`;
   if(H.stage==='wager'){
     const wag=H.wag[k]||{},inN=ps.filter(cid=>wag[cid]!=null).length;
     h+=`<p class="dd"${isFin?' style="color:var(--blue-ink)"':''}>${isFin?'Final Jeopardy':'Daily Double!'}</p><div class="wager"><p class="clue" style="max-width:none;text-align:center">Category: <b>${esc(c.name)}</b></p>
-     <p class="note" style="font-size:1.15rem">${isDD?'Everyone plays this one! On your device, wager from 0 up to your score, or up to 500 if your score is lower.':'On your device, wager from 0 up to your score. If your score is 0 or less, you can only wager 0.'} A right answer wins your wager; a wrong answer loses it.</p>
+     <p class="note" style="font-size:1.15rem">${isDDk?'Everyone plays this one! On your device, wager from 0 up to your score, or up to 500 if your score is lower.':'On your device, wager from 0 up to your score. If your score is 0 or less, you can only wager 0.'} A right answer wins your wager; a wrong answer loses it.</p>
      <p class="count">${inN} of ${ps.length} wagers in</p>${chipsFor(wag)}
      <button class="btn" data-act="showclue">Show the clue</button><p class="note">Anyone who hasn’t wagered when you show the clue plays for 0.</p></div></div>`;
     $over.innerHTML=h;return;
