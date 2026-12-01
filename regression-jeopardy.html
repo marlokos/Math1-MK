@@ -294,7 +294,7 @@ const VALUES=[100,200,300,400,500];
 const CATS=[
 {name:'Correlation',clues:[
  {q:'Describe the correlation between height and arm span.',fig:()=>plot({xlo:56,xhi:74,xstep:2,ylo:54,yhi:76,ystep:2,pts:Z([58,60,61,62,63,64,65,66,67,68,70,72],[57,61,60,63,62,65,64,67,66,69,70,73]),xl:'Height (inches)',yl:'Arm span (inches)',alt:'Scatter plot: points rise steadily from lower left to upper right in a tight band'}),a:'Strong positive correlation',w:'The points go up from left to right and stay close to a line. Taller people tend to have longer arm spans.'},
- {q:'Describe the correlation between the outside temperature and cups of hot chocolate sold at a stand.',fig:()=>plot({xlo:15,xhi:70,xstep:5,ylo:30,yhi:90,ystep:10,pts:Z([20,25,30,35,40,45,50,55,60,65],[86,85,73,74,62,64,49,52,38,37]),xl:'Outside temperature (°F)',yl:'Cups of hot chocolate sold',alt:'Scatter plot: points fall steadily from upper left to lower right in a tight band'}),a:'Strong negative correlation',w:'As temperature goes up, sales go down, and the points stay close to a line.'},
+ {q:'Describe the correlation between the outside temperature and cups of iced tea sold at a stand.',fig:()=>plot({xlo:45,xhi:100,xstep:5,ylo:10,yhi:70,ystep:10,pts:Z([50,55,60,65,70,75,80,85,90,95],[22,25,33,34,41,45,52,51,60,64]),xl:'Outside temperature (°F)',yl:'Cups of iced tea sold',alt:'Scatter plot: points rise steadily from lower left to upper right in a tight band'}),a:'Strong positive correlation',w:'As temperature goes up, iced tea sales go up, and the points stay close to a line.'},
  {q:'Describe the correlation between hours of sleep and test score. Is it <b>strong</b> or <b>weak</b>?',fig:()=>plot({xlo:4.5,xhi:9.5,xstep:.5,every:2,ylo:60,yhi:95,ystep:5,pts:Z([5,5.5,6,6,6.5,7,7,7.5,8,8,8.5,9,9],[72,85,64,80,90,70,84,78,92,68,88,76,91]),xl:'Hours of sleep',yl:'Test score',alt:'Scatter plot: points drift slightly upward but are widely scattered'}),a:'Weak positive correlation',w:'There is a slight upward trend, but the points are spread far from any line. Sleep alone does a poor job predicting the score.'},
  {q:'Which pair of variables would most likely have a <b>negative</b> correlation?',a:'B. Miles driven and gas left in the tank',w:'As one increases, the other decreases. A and D are positive correlations. C has no correlation.'},
  {q:'In one city, ice cream sales and the number of sunburns have a strong positive correlation. Does eating ice cream <b>cause</b> sunburns? Explain.',a:'No. Correlation does not mean causation.',w:'A third variable, hot sunny weather, makes both go up. That hidden variable is called a lurking variable.'}
@@ -304,7 +304,7 @@ const CATS=[
  {q:'Which value of r shows the <b>strongest</b> correlation?',a:'r = −0.92',w:'Strength depends on how close r is to 1 or −1. The sign only tells direction, and |−0.92| is the largest.'},
  {q:'Which value of r best matches this scatter plot?',fig:()=>plot({xlo:0,xhi:10,xstep:1,ylo:10,yhi:50,ystep:10,pts:Z([1,2,2,3,4,4,5,6,6,7,8,9],[44,30,38,40,24,36,30,20,34,22,28,16]),xl:'x',yl:'y',alt:'Scatter plot: points trend downward with a fair amount of scatter'}),a:'r = −0.75',w:'The points trend down, so r is negative. They are not tightly on a line, so it is not −0.99.'},
  {q:'Model A has r = 0.98. Model B has r = −0.98. Which model shows the stronger correlation?',a:'Neither. They are equally strong.',w:'Both are 0.98 away from 0, so the points are just as close to a line. Model A rises and Model B falls.'},
- {q:'For this scatter plot, r = 0. Does that mean there is <b>no relationship</b> between x and y? Explain.',fig:()=>plot({xlo:-6,xhi:6,xstep:1,ylo:0,yhi:30,ystep:5,pts:Z([-5,-4,-3,-2,-1,0,1,2,3,4,5],[25,16,9,4,1,0,1,4,9,16,25]),xl:'x',yl:'y',alt:'Scatter plot: points form a U-shaped curve, symmetric about x = 0'}),a:'No. There is a strong relationship, but it is not linear.',w:'r only measures how well a straight line fits. These points follow a curve exactly, so a line is the wrong model.'}
+ {q:'For 30 basketball players, hours of practice and free throws made have <b>r = 0.91</b>. A student says this means 91% of the points are on the line of best fit. What does r = 0.91 actually tell you?',a:'There is a strong positive linear relationship.',w:'r is close to 1, so the points fall close to a line that goes up. Players who practice more tend to make more free throws. r is not a percent of points on the line.'}
 ]},
 {name:'Lines of Best Fit',clues:[
  {q:'The line of best fit for this data is <b>ŷ = 4x + 60</b>. Predict the test score of a student who studies <b>5 hours</b>.',fig:STUDY(),a:'80 points',w:'ŷ = 4(5) + 60 = 20 + 60 = 80.'},
@@ -318,7 +318,7 @@ const CATS=[
  {q:'Find the slope of the line through <b>(2, 5)</b> and <b>(6, 17)</b>.',a:'3',w:'m = (17 − 5) ÷ (6 − 2) = 12 ÷ 4 = 3.'},
  {q:'Write the equation of this line in slope-intercept form.',fig:()=>plot({xlo:0,xhi:12,xstep:1,ylo:0,yhi:8,ystep:1,line:{m:-.5,b:6},marks:[[0,6,'(0, 6)'],[4,4,'(4, 4)']],xl:'x',yl:'y',alt:'Line crossing the y-axis at 6 and passing through (4, 4), going down to the right'}),a:'y = −½x + 6',w:'The y-intercept is 6. From (0, 6) to (4, 4), the line falls 2 while running 4, so m = −2/4 = −½.'},
  {q:'A gym charges a <b>$25</b> sign-up fee plus <b>$15 per month</b>. Write an equation for the total cost y after x months. What is the rate of change?',a:'y = 15x + 25. The rate is $15 per month.',w:'The monthly charge is the slope; the one-time fee is the y-intercept.'},
- {q:'A phone starts at <b>92%</b> battery and drains at a constant rate. After <b>3 hours</b> it is at <b>71%</b>. Write the equation, then find about when the battery hits 0%.',a:'y = −7x + 92. About 13 hours.',w:'m = (71 − 92) ÷ 3 = −7 percent per hour. Set 0 = −7x + 92, so x = 92 ÷ 7 ≈ 13.1 hours.'}
+ {q:'A phone starts at <b>92%</b> battery and drains at a constant rate. After <b>3 hours</b> it is at <b>71%</b>. Write an equation in slope-intercept form for the battery level y after x hours.',a:'y = −7x + 92',w:'m = (71 − 92) ÷ 3 = −21 ÷ 3 = −7 percent per hour. The battery starts at 92%, so b = 92.'}
 ]},
 {name:'Tables, Graphs & Equations',clues:[
  {q:'Write the equation for this table in slope-intercept form.',fig:()=>tbl([['x',0,1,2,3],['y',5,8,11,14]]),a:'y = 3x + 5',w:'y goes up 3 each time x goes up 1, so m = 3. When x = 0, y = 5, so b = 5.'},
@@ -333,7 +333,7 @@ const FINAL={cat:'Regression in Context',q:'Screen time vs. sleep for 12 teens. 
 /* ---------- multiple-choice options (c = index of the correct choice) ---------- */
 const MC={
  '0-0':{o:["Weak positive", "Strong negative", "Strong positive", "No correlation"],c:2},
- '0-1':{o:["Strong negative", "Strong positive", "Weak negative", "No correlation"],c:0},
+ '0-1':{o:["Strong positive", "Strong negative", "Weak positive", "No correlation"],c:0},
  '0-2':{o:["Strong positive", "Weak negative", "Strong negative", "Weak positive"],c:3},
  '0-3':{o:["Height and shoe size", "Miles driven and gas left in the tank", "Shoe size and birthday month", "Hours worked and money earned"],c:1},
  '0-4':{o:["Yes, because r is strong and positive", "No. Hot, sunny weather is a lurking variable that raises both", "Yes, because both go up at the same time", "No, because the correlation is really negative"],c:1},
@@ -341,7 +341,7 @@ const MC={
  '1-1':{o:["r = −0.92", "r = 0.65", "r = 0.10", "r = −0.40"],c:0},
  '1-2':{o:["r = −0.99", "r = 0.10", "r = −0.75", "r = 0.75"],c:2},
  '1-3':{o:["Model A, because r is positive", "Model B, because r is negative", "They are equally strong", "You can’t tell without a graph"],c:2},
- '1-4':{o:["No. There is a strong curved (nonlinear) relationship", "Yes. r = 0 always means no relationship", "Yes. The points don’t form a line, so they are random", "No. r = 0 means a perfect linear relationship"],c:0},
+ '1-4':{o:["A strong positive linear relationship: more practice tends to go with more free throws made", "91% of the points lie exactly on the line of best fit", "A weak positive relationship, because r is not exactly 1", "Practicing more causes players to make 91% more free throws"],c:0},
  '2-0':{o:["64", "84", "100", "80"],c:3},
  '2-1':{o:["Each extra hour studied predicts a score 60 points higher", "Each extra hour studied predicts a score 4 points higher", "A student who studies 0 hours is predicted to score 4", "Each extra point on the test takes 4 more hours of study"],c:1},
  '2-2':{o:["Each extra hour studied adds 60 points", "The highest possible score is 60", "A student who studies 0 hours is predicted to score 60", "A student must study 60 hours to pass"],c:2},
@@ -351,7 +351,7 @@ const MC={
  '3-1':{o:["⅓", "4", "12", "3"],c:3},
  '3-2':{o:["y = −2x + 6", "y = ½x + 6", "y = 6x − ½", "y = −½x + 6"],c:3},
  '3-3':{o:["y = 25x + 15; $25 per month", "y = 15x + 25; $15 per month", "y = 40x; $40 per month", "y = 15x − 25; $15 per month"],c:1},
- '3-4':{o:["y = −7x + 92; about 13 hours", "y = 7x + 92; about 13 hours", "y = −21x + 92; about 4 hours", "y = −7x + 71; about 10 hours"],c:0},
+ '3-4':{o:["y = −7x + 92", "y = 7x + 92", "y = −21x + 92", "y = −7x + 71"],c:0},
  '4-0':{o:["y = 5x + 3", "y = 3x", "y = 3x + 5", "y = x + 5"],c:2},
  '4-1':{o:["y = −2x + 17", "y = −4x + 17", "y = −2x + 13", "y = 2x + 9"],c:0},
  '4-2':{o:["Table A: y = 3x + 1", "Table B: y = −2.5x + 12.5", "Table B: y = 2.5x + 10", "Both tables are linear"],c:1},
