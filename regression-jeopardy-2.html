@@ -1,5 +1,18 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:100%;max-width:900px}.duo figure{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}.duo figcaption{font-family:var(--f-ui);font-weight:700;text-align:center}.duo svg{width:100%;height:auto}.duo .ch .tk{font-size:22px}.duo .ch .lab{font-size:24px}
 .cprow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:6px 0}.cpmsg{font-family:var(--f-ui);font-weight:600;color:var(--blue-ink)}
+
+/* NC Desmos panel on student pages */
+.calcbtn{position:fixed;z-index:30;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));border:0;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--f-ui);font-weight:700;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.calc{position:fixed;z-index:25;inset:0;display:flex;flex-direction:column;background:var(--paper);padding-top:env(safe-area-inset-top,0px)}
+.calc .cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(12px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--blue);font-family:var(--f-ui);font-weight:700}
+.calc .cbar a{color:var(--blue-ink);font-weight:600;font-size:.9rem;margin-left:auto}
+.calc iframe{flex:1;width:100%;border:0;background:#fff}
+body.calcon .calcbtn{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;padding:7px 14px;box-shadow:none}
+.calc .cbar{padding-right:150px;min-height:46px;flex-wrap:nowrap}
+@media (min-width:900px){
+  .calc{inset:0 0 0 auto;width:min(56vw,820px);border-left:3px solid var(--blue)}
+  body.player.calcon{padding-right:calc(min(56vw,820px) + 16px)}
+}
 </style></head><body>
 <title>Regression Jeopardy 2</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -685,8 +698,21 @@ let S={cid:'',name:'',code:'',active:false},sErr='',sBusy=false,lastKey='';
 let sState=null,sScores={},sMine=null,sWag=null,sCur=null,sUnsubs={},joinedOnce=false;
 function sSave(){LS.set(SKEY,S);}
 function sWatch(key,path,cb){if(sUnsubs[key])sUnsubs[key]();sUnsubs[key]=path?DB.on(path,cb):null;}
+
+const DESMOS_URL='https://www.desmos.com/testing/northcarolina/graphing';
+function calcInit(){
+  const btn=document.createElement('button');btn.className='calcbtn';btn.id='calcbtn';btn.type='button';btn.textContent='NC Desmos';btn.setAttribute('aria-expanded','false');
+  const pane=document.createElement('aside');pane.className='calc';pane.id='calc';pane.hidden=true;pane.setAttribute('aria-label','NC Desmos graphing calculator');
+  pane.innerHTML=`<div class="cbar">NC Desmos<a href="${DESMOS_URL}" target="_blank" rel="noopener">New tab ↗</a></div>`;
+  document.body.append(pane,btn);
+  btn.addEventListener('click',e=>{e.stopPropagation();const open=pane.hidden;
+    if(open&&!pane.querySelector('iframe')){const f=document.createElement('iframe');f.src=DESMOS_URL;f.title='NC testing Desmos graphing calculator';pane.appendChild(f);}
+    pane.hidden=!open;document.body.classList.toggle('calcon',open);btn.setAttribute('aria-expanded',String(open));
+    btn.textContent=open?(matchMedia('(min-width:900px)').matches?'Hide Desmos':'← Answers'):'NC Desmos';});
+}
 function studentInit(){
   document.body.classList.add('player');
+  calcInit();
   const saved=LS.get(SKEY)||{};
   S.cid=saved.cid||rid();S.name=saved.name||'';
   const qc=(qs.get('code')||qs.get('join')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
