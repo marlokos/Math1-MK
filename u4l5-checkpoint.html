@@ -440,7 +440,7 @@ let S=load()||fresh();
 function fresh(){return {name:'',period:'',started:0,page:-1,v:{},tries:{},ok:{},fb:{},calc:false};}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.v?s:null;}catch(e){return null;}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-let toast={},teacher={open:false,unlocked:false,msg:'',arm:false},copyMsg='';
+let overArm=false,toast={},teacher={open:false,unlocked:false,msg:'',arm:false},copyMsg='';
 
 /* ---------- answered / status ---------- */
 function answered(it){const v=S.v[it.id];
@@ -507,6 +507,7 @@ function render(){renderTop();
   if(!S.started)app.innerHTML=startHTML();
   else if(S.page<0||S.page>=PAGES.length)app.innerHTML=stripHTML()+resultsHTML();
   else app.innerHTML=stripHTML()+pageHTML(PAGES[S.page]);
+  if(S.started&&overArm)app.innerHTML=overHTML()+app.innerHTML;
   app.innerHTML+=footerHTML();
   renderCalc();
 }
@@ -598,12 +599,17 @@ function resultsHTML(){
   return `<section class="panel"><h2>My results</h2>
    <div class="stats"><span><b>${s.ok}/${s.tot}</b>Checked answers correct</span><span><b>${s.first}</b>Correct on the first try</span><span><b>${s.wdone}/${s.wtot}</b>Written answers</span></div>
    ${miss.length?`<div class="missing"><span class="ilab">Not finished:</span>${miss.map(p=>`<button class="chip ${pageStatus(p)}" data-go="${PAGES.indexOf(p)}">${p.id}</button>`).join('')}</div>`:`<p class="fb ok">Every question is complete.</p>`}
-   <div class="row"><button class="btn warn" data-act="copy">Copy my results</button><span class="toast" aria-live="polite">${esc(copyMsg)}</span></div>
+   <div class="row"><button class="btn warn" data-act="copy">Copy my results</button><button class="btn ghost" data-act="over">Start over</button><span class="toast" aria-live="polite">${esc(copyMsg)}</span></div>
    <p>Paste your results where your teacher tells you to (for example, your Canvas assignment). If the button does not work, click in the box, select all (Ctrl+A) and copy (Ctrl+C).</p>
    <label class="ilab" for="restext">Your results</label><textarea class="restext" id="restext" readonly>${esc(resultsText())}</textarea></section>`;
 }
+function overHTML(){
+  return `<section class="panel" role="alertdialog" aria-labelledby="ovt" style="border-color:var(--orange);background:var(--orange-soft)"><h2 id="ovt">Start over?</h2>
+   <p>This erases <b>all</b> of your answers on this device and takes you back to the start page. If you need your results, copy them first.</p>
+   <div class="row"><button class="btn warn" data-act="overyes">Yes, erase and start over</button><button class="btn ghost" data-act="overno">Keep my work</button>${S.page<PAGES.length?`<button class="linkbtn" data-act="results">Copy my results first</button>`:''}</div></section>`;
+}
 function footerHTML(){
-  let h=`<footer><span>Charlotte-Mecklenburg Schools · Math 1 with Foundational Supports · Unit 4, Lesson 5. Adapted from IM 9–12 Math, © 2019 Illustrative Mathematics, CC BY 4.0.</span>${S.started?`<button class="linkbtn" data-act="teacher">${teacher.open?'Close teacher key':'Teacher key'}</button>`:''}</footer>`;
+  let h=`<footer><span>Charlotte-Mecklenburg Schools · Math 1 with Foundational Supports · Unit 4, Lesson 5. Adapted from IM 9–12 Math, © 2019 Illustrative Mathematics, CC BY 4.0.</span>${S.started?`<button class="linkbtn" data-act="over">Start over</button><button class="linkbtn" data-act="teacher">${teacher.open?'Close teacher key':'Teacher key'}</button>`:''}</footer>`;
   if(teacher.open){
     if(!teacher.unlocked)h+=`<form class="row tkey" id="tkf"><label for="tkpass" class="ilab">Teacher passcode</label><input class="num" id="tkpass" autocomplete="off" style="width:10em"><button class="btn small" type="submit">Show key</button>${teacher.msg?`<span class="fb no">${esc(teacher.msg)}</span>`:''}</form>`;
     else h+=keyHTML();
@@ -648,10 +654,13 @@ document.addEventListener('click',e=>{
   if(b.dataset.copymin){const it=ITEMS.find(x=>x.id===b.dataset.copymin);const rows=it.ans.map((m,i)=>[m,it.pct[i]]);
     copyText(tsv(rows),()=>flash(it.id,PASTE_TIP),()=>flash(it.id,'Copy did not work here. Type the table into Desmos instead.'));return;}
   const act=b.dataset.act;if(!act)return;
-  if(act==='results'){S.page=PAGES.length;copyMsg='';save();render();window.scrollTo({top:0});return;}
+  if(act==='results'){overArm=false;S.page=PAGES.length;copyMsg='';save();render();window.scrollTo({top:0});return;}
   if(act==='calc'){S.calc=!S.calc;save();render();return;}
   if(act==='copy'){const text=resultsText();copyText(text,()=>{copyMsg='Copied! Now paste your results where your teacher asked.';render();},()=>{copyMsg='Copy did not work. Select the text in the box and copy it.';render();const t=$('#restext');if(t){t.focus();t.select();}});return;}
   if(act==='teacher'){teacher.open=!teacher.open;teacher.arm=false;render();return;}
+  if(act==='over'){overArm=true;render();window.scrollTo({top:0});const y=document.querySelector('[data-act=overno]');if(y)y.focus();return;}
+  if(act==='overno'){overArm=false;return render();}
+  if(act==='overyes'){const nm=S.name,pd=S.period;S=fresh();S.name='';S.period=pd;save();overArm=false;teacher={open:false,unlocked:false,msg:'',arm:false};toast={};copyMsg='';render();window.scrollTo({top:0});return;}
   if(act==='reset'){if(!teacher.arm){teacher.arm=true;return render();}S=fresh();save();teacher={open:false,unlocked:false,msg:'',arm:false};render();window.scrollTo({top:0});return;}
 });
 document.addEventListener('input',e=>{const el=e.target.closest('[data-in]');if(!el)return;const it=ITEMS.find(x=>x.id===el.dataset.in);if(!it||S.ok[it.id])return;
