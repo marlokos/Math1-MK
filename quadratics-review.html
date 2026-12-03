@@ -186,14 +186,14 @@ const SECTIONS = [
      hint:'2x·x = 2x², then 2x·(−3) and 1·x for the middle.',
      traps:[['2x^2-3','Missing the middle terms.'],['2x^2-7x-3','The middle terms are −6x + x.']]}],
    [{id:'1.4', kind:'error', show:'x<sup>2</sup> − 4x − 12',
-     intro:'Jordan expanded <span class="m">y = (x − 6)(x + 2)</span>.',
+     intro:'Jordan wrote <span class="m">y = (x − 6)(x + 2)</span> in standard form.',
      steps:['y = x·x + x·2 + (−6)·x + (−6)·2','y = x<sup>2</sup> + 2x + 6x − 12','y = x<sup>2</sup> + 8x − 12'],
      wrong:1, fixLabel:'Correct standard form', hint:'What is (−6)·x?',
      fix:{kind:'poly', v:'x', target:'x^2-4x-12', traps:[['x^2+8x-12','That’s Jordan’s answer.']]},
      model:'Step 2: (−6)·x is −6x, not +6x. So 2x − 6x = −4x.'}]
  ]},
  { id:'s2', title:'Zeros and vertex', short:'Vertex',
-   remember:'Zeros: set each factor = 0. Vertex x: average the zeros, then substitute.',
+   remember:'Zeros: set each factor = 0. Vertex x: find the midpoint of the zeros, then substitute.',
    pages:[
    [{given:'<span class="m">y = (x − 2)(x + 6)</span>'},
     {id:'2.1', kind:'set', target:[2,-6], show:'2 and −6', prompt:'a) Zeros?', hint:'Solve x − 2 = 0 and x + 6 = 0.',
@@ -224,7 +224,7 @@ const SECTIONS = [
      prompt:'Multiply: <span class="m">(2x − 3)(x<sup>2</sup> + 4x − 1)</span>', hint:'Six products: 2x times each term, then −3 times each term.',
      traps:[['2x^3+8x^2-2x-3','−3 must multiply all three terms.']]}],
    [{id:'3.4', kind:'poly', v:'x', target:'x^2+10x+25', show:'x<sup>2</sup> + 10x + 25',
-     prompt:'Expand: <span class="m">(x + 5)<sup>2</sup></span>', hint:'Write it as (x + 5)(x + 5).',
+     prompt:'Write in standard form: <span class="m">(x + 5)<sup>2</sup></span>', hint:'Write it as (x + 5)(x + 5).',
      traps:[['x^2+25','Missing the middle term.']]}],
    [{id:'3.5', kind:'error', show:'3x<sup>2</sup> + 2x − 5',
      intro:'Sam subtracted <span class="m">(4x<sup>2</sup> − 3x + 1) − (x<sup>2</sup> − 5x + 6)</span>.',
@@ -259,14 +259,16 @@ const SECTIONS = [
     {id:'5.1', kind:'set', target:[-1,3], show:'−1 and 3', prompt:'a) Zeros?', hint:'Where does the curve cross the x-axis?', traps:[[[-3],'−3 is the y-intercept.']]},
     {id:'5.2', kind:'point', target:[1,-4], show:'(1, −4)', prompt:'b) Vertex?', hint:'Find the lowest point.', traps:[[[-4,1],'Write x first, then y.']]},
     {id:'5.3', kind:'num', target:-3, show:'−3', prompt:'c) y-intercept?', hint:'Where does the curve cross the y-axis?', traps:[[-1,'That’s a zero.']]},
-    {id:'5.4', kind:'poly', v:'x', target:'x^2-2x-3', show:'y = x<sup>2</sup> − 2x − 3', prompt:'d) Equation in standard form? (a = 1)',
-     hint:'Zeros give y = (x + 1)(x − 3). Multiply it out.', traps:[['x^2+2x-3','Check the signs from the zeros.']]}],
+    {id:'5.4', kind:'poly', v:'x', form:'factored', target:'(x+1)(x-3)', show:'y = (x + 1)(x − 3)', prompt:'d) Equation in factored form? (a = 1)',
+     hint:'Each zero p gives a factor (x − p).', traps:[['(x-1)(x+3)','Check the signs: a zero at −1 gives (x + 1).']]},
+    {id:'5.5', kind:'poly', v:'x', target:'x^2-2x-3', show:'y = x<sup>2</sup> − 2x − 3', prompt:'e) Equation in standard form?',
+     hint:'Multiply out your factored form from d).', traps:[['x^2+2x-3','Check the signs from the zeros.']]}],
    [{graph:'B'},
-    {id:'5.5', kind:'num', target:2, show:'2 s', positive:true, prompt:'a) When does it hit the ground?', placeholder:'seconds',
+    {id:'5.6', kind:'num', target:2, show:'2 s', positive:true, prompt:'a) When does it hit the ground?', placeholder:'seconds',
      hint:'Where does the curve reach h = 0?', traps:[[64,'64 is the starting height.']]},
-    {id:'5.6', kind:'num', target:48, show:'48 ft', prompt:'b) Height at t = 1?', placeholder:'feet',
+    {id:'5.7', kind:'num', target:48, show:'48 ft', prompt:'b) Height at t = 1?', placeholder:'feet',
      hint:'Go up from t = 1 to the curve, then across.', traps:[[32,'Read across to the h-axis carefully.']]},
-    {id:'5.7', kind:'error', show:'h(t) = −16t<sup>2</sup> + 64',
+    {id:'5.8', kind:'error', show:'h(t) = −16t<sup>2</sup> + 64',
      intro:'c) Leo wrote an equation for Graph B.',
      steps:['It starts at h = 64.','It lands at t = 2.','h(t) = −16t<sup>2</sup> + 2'],
      wrong:2, fixLabel:'Correct equation', hint:'What does h₀ stand for?',
@@ -340,6 +342,11 @@ function parseNum(s){
 }
 function formIssue(raw,spec){
   const s=bodyOf(raw).replace(new RegExp(spec.v,'g'),'x');
+  if(spec.form==='factored'){
+    const groups=(s.match(/\(/g)||[]).length;
+    if(groups<2&&!/\)\^2/.test(s)) return 'Equivalent, but write it as a product of factors, like (x − p)(x − q).';
+    return '';
+  }
   if(s.includes('(')) return 'Equivalent, but multiply out the parentheses.';
   const terms=s.replace(/([^\^*\/])-/g,'$1+-').split('+').filter(Boolean);
   const deg=terms.map(t=>{ const m=t.match(/x\^(\d+)/); return m?+m[1]:(t.includes('x')?1:0); });
@@ -384,7 +391,7 @@ function grade(spec,raw){
 }
 
 /* ---------- state ---------- */
-const KEY='quad-review-v3';
+const KEY='quad-review-v4';
 let S={v:{},st:{},at:{},step:{},self:{},hint:{},name:'',period:'',start:null,page:0,sent:null};
 try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw)); }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
@@ -454,11 +461,12 @@ const correctCount=()=>ITEMS.filter(it=>S.st[it.id]==='correct').length;
 function renderPage(){
   if(isTeacher()) return renderTeacher();
   document.querySelector('.bar').hidden=false;
+  document.querySelector('.stat').hidden=(S.page|0)===0;
   const n=Math.max(0,Math.min(PAGES.length-1,S.page|0)), P=PAGES[n], main=$('main');
   if(P.type==='start'){
     main.innerHTML='<div class="page start"><div class="eyebrow">Algebra Review</div><h1>Quadratic Functions</h1>'+
-      '<p class="lede">26 problems · about 20 minutes. Stuck? Tap <b>Hint</b>.</p>'+
-      '<div style="display:grid;gap:4px;max-width:420px"><label class="lab" for="student-name">First name and last initial</label><input type="text" id="student-name" autocomplete="name"></div>'+
+      '<p class="lede">Stuck? Tap <b>Hint</b>.</p>'+
+      '<div style="display:grid;gap:4px;max-width:420px"><label class="lab" for="student-name">First name</label><input type="text" id="student-name" autocomplete="name"></div>'+
       '<div class="keys"><span>Exponent <span class="m">x^2</span></span><span>Zeros <span class="m">3, -1</span></span><span>Point <span class="m">(3, -4)</span></span></div>'+
       '<a class="tlink" href="#teacher">Teacher view</a>'+
       '<div class="fb" id="fb-start"></div></div>';
