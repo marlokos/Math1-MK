@@ -107,6 +107,13 @@ table.data caption{font-family:var(--f-ui);font-weight:700;text-align:left;paddi
 .copyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .toast{font-family:var(--f-ui);font-weight:600;font-size:.88rem;color:var(--good)}
 
+.qgrid{display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr);gap:22px;align-items:start}
+.qgrid .side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 78px);display:flex;flex-direction:column;gap:8px;min-width:0}
+.qgrid .side .figs{flex-direction:column;flex-wrap:nowrap}
+.qgrid .side .review{max-width:15em}
+.qgrid .side .copyrow{max-width:16em}
+.qgrid .qcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:760px){.qgrid{grid-template-columns:minmax(0,1fr)}.qgrid .side{position:static}.qgrid .side .figs{flex-direction:row;flex-wrap:wrap}}
 .part{border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .part.allok{border-color:var(--good)}
 .qtext{margin:0;font-size:1.05rem;max-width:66ch;display:flex;gap:10px}
@@ -557,16 +564,20 @@ function figsHTML(p){if(!p.imgs&&!p.table)return '';
 function pageHTML(p){
   const i=PAGES.indexOf(p),n=p.id.slice(1);
   let h=`<section class="qhead"><span class="kick">${p.st.name} · ${esc(p.st.title)}</span><h1>Question ${n}</h1>${p.tech?`<span class="tech">Technology required: use NC Desmos</span>`:''}</section>`;
-  h+=`<p class="stem">${p.stem}</p>`;
-  if(p.note)h+=`<div class="note">${p.note}</div>`;
-  h+=figsHTML(p);
-  if(p.tech&&p.table)h+=`<p class="review" style="margin:0">The data is also on the U4.L5 tab: <a href="${DATA_URL}" target="_blank" rel="noopener">${DATA_URL.replace('https://','')}</a></p>`;
+  const nim=(p.imgs||[]).length,side=!p.parts.some(pt=>pt.items.some(it=>it.t==='mintable'))&&(p.table?(p.table.cols.length<=3&&!p.table.wide&&nim<=1):nim===1);
+  let fig=figsHTML(p);
+  if(p.tech&&p.table)fig+=`<p class="review" style="margin:0">The data is also on the U4.L5 tab: <a href="${DATA_URL}" target="_blank" rel="noopener">${DATA_URL.replace('https://','')}</a></p>`;
+  const stem=`<p class="stem">${p.stem}</p>`,note=p.note?`<div class="note">${p.note}</div>`:'';
+  if(side)h+=stem+`<div class="qgrid"><div class="side">${fig}</div><div class="qcol">`+note;
+  else if(nim===1&&!p.table)h+=`<div class="qgrid"><div class="side">${fig}</div><div class="qcol">${stem}${note}</div></div>`;
+  else h+=stem+fig+note;
   p.parts.forEach((pt,pi)=>{const scored=pt.items.filter(it=>SCORED(it.t)),allok=scored.length&&scored.every(it=>S.ok[it.id]);
     h+=`<section class="part${allok?' allok':''}" aria-label="Part ${pt.l||n}">`;
     if(pt.q)h+=`<p class="qtext">${pt.l?`<span class="pl">${pt.l}</span>`:''}<span>${pt.q}</span></p>`;
     pt.items.forEach(it=>h+=itemHTML(it));
     if(scored.length&&!allok)h+=`<div class="row"><button class="btn" data-check="${i}" data-part="${pi}">Check${pt.l?' part '+pt.l:''}</button>${scored.some(it=>S.fb[it.id]==='blank')?`<span class="fb no">Answer every part before checking.</span>`:''}</div>`;
     h+=`</section>`;});
+  if(side)h+=`</div></div>`;
   h+=`<div class="pnav"><button class="btn ghost" data-go="${i-1}" ${i===0?'disabled':''}>← Previous</button><span class="mid">Question ${i+1} of ${PAGES.length}</span>${i===PAGES.length-1?`<button class="btn warn" data-act="results">See my results →</button>`:`<button class="btn" data-go="${i+1}">Next →</button>`}</div>`;
   return h;
 }
