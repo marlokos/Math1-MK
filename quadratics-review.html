@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Quadratics Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;600;700&display=swap">
+<style>
+/* Layout: one worksheet column on graph-paper ground; sticky progress strip; numbered sections 1–4 map to the four skills. */
+:root{
+  --paper:#F3F6FA; --card:#FFFFFF; --ink:#16202F; --muted:#586477; --line:#D8DFE9; --grid:#E3E9F2;
+  --accent:#2747C8; --accent-soft:#E7ECFC; --accent-ink:#FFFFFF;
+  --ok:#1D7A45; --ok-soft:#E2F3E8; --bad:#B3261E; --bad-soft:#FBE8E6; --warn:#875A00; --warn-soft:#FFF3D9;
+  --mark:#FFE58A; --mark-ink:#3A2E00;
+  --f-display:"Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-math:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0F131A; --card:#171D27; --ink:#E5EAF2; --muted:#9BA6B8; --line:#2A3342; --grid:#18202B;
+  --accent:#8FA5FF; --accent-soft:#1D2648; --accent-ink:#0F131A;
+  --ok:#62CF8F; --ok-soft:#13291D; --bad:#FF8F85; --bad-soft:#3A1816; --warn:#F2C46B; --warn-soft:#33280F;
+  --mark:#5E4B0E; --mark-ink:#FFF1C2; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#0F131A; --card:#171D27; --ink:#E5EAF2; --muted:#9BA6B8; --line:#2A3342; --grid:#18202B;
+  --accent:#8FA5FF; --accent-soft:#1D2648; --accent-ink:#0F131A;
+  --ok:#62CF8F; --ok-soft:#13291D; --bad:#FF8F85; --bad-soft:#3A1816; --warn:#F2C46B; --warn-soft:#33280F;
+  --mark:#5E4B0E; --mark-ink:#FFF1C2; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.m{font-family:var(--f-math);font-size:.94em;white-space:nowrap}
+sup{font-size:.7em;line-height:0}
+
+/* header */
+header{padding-block:28px 8px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.hero > div{min-width:0}
+.eyebrow{font-family:var(--f-display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin-top:6px}
+.lede{color:var(--muted);margin:10px 0 0;max-width:58ch}
+.parab{width:150px;height:auto;flex:none}
+.parab .ax{stroke:var(--muted);stroke-width:1}
+.parab .cv{stroke:var(--accent);stroke-width:2.5;fill:none}
+.parab .pt{fill:var(--card);stroke:var(--accent);stroke-width:2}
+.parab .vx{fill:var(--accent)}
+.parab text{fill:var(--muted);font:11px var(--f-math)}
+@media (max-width:520px){.parab{width:96px}}
+
+.how{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;font-size:15px}
+.how b{font-family:var(--f-display);font-weight:600}
+.name-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.name-row label{font-weight:700}
+.name-row input{flex:1 1 200px;min-width:0}
+
+/* sticky bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);margin-top:18px}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.segs{display:flex;gap:6px;flex:1;min-width:0}
+.seg{flex:1;min-width:0;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--muted);font:600 11px var(--f-display);letter-spacing:.06em}
+.seg .track{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.seg .fill{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.seg:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.stat{font-family:var(--f-math);font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat small{display:block;color:var(--muted);font-size:11px}
+
+/* sections */
+section.sec{padding-block:34px 4px;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-num{font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:2px 9px}
+.sec-head h2{font-size:23px;flex:1;min-width:0}
+.mins{font-size:13px;color:var(--muted);font-family:var(--f-math)}
+.remember{margin:14px 0 4px;border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
+.remember b{font-family:var(--f-display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;color:var(--accent);margin-bottom:2px}
+.given{margin:22px 0 -4px;font-size:15px;color:var(--muted)}
+.given .m{color:var(--ink);font-size:1.08em;background:var(--card);border:1px dashed var(--line);padding:3px 8px;border-radius:6px;white-space:normal}
+.items{display:grid;gap:14px;margin-top:16px}
+
+/* item card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;scroll-margin-top:80px;display:grid;gap:10px}
+.card.is-correct{border-color:var(--ok)}
+.card.is-revealed{border-color:var(--warn)}
+.card-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qn{font-family:var(--f-math);font-weight:600;font-size:14px;color:var(--muted)}
+.tag{font:600 11px var(--f-display);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--mark);color:var(--mark-ink)}
+.badge{margin-left:auto;font:600 12px var(--f-display);padding:2px 9px;border-radius:999px}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.rev{background:var(--warn-soft);color:var(--warn)}
+.badge.no{background:var(--bad-soft);color:var(--bad)}
+.prompt{margin:0}
+.who{margin:0;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.step{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.step .sn{font:600 12px var(--f-display);color:var(--muted);white-space:nowrap;min-width:46px}
+.step .m{white-space:normal;min-width:0}
+.step:hover{border-color:var(--accent)}
+.step[aria-pressed="true"]{background:var(--mark);color:var(--mark-ink);border-color:var(--mark)}
+.step[aria-pressed="true"] .sn{color:var(--mark-ink)}
+.step:disabled{cursor:default}
+.step:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lab{font-weight:700;font-size:15px;margin-top:4px}
+
+input[type=text],textarea{width:100%;font:16px var(--f-math);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{font-family:var(--f-body);resize:vertical;min-height:64px}
+input[readonly],textarea[readonly]{opacity:.85}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:14px var(--f-math);background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;min-width:38px}
+.chip:hover{border-color:var(--accent)}
+.preview{font-size:14px;color:var(--muted);min-height:1.4em}
+.preview .m{color:var(--ink);white-space:normal}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:600 15px var(--f-display);border-radius:8px;padding:9px 18px;cursor:pointer;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.quiet{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn[hidden]{display:none}
+.fb{border-radius:8px;padding:10px 12px;font-size:15px}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok-soft);color:var(--ink);border-left:3px solid var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--ink);border-left:3px solid var(--bad)}
+.fb.warn{background:var(--warn-soft);color:var(--ink);border-left:3px solid var(--warn)}
+.fb .k{font-family:var(--f-display);font-weight:700;margin-right:4px}
+.fb .model{display:block;margin-top:6px}
+
+/* summary */
+.summary{margin-block:40px 48px;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:20px;display:grid;gap:14px}
+.summary h2{font-size:22px}
+.sum-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum-cell{border:1px solid var(--line);border-radius:8px;padding:10px}
+.sum-cell .t{font-size:13px;color:var(--muted);line-height:1.3}
+.sum-cell .v{font:600 22px var(--f-math);font-variant-numeric:tabular-nums}
+.total{font-family:var(--f-display);font-size:18px}
+.total .m{font-size:20px}
+.revlist{display:flex;gap:6px;flex-wrap:wrap}
+.revlist button{font:14px var(--f-math);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:3px 9px;cursor:pointer}
+.confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px}
+footer{color:var(--muted);font-size:13px;padding-bottom:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Algebra · Unit review</div>
+      <h1>Quadratic Functions Review</h1>
+      <p class="lede">Four skills, about 5 minutes each. Type your answers, press <b>Check</b>, and fix anything that comes back wrong. Four problems are error analysis: find the first wrong step, then fix it.</p>
+    </div>
+    <svg class="parab" viewBox="0 0 150 120" aria-hidden="true">
+      <line class="ax" x1="6" y1="40" x2="144" y2="40"/><line class="ax" x1="75" y1="4" x2="75" y2="116"/>
+      <path class="cv" d="M20 4 Q75 150 130 4"/>
+      <circle class="pt" cx="33" cy="40" r="4"/><circle class="pt" cx="117" cy="40" r="4"/>
+      <circle class="vx" cx="75" cy="77" r="4.5"/>
+      <text x="20" y="32">zero</text><text x="106" y="32">zero</text><text x="82" y="94">vertex</text>
+    </svg>
+  </div>
+  <div class="how">
+    <div><b>Typing math:</b> use <span class="m">^</span> for exponents, so <span class="m">x^2</span> means x<sup>2</sup>. Write <span class="m">2x</span> or <span class="m">2*x</span>. The buttons under each box insert <span class="m">x²</span> and parentheses for you.</div>
+    <div><b>Lists and points:</b> separate zeros with commas (<span class="m">3, -1</span>) and write a vertex as <span class="m">(3, -4)</span>.</div>
+    <div class="name-row"><label for="student-name">Your name</label><input type="text" id="student-name" autocomplete="name" placeholder="First and last name"></div>
+  </div>
+</header>
+
+<div class="bar" role="region" aria-label="Progress">
+  <div class="wrap">
+    <div class="segs" id="segs"></div>
+    <div class="stat"><span id="score">0 / 22</span><small id="clock">timer starts when you begin</small></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap">
+  <section class="summary" id="summary" aria-labelledby="sum-h">
+    <h2 id="sum-h">Your results</h2>
+    <div class="total" id="sum-total"></div>
+    <div class="sum-grid" id="sum-grid"></div>
+    <div id="sum-review"></div>
+    <div class="confirm" id="reset-zone"><button type="button" class="btn quiet" id="reset">Start over</button></div>
+  </section>
+  <footer>Falling-object problems use feet and seconds: <span class="m">h(t) = −16t<sup>2</sup> + h<sub>0</sub></span>.</footer>
+</div>
+
+<script>
+/* ---------- content ---------- */
+const SECTIONS = [
+ { id:'s1', title:'Factored and standard form', short:'Forms',
+   remember:'<b>Remember</b>Standard form is <span class="m">y = ax<sup>2</sup> + bx + c</span>. Factored form is <span class="m">y = a(x − p)(x − q)</span>. To go from factored to standard, multiply every term by every term, then combine like terms.',
+   items:[
+   {id:'1.1', kind:'poly', v:'x', form:'standard', target:'x^2-2x-15', show:'y = x<sup>2</sup> − 2x − 15',
+    prompt:'Write in standard form: <span class="m">y = (x + 3)(x − 5)</span>',
+    hint:'Multiply each term in the first factor by each term in the second, then combine the two x-terms.',
+    traps:[['x^2-15','You multiplied the first terms and the last terms. The outer and inner products, −5x and +3x, are missing.'],
+           ['x^2+2x-15','Check the sign of the middle term: −5x + 3x = −2x.'],
+           ['x^2-8x-15','Outer is x · (−5) = −5x and inner is 3 · x = +3x. Combine them carefully.']]},
+   {id:'1.2', kind:'poly', v:'x', form:'standard', target:'2x^2+6x-8', show:'y = 2x<sup>2</sup> + 6x − 8',
+    prompt:'Write in standard form: <span class="m">y = 2(x − 1)(x + 4)</span>',
+    hint:'Multiply (x − 1)(x + 4) first, then multiply every term of the result by 2.',
+    traps:[['x^2+3x-4','That is (x − 1)(x + 4). Now multiply every term by the 2 in front.'],
+           ['2x^2+3x-4','The 2 multiplies every term, including 3x and −4.']]},
+   {id:'1.3', kind:'poly', v:'x', form:'factored', target:'(x-3)(x-4)', show:'y = (x − 3)(x − 4)',
+    prompt:'Write in factored form: <span class="m">y = x<sup>2</sup> − 7x + 12</span>',
+    hint:'Find two numbers that multiply to +12 and add to −7.',
+    traps:[['(x+3)(x+4)','Those numbers multiply to 12 but add to +7. You need a sum of −7.'],
+           ['(x-2)(x-6)','−2 and −6 multiply to 12 but add to −8.'],
+           ['(x+3)(x-4)','Those numbers multiply to −12. You need a product of +12.']]},
+   {id:'1.4', kind:'error', show:'y = x<sup>2</sup> − 4x − 12',
+    intro:'Jordan converted <span class="m">y = (x − 6)(x + 2)</span> to standard form. Tap the first step with a mistake.',
+    steps:['y = x·x + x·2 + (−6)·x + (−6)·2','y = x<sup>2</sup> + 2x + 6x − 12','y = x<sup>2</sup> + 8x − 12'],
+    wrong:1, fixLabel:'Write the correct standard form',
+    fix:{kind:'poly', v:'x', form:'standard', target:'x^2-4x-12', hint:'Redo the four products, watching the sign on (−6) · x.',
+         traps:[['x^2+8x-12','That is Jordan’s answer. Check the sign of (−6) · x.'],['x^2+4x-12','Close. The middle terms are 2x + (−6x) = −4x.']]},
+    model:'In Step 2, (−6) · x is −6x, not +6x. The middle terms are 2x − 6x = −4x, so y = x² − 4x − 12.'}
+ ]},
+ { id:'s2', title:'Zeros and vertex from factored form', short:'Zeros & vertex',
+   remember:'<b>Remember</b>Zeros: set each factor equal to 0. The axis of symmetry is halfway between the zeros: <span class="m">x = (p + q) ÷ 2</span>. Substitute that x back in to get the y-coordinate of the vertex.',
+   items:[
+   {given:'Use <span class="m">y = (x − 2)(x + 6)</span> for 2.1 and 2.2.'},
+   {id:'2.1', kind:'set', target:[2,-6], show:'x = 2 and x = −6',
+    prompt:'What are the zeros?', placeholder:'e.g. 3, -1',
+    hint:'Set x − 2 = 0 and x + 6 = 0 and solve each one.',
+    traps:[[[-2,6],'Set each factor equal to zero. x − 2 = 0 gives x = 2, so the sign is the opposite of the one in the factor.']]},
+   {id:'2.2', kind:'point', target:[-2,-16], show:'(−2, −16)',
+    prompt:'What is the vertex?', placeholder:'e.g. (3, -4)',
+    hint:'Average the zeros to get the x-coordinate, then substitute it into the equation.',
+    traps:[[[2,-16],'Average the zeros: (2 + (−6)) ÷ 2 = −2.'],[[-2,16],'Check the sign: (−2 − 2)(−2 + 6) = (−4)(4).']]},
+   {given:'Use <span class="m">y = −3(x + 1)(x − 5)</span> for 2.3 through 2.5.'},
+   {id:'2.3', kind:'set', target:[-1,5], show:'x = −1 and x = 5',
+    prompt:'What are the zeros?', placeholder:'e.g. 3, -1',
+    hint:'The −3 in front never equals zero, so only the two factors in parentheses give zeros.',
+    traps:[[[1,-5],'x + 1 = 0 gives x = −1, and x − 5 = 0 gives x = 5.'],[[-3,-1,5],'The −3 is a constant multiplier, not a zero. It never makes y equal 0.']]},
+   {id:'2.4', kind:'point', target:[2,27], show:'(2, 27)',
+    prompt:'What is the vertex?', placeholder:'e.g. (3, -4)',
+    hint:'The axis is x = (−1 + 5) ÷ 2. Substitute that x and include the −3.',
+    traps:[[[2,-9],'(2 + 1)(2 − 5) = −9 is right, but you still need to multiply by the −3 in front.'],
+           [[2,-27],'Watch the signs: −3 · 3 · (−3) = +27.']]},
+   {id:'2.5', kind:'text', show:'',
+    prompt:'Does this parabola open up or down? Is its vertex a maximum or a minimum? Explain how you can tell from the equation.',
+    model:'It opens down because the leading coefficient, −3, is negative. That makes the vertex (2, 27) a maximum, the highest point on the graph.'},
+   {id:'2.6', kind:'error', show:'(2, −36)',
+    intro:'Maya found the vertex of <span class="m">y = (x + 4)(x − 8)</span>. Tap the first step with a mistake.',
+    steps:['Zeros: x = −4 and x = 8','Axis of symmetry: x = (−4 + 8) ÷ 2 = 2','y = (2 + 4)(2 − 8) = (6)(−6) = 36','Vertex: (2, 36)'],
+    wrong:2, fixLabel:'Write the correct vertex',
+    fix:{kind:'point', target:[2,-36], placeholder:'e.g. (3, -4)', hint:'Multiply (6)(−6) again.',
+         traps:[[[2,36],'That is Maya’s vertex. What is 6 × (−6)?']]},
+    model:'In Step 3, 6 × (−6) = −36, not 36, so the vertex is (2, −36). A quick check: this parabola opens up and crosses the x-axis, so its vertex has to be below the x-axis.'}
+ ]},
+ { id:'s3', title:'Adding, subtracting, and multiplying polynomials', short:'Operations',
+   remember:'<b>Remember</b>To subtract, change the sign of <em>every</em> term in the second polynomial, then combine like terms. To multiply, each term in the first polynomial multiplies each term in the second.',
+   items:[
+   {id:'3.1', kind:'poly', v:'x', form:'standard', target:'4x^2-x-7', show:'4x<sup>2</sup> − x − 7',
+    prompt:'Add: <span class="m">(3x<sup>2</sup> − 5x + 2) + (x<sup>2</sup> + 4x − 9)</span>',
+    hint:'Group x² terms, x terms, and constants, then combine each group.',
+    traps:[['3x^2-x-7','The x² terms are 3x² + 1x² = 4x².'],['4x^2+9x-7','The x terms are −5x + 4x = −x.']]},
+   {id:'3.2', kind:'poly', v:'x', form:'standard', target:'3x^2+8x-4', show:'3x<sup>2</sup> + 8x − 4',
+    prompt:'Subtract: <span class="m">(5x<sup>2</sup> + 2x − 1) − (2x<sup>2</sup> − 6x + 3)</span>',
+    hint:'Rewrite the second polynomial with every sign changed: −2x² + 6x − 3. Then add.',
+    traps:[['3x^2-4x+2','Distribute the minus sign to every term of the second polynomial: −2x² + 6x − 3.'],
+           ['3x^2+8x+2','Subtract the constant too: −1 − 3 = −4.'],['3x^2-4x-4','The x terms: 2x − (−6x) = 2x + 6x = 8x.']]},
+   {id:'3.3', kind:'poly', v:'x', form:'standard', target:'2x^3+5x^2-14x+3', show:'2x<sup>3</sup> + 5x<sup>2</sup> − 14x + 3',
+    prompt:'Multiply: <span class="m">(2x − 3)(x<sup>2</sup> + 4x − 1)</span>',
+    hint:'Multiply 2x by all three terms, then −3 by all three terms. You should have six products before combining.',
+    traps:[['2x^3+8x^2-2x-3','You multiplied 2x by each term but −3 only once. Multiply −3 by x², 4x, and −1 too.'],
+           ['2x^2+5x-14x+3','Check exponents: 2x · x² = 2x³.']]},
+   {id:'3.4', kind:'poly', v:'x', form:'standard', target:'x^2+10x+25', show:'x<sup>2</sup> + 10x + 25',
+    prompt:'Expand: <span class="m">(x + 5)<sup>2</sup></span>',
+    hint:'Write it as (x + 5)(x + 5) and multiply every term by every term.',
+    traps:[['x^2+25','(x + 5)² means (x + 5)(x + 5). The middle terms 5x + 5x are missing.'],['x^2+5x+25','There are two middle products: 5x and 5x.']]},
+   {id:'3.5', kind:'error', show:'3x<sup>2</sup> + 2x − 5',
+    intro:'Sam subtracted <span class="m">(4x<sup>2</sup> − 3x + 1) − (x<sup>2</sup> − 5x + 6)</span>. Tap the first step with a mistake.',
+    steps:['4x<sup>2</sup> − 3x + 1 − x<sup>2</sup> − 5x + 6','(4x<sup>2</sup> − x<sup>2</sup>) + (−3x − 5x) + (1 + 6)','3x<sup>2</sup> − 8x + 7'],
+    wrong:0, fixLabel:'Write the correct difference',
+    fix:{kind:'poly', v:'x', form:'standard', target:'3x^2+2x-5', hint:'Change every sign in the second polynomial: −x² + 5x − 6.',
+         traps:[['3x^2-8x+7','That is Sam’s answer. Distribute the minus sign to all three terms first.'],['3x^2+2x+7','The constant: 1 − 6 = −5.']]},
+    model:'Step 1 only changed the sign of x². Subtracting changes every sign: −x² + 5x − 6. Then 4x² − x² = 3x², −3x + 5x = 2x, and 1 − 6 = −5, giving 3x² + 2x − 5.'}
+ ]},
+ { id:'s4', title:'Falling objects', short:'Gravity',
+   remember:'<b>Model</b><span class="m">h(t) = −16t<sup>2</sup> + h<sub>0</sub></span><br>h is height in feet, t is seconds after the drop, and h<sub>0</sub> is the starting height. The −16 comes from gravity. A dropped object has no starting speed, so there is no t term. It hits the ground when h(t) = 0.',
+   items:[
+   {given:'A phone slips off a bridge <b>144 feet</b> above a river. Use this for 4.1 through 4.5.'},
+   {id:'4.1', kind:'poly', v:'t', form:'standard', target:'-16t^2+144', show:'h(t) = −16t<sup>2</sup> + 144',
+    prompt:'Write an equation for the phone’s height, h(t).',
+    hint:'Start with h(t) = −16t² + h₀ and fill in the starting height.',
+    traps:[['-16t^2','At t = 0 the phone is 144 feet up, so include the starting height.'],
+           ['16t^2+144','Gravity pulls the phone down, so the t² coefficient is negative.'],
+           ['-16t^2-144','The phone starts above the water, so h₀ is +144.'],
+           ['-32t^2+144','In feet, the coefficient is −16 (half of the 32 ft/s² pull of gravity).'],
+           ['-4.9t^2+144','−4.9 is for meters. This problem is in feet, so use −16.']]},
+   {id:'4.2', kind:'num', target:80, show:'80 feet',
+    prompt:'How high above the river is the phone 2 seconds after it slips?', placeholder:'feet',
+    hint:'Substitute t = 2: h(2) = −16(2)² + 144.',
+    traps:[[112,'Square t before multiplying: 2² = 4, and −16 · 4 = −64.'],[208,'The −16t² term is subtracted from 144.'],[64,'64 feet is how far it has fallen. Its height is 144 − 64.']]},
+   {id:'4.3', kind:'num', target:3, show:'3 seconds', positive:true,
+    prompt:'How many seconds until the phone hits the water?', placeholder:'seconds',
+    hint:'Set h(t) = 0: 0 = −16t² + 144. Solve for t², then take the square root.',
+    traps:[[9,'9 is t². Take the square root to get t.'],[12,'12 is √144. Divide by 16 first: 16t² = 144 gives t² = 9.']]},
+   {id:'4.4', kind:'poly', v:'t', form:'factored', target:'-16(t-3)(t+3)', show:'h(t) = −16(t − 3)(t + 3)',
+    prompt:'Write h(t) in factored form.',
+    hint:'Factor out −16 first, then factor t² − 9 as a difference of squares.',
+    traps:[['-16(t-3)^2','(t − 3)² gives a middle term. t² − 9 factors as (t − 3)(t + 3).'],['16(t-3)(t+3)','Check the sign of the leading coefficient. It should be −16.']]},
+   {id:'4.5', kind:'text', show:'',
+    prompt:'Factored form gives zeros at <span class="m">t = 3</span> and <span class="m">t = −3</span>. Which one answers “when does the phone hit the water,” and why?',
+    model:'t = 3 makes sense: the phone hits the water 3 seconds after it slips. t = −3 would be 3 seconds before the phone was dropped, which is outside the situation, so we reject it.'},
+   {given:'A ball is dropped from a window <b>100 feet</b> above the ground.'},
+   {id:'4.6', kind:'num', target:2, show:'2 seconds', positive:true,
+    prompt:'After how many seconds is the ball 36 feet above the ground?', placeholder:'seconds',
+    hint:'Set −16t² + 100 = 36. Subtract 100, divide by −16, then take the square root.',
+    traps:[[4,'4 is t². Take the square root.'],[2.5,'2.5 seconds is when it hits the ground. Set the height equal to 36, not 0.'],[2.9154759474,'Set the equation equal to 36 first: −16t² + 100 = 36.']]},
+   {id:'4.7', kind:'error', show:'4 seconds',
+    intro:'Priya found when an object dropped from 256 feet hits the ground. Tap the first step with a mistake.',
+    steps:['0 = −16t<sup>2</sup> + 256','16t<sup>2</sup> = 256','t = 256 ÷ 16 = 16','It hits the ground after 16 seconds.'],
+    wrong:2, fixLabel:'How many seconds until it hits the ground?',
+    fix:{kind:'num', target:4, positive:true, placeholder:'seconds', hint:'256 ÷ 16 gives t². Take the square root.',
+         traps:[[16,'That is Priya’s answer. 256 ÷ 16 = 16 is t², not t.']]},
+    model:'In Step 3, dividing both sides by 16 gives t² = 16, not t = 16. Taking the square root gives t = 4 seconds. Check: −16(4)² + 256 = −256 + 256 = 0.'}
+ ]}
+];
+const ITEMS = SECTIONS.flatMap(s=>s.items.filter(i=>i.id).map(i=>(i.sec=s.id,i)));
+const BYID = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+
+/* ---------- math engine ---------- */
+function tokenize(s,v){
+  const out=[]; let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(/[0-9.]/.test(c)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j]))j++;
+      const n=Number(s.slice(i,j)); if(!isFinite(n)) throw new Error('I can’t read the number “'+s.slice(i,j)+'”.');
+      out.push({t:'n',v:n}); i=j; continue; }
+    if(c===v){ out.push({t:'v'}); i++; continue; }
+    if('+-*/^()'.includes(c)){ out.push({t:c}); i++; continue; }
+    if(/[a-z]/.test(c)) throw new Error('Use only '+v+' as the variable.');
+    throw new Error('I can’t read the symbol “'+c+'”.');
+  }
+  return out;
+}
+function parseExpr(tokens){
+  let p=0; const peek=()=>tokens[p], next=()=>tokens[p++];
+  function expr(){ let a=term(); while(peek()&&(peek().t==='+'||peek().t==='-')){ const op=next().t, b=term(), L=a, R=b; a= op==='+'?x=>L(x)+R(x):x=>L(x)-R(x);} return a; }
+  function term(){ let a=unary(); while(peek()){ const t=peek().t;
+      if(t==='*'||t==='/'){ next(); const b=unary(), L=a, R=b; a= t==='*'?x=>L(x)*R(x):x=>L(x)/R(x); }
+      else if(t==='n'||t==='v'||t==='('){ const b=power(), L=a, R=b; a=x=>L(x)*R(x); }
+      else break; } return a; }
+  function unary(){ const k=peek(); if(k&&k.t==='-'){ next(); const a=unary(); return x=>-a(x);} if(k&&k.t==='+'){ next(); return unary(); } return power(); }
+  function power(){ const b=primary(); if(peek()&&peek().t==='^'){ next(); const e=unary(); return x=>Math.pow(b(x),e(x)); } return b; }
+  function primary(){ const tk=next();
+    if(!tk) throw new Error('Your answer ends too early. Check for a missing term.');
+    if(tk.t==='n'){ const n=tk.v; return ()=>n; }
+    if(tk.t==='v') return x=>x;
+    if(tk.t==='('){ const a=expr(); if(!peek()||peek().t!==')') throw new Error('A parenthesis is missing its partner.'); next(); return a; }
+    throw new Error('Check for a missing number or an extra “'+tk.t+'”.'); }
+  if(!tokens.length) throw new Error('Type an answer first.');
+  const f=expr(); if(p<tokens.length) throw new Error('Check your parentheses and signs.'); return f;
+}
+function clean(raw){
+  return String(raw).toLowerCase().replace(/[−–—]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/[×·]/g,'*').replace(/\s+/g,'');
+}
+function compile(raw,v){ let s=clean(raw); const eq=s.lastIndexOf('='); if(eq>=0) s=s.slice(eq+1); return parseExpr(tokenize(s,v||'x')); }
+const PTS=[-2.3,-0.7,0.6,1.9,3.4,5.1];
+function equiv(f,g){ return PTS.every(x=>{ const a=f(x), b=g(x); return isFinite(a)&&Math.abs(a-b)<=1e-7*(1+Math.abs(b)); }); }
+function close(a,b){ return Math.abs(a-b)<=1e-6*(1+Math.abs(b)); }
+function parseNum(s){
+  s=s.replace(/[a-z]+\s*=/g,'').replace(/[a-z]+\.?/g,'').replace(/\s+/g,'');
+  if(!s) throw new Error('empty'); if(/,/.test(s)) throw new Error('one');
+  const f=parseExpr(tokenize(s,'#')); const n=f(0); if(!isFinite(n)) throw new Error('bad'); return n;
+}
+function bodyOf(raw){ let s=clean(raw); const eq=s.lastIndexOf('='); return eq>=0?s.slice(eq+1):s; }
+function formIssue(raw,spec){
+  const s=bodyOf(raw).replace(new RegExp(spec.v,'g'),'x');
+  if(spec.form==='standard'){
+    if(s.includes('(')) return 'That’s equivalent, but it isn’t in standard form yet. Multiply out the parentheses.';
+    const terms=s.replace(/([^\^*\/])-/g,'$1+-').split('+').filter(Boolean);
+    const deg=terms.map(t=>{ const m=t.match(/x\^(\d+)/); return m?+m[1]:(t.includes('x')?1:0); });
+    if(new Set(deg).size<deg.length) return 'That’s equivalent, but some like terms still need to be combined.';
+    for(let i=1;i<deg.length;i++) if(deg[i]>deg[i-1]) return 'That’s equivalent. In standard form, write the terms from the highest power to the lowest.';
+  } else if(spec.form==='factored'){
+    const groups=(s.match(/\(/g)||[]).length;
+    if(!groups) return 'That’s equivalent, but it isn’t factored. Write it as a product of factors in parentheses.';
+    if(groups<2 && !/\)\^2/.test(s)) return 'That’s equivalent, but it isn’t fully factored. Factor the expression inside the parentheses.';
+  }
+  return '';
+}
+function grade(spec,raw){
+  raw=(raw||'').trim(); if(!raw) return {empty:true};
+  const fallback=spec.hint?'Not yet. Hint: '+spec.hint:'Not yet. Check each step.';
+  if(spec.kind==='poly'){
+    let f; try{ f=compile(raw,spec.v); }catch(e){ return {syntax:true,msg:e.message}; }
+    const g=compile(spec.target,spec.v);
+    if(equiv(f,g)){ const issue=formIssue(raw,spec); return issue?{near:true,msg:issue}:{ok:true}; }
+    for(const [t,m] of spec.traps||[]) if(equiv(f,compile(t,spec.v))) return {msg:m};
+    return {msg:fallback};
+  }
+  if(spec.kind==='num'){
+    let n; try{ n=parseNum(clean(raw)); }catch(e){ return {syntax:true,msg:'Enter one number, like 2.5.'}; }
+    if(close(n,spec.target)) return {ok:true};
+    for(const [t,m] of spec.traps||[]) if(close(n,t)) return {msg:m};
+    if(spec.positive&&n<0) return {msg:'Time after the drop can’t be negative. Which solution fits the situation?'};
+    return {msg:fallback};
+  }
+  if(spec.kind==='set'){
+    let s=clean(raw).replace(/[a-z]=/g,''); const parts=s.split(/,|;|and|or/).filter(p=>p!=='');
+    let nums; try{ nums=parts.map(p=>parseNum(p)); }catch(e){ return {syntax:true,msg:'List the zeros separated by commas, like 3, -1.'}; }
+    const same=(a,b)=>{ if(a.length!==b.length) return false; const x=[...a].sort((p,q)=>p-q), y=[...b].sort((p,q)=>p-q); return x.every((v,i)=>close(v,y[i])); };
+    if(same(nums,spec.target)) return {ok:true};
+    for(const [t,m] of spec.traps||[]) if(same(nums,t)) return {msg:m};
+    if(nums.length!==spec.target.length) return {msg:'This equation has '+spec.target.length+' zeros. List each one, separated by commas.'};
+    return {msg:fallback};
+  }
+  if(spec.kind==='point'){
+    let s=clean(raw).replace(/[a-z]=/g,'').replace(/^\(/,'').replace(/\)$/,''); const parts=s.split(',');
+    if(parts.length!==2) return {syntax:true,msg:'Write the vertex as an ordered pair, like (3, -4).'};
+    let p; try{ p=parts.map(parseNum); }catch(e){ return {syntax:true,msg:'Write the vertex as an ordered pair, like (3, -4).'}; }
+    if(close(p[0],spec.target[0])&&close(p[1],spec.target[1])) return {ok:true};
+    for(const [t,m] of spec.traps||[]) if(close(p[0],t[0])&&close(p[1],t[1])) return {msg:m};
+    if(close(p[0],spec.target[0])) return {msg:'Your x-coordinate is right. Substitute it into the equation to find y.'};
+    return {msg:fallback};
+  }
+}
+
+/* ---------- state ---------- */
+const KEY='quad-review-v1';
+let S={v:{},st:{},at:{},step:{},self:{},name:'',start:null};
+try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+/* ---------- render ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pretty(raw){
+  let s=esc(raw).replace(/[−–]/g,'-');
+  s=s.replace(/\^\s*\(([^)]*)\)/g,'<sup>$1</sup>').replace(/\^\s*(-?[0-9.]+|[a-z])/gi,'<sup>$1</sup>');
+  return s.replace(/\*/g,'·').replace(/-/g,'−');
+}
+const PH={poly:'type your answer', set:'e.g. 3, -1', point:'e.g. (3, -4)', num:'number'};
+function inputHTML(id,spec){
+  let h='<input type="text" id="'+id+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+esc(spec.placeholder||PH[spec.kind])+'">';
+  if(spec.kind==='poly'){
+    const v=spec.v;
+    h+='<div class="chips" aria-label="Math keys">'+
+      [[v+'²',v+'^2'],[v+'³',v+'^3'],['^','^'],['(','('],[')',')']].map(([l,ins])=>'<button type="button" class="chip" data-for="'+id+'" data-ins="'+ins+'">'+l+'</button>').join('')+'</div>';
+    h+='<div class="preview" id="'+id+'-pv" aria-live="polite"></div>';
+  }
+  return h;
+}
+function itemHTML(it){
+  const isErr=it.kind==='error';
+  let h='<article class="card" id="q'+it.id.replace('.','-')+'" data-id="'+it.id+'">';
+  h+='<div class="card-top"><span class="qn">'+it.id+'</span>'+(isErr?'<span class="tag">Error analysis</span>':'')+(it.kind==='text'?'<span class="tag" style="background:var(--accent-soft);color:var(--accent)">Explain</span>':'')+'<span class="badge" hidden></span></div>';
+  if(isErr){
+    h+='<p class="who">'+it.intro+'</p><ol class="steps">'+it.steps.map((s,i)=>'<li><button type="button" class="step" data-id="'+it.id+'" data-step="'+i+'" aria-pressed="false"><span class="sn">Step '+(i+1)+'</span><span class="m">'+s+'</span></button></li>').join('')+'</ol>';
+    h+='<label class="lab" for="'+it.id+'-a">'+it.fixLabel+'</label>'+inputHTML(it.id+'-a',it.fix);
+    h+='<label class="lab" for="'+it.id+'-e">Explain the mistake in your own words</label><textarea id="'+it.id+'-e" rows="2" placeholder="What went wrong, and how do you fix it?"></textarea>';
+  } else if(it.kind==='text'){
+    h+='<p class="prompt">'+it.prompt+'</p><textarea id="'+it.id+'-a" rows="3" placeholder="Write a sentence or two"></textarea>';
+  } else {
+    h+='<label class="prompt" for="'+it.id+'-a">'+it.prompt+'</label>'+inputHTML(it.id+'-a',it);
+  }
+  h+='<div class="row">';
+  if(it.kind==='text') h+='<button type="button" class="btn" data-act="compare" data-id="'+it.id+'">Compare with model answer</button>';
+  else h+='<button type="button" class="btn" data-act="check" data-id="'+it.id+'">Check</button><button type="button" class="btn ghost" data-act="reveal" data-id="'+it.id+'" hidden>Show answer</button>';
+  h+='</div><div class="fb" id="fb-'+it.id+'" aria-live="polite"></div></article>';
+  return h;
+}
+const main=document.getElementById('main');
+main.innerHTML=SECTIONS.map((s,i)=>'<section class="sec" id="'+s.id+'" aria-labelledby="'+s.id+'-h"><div class="sec-head"><span class="sec-num">'+(i+1)+'</span><h2 id="'+s.id+'-h">'+s.title+'</h2><span class="mins">≈ 5 min</span></div><div class="remember">'+s.remember+'</div><div class="items">'+
+  s.items.map(it=>it.given?'<p class="given">'+it.given.replace(/<span class="m">/,'<span class="m">')+'</p>':itemHTML(it)).join('')+'</div></section>').join('');
+document.getElementById('segs').innerHTML=SECTIONS.map((s,i)=>'<button type="button" class="seg" data-sec="'+s.id+'">'+(i+1)+' · '+s.short+'<span class="track"><span class="fill" id="fill-'+s.id+'"></span></span></button>').join('');
+
+const $=id=>document.getElementById(id);
+const specOf=it=>it.kind==='error'?it.fix:it;
+function setFb(id,cls,html){ const el=$('fb-'+id); el.className='fb '+cls; el.innerHTML=html; }
+function paint(it){
+  const card=document.querySelector('[data-id="'+it.id+'"].card'), st=S.st[it.id], badge=card.querySelector('.badge');
+  card.classList.toggle('is-correct',st==='correct'); card.classList.toggle('is-revealed',st==='revealed');
+  badge.hidden=!st||st==='wrong';
+  if(st==='correct'){badge.className='badge ok';badge.textContent='Correct';}
+  else if(st==='revealed'){badge.className='badge rev';badge.textContent='Answer shown';}
+  else if(st==='review'){badge.className='badge no';badge.textContent='Review';}
+  const locked=st==='correct'||st==='revealed';
+  card.querySelectorAll('input,textarea').forEach(el=>{ if(it.kind!=='text'||locked) el.readOnly=locked && !(el.id.endsWith('-e')); });
+  card.querySelectorAll('.step,.chip').forEach(b=>b.disabled=locked);
+  const chk=card.querySelector('[data-act="check"]'); if(chk) chk.hidden=locked;
+  const rev=card.querySelector('[data-act="reveal"]'); if(rev) rev.hidden=locked||(S.at[it.id]||0)<2;
+  if(it.kind==='error') card.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.step===S.step[it.id])));
+}
+function restoreFb(it){
+  const st=S.st[it.id];
+  if(st==='correct') setFb(it.id,'ok',okHTML(it));
+  else if(st==='revealed') setFb(it.id,'warn',revealHTML(it));
+  else if(it.kind==='text'&&S.self[it.id]) setFb(it.id,st==='correct'?'ok':'bad',compareHTML(it));
+}
+const okHTML=it=>'<span class="k">Correct.</span>'+(it.kind==='error'?'<span class="model"><b>Teacher’s explanation:</b> '+esc(it.model)+'</span><span class="model">Compare it with what you wrote above.</span>':'');
+const revealHTML=it=>'<span class="k">Answer:</span> <span class="m">'+it.show+'</span>'+(it.model?'<span class="model">'+esc(it.model)+'</span>':'')+(it.kind!=='error'&&specOf(it).hint?'<span class="model">How to get it: '+esc(specOf(it).hint)+'</span>':'');
+function compareHTML(it){
+  return '<span class="k">Model answer:</span> '+esc(it.model)+'<span class="model">Does yours say the same thing?</span><div class="row" style="margin-top:8px"><button type="button" class="btn'+(S.self[it.id]==='yes'?'':' ghost')+'" data-act="selfyes" data-id="'+it.id+'">Mine matches</button><button type="button" class="btn'+(S.self[it.id]==='no'?'':' ghost')+'" data-act="selfno" data-id="'+it.id+'">Mine needs work</button></div>';
+}
+
+/* restore inputs */
+ITEMS.forEach(it=>{
+  ['-a','-e'].forEach(sfx=>{ const el=$(it.id+sfx); if(el&&S.v[it.id+sfx]!=null){ el.value=S.v[it.id+sfx]; updatePreview(el); } });
+  paint(it); restoreFb(it);
+});
+$('student-name').value=S.name||'';
+
+function updatePreview(el){ const pv=$(el.id+'-pv'); if(!pv) return; pv.innerHTML=el.value.trim()?'Reads as: <span class="m">'+pretty(el.value)+'</span>':''; }
+
+/* ---------- actions ---------- */
+function startClock(){ if(!S.start){ S.start=Date.now(); save(); } }
+function check(it){
+  if(S.st[it.id]==='correct'||S.st[it.id]==='revealed') return;
+  startClock();
+  const spec=specOf(it), raw=$(it.id+'-a').value, r=grade(spec,raw);
+  if(it.kind==='error'){
+    const step=S.step[it.id];
+    if(step==null) return setFb(it.id,'warn','Tap the step where the first mistake happens.');
+    if(r.empty) return setFb(it.id,'warn','Now type the corrected answer.');
+    if(r.syntax) return setFb(it.id,'warn',esc(r.msg));
+    const stepOk=step===it.wrong;
+    if(stepOk&&r.ok){ S.st[it.id]='correct'; }
+    else {
+      S.at[it.id]=(S.at[it.id]||0)+1; S.st[it.id]='wrong';
+      let msg;
+      if(!stepOk&&r.ok) msg='Your corrected answer is right. Look again at which step first goes wrong.';
+      else if(stepOk) msg='You found the right step. '+esc(r.msg);
+      else msg='Step '+(step+1)+' is fine. Check each line one at a time. '+esc(r.msg);
+      setFb(it.id,r.near?'warn':'bad',msg);
+    }
+  } else {
+    if(r.empty) return setFb(it.id,'warn','Type an answer first.');
+    if(r.syntax) return setFb(it.id,'warn',esc(r.msg));
+    if(r.ok) S.st[it.id]='correct';
+    else { S.at[it.id]=(S.at[it.id]||0)+1; S.st[it.id]='wrong'; setFb(it.id,r.near?'warn':'bad',esc(r.msg)); }
+  }
+  if(S.st[it.id]==='correct') setFb(it.id,'ok',okHTML(it));
+  save(); paint(it); updateProgress();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.classList.contains('step')){ const it=BYID[b.dataset.id]; if(S.st[it.id]==='correct'||S.st[it.id]==='revealed') return; startClock(); S.step[it.id]=+b.dataset.step; save(); paint(it); return; }
+  if(b.classList.contains('chip')){ const el=$(b.dataset.for); if(el.readOnly) return; const s=el.selectionStart??el.value.length, en=el.selectionEnd??s; el.value=el.value.slice(0,s)+b.dataset.ins+el.value.slice(en); const pos=s+b.dataset.ins.length; el.focus(); try{el.setSelectionRange(pos,pos);}catch(_){} el.dispatchEvent(new Event('input',{bubbles:true})); return; }
+  if(b.classList.contains('seg')){ $(b.dataset.sec).scrollIntoView({behavior:'smooth'}); return; }
+  const act=b.dataset.act, it=BYID[b.dataset.id];
+  if(act==='check') check(it);
+  else if(act==='reveal'){ S.st[it.id]='revealed'; setFb(it.id,'warn',revealHTML(it)); save(); paint(it); updateProgress(); }
+  else if(act==='compare'){ const txt=$(it.id+'-a').value.trim(); startClock(); if(txt.length<12) return setFb(it.id,'warn','Write at least a full sentence first, then compare.'); setFb(it.id,'ok',compareHTML(it)); }
+  else if(act==='selfyes'||act==='selfno'){ S.self[it.id]=act==='selfyes'?'yes':'no'; S.st[it.id]=act==='selfyes'?'correct':'review'; save(); setFb(it.id,act==='selfyes'?'ok':'bad',compareHTML(it)); paint(it); updateProgress(); }
+  else if(b.dataset.jump){ const c=$(b.dataset.jump); c.scrollIntoView({behavior:'smooth',block:'center'}); const f=c.querySelector('input,textarea'); if(f) setTimeout(()=>f.focus({preventScroll:true}),400); }
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='student-name'){ S.name=el.value; save(); updateProgress(); return; }
+  if(!el.id) return; S.v[el.id]=el.value; startClock(); save(); updatePreview(el);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches('input[type=text]')&&e.target.id!=='student-name'){ e.preventDefault(); const id=e.target.id.replace(/-a$/,''); if(BYID[id]) check(BYID[id]); }
+});
+
+/* ---------- progress & summary ---------- */
+function updateProgress(){
+  let total=0;
+  const cells=SECTIONS.map((s,i)=>{
+    const its=ITEMS.filter(it=>it.sec===s.id), ok=its.filter(it=>S.st[it.id]==='correct').length; total+=ok;
+    $('fill-'+s.id).style.width=(ok/its.length*100)+'%';
+    return '<div class="sum-cell"><div class="t">'+(i+1)+'. '+s.title+'</div><div class="v">'+ok+' / '+its.length+'</div></div>';
+  });
+  $('score').textContent=total+' / '+ITEMS.length;
+  $('sum-grid').innerHTML=cells.join('');
+  const nm=(S.name||'').trim();
+  $('sum-total').innerHTML=(nm?esc(nm)+': ':'')+'<span class="m">'+total+' / '+ITEMS.length+'</span> correct'+(S.start?' · '+fmt(Date.now()-S.start)+' spent':'');
+  const todo=ITEMS.filter(it=>S.st[it.id]!=='correct');
+  $('sum-review').innerHTML=todo.length?'<div style="font-weight:700;margin-bottom:6px">Still to finish or review</div><div class="revlist">'+todo.map(it=>'<button type="button" data-jump="q'+it.id.replace('.','-')+'">'+it.id+(S.st[it.id]==='revealed'?' (shown)':'')+'</button>').join('')+'</div>':'<div>Every problem is correct. Show this screen to your teacher.</div>';
+}
+function fmt(ms){ const s=Math.floor(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+setInterval(()=>{ if(S.start){ $('clock').textContent=fmt(Date.now()-S.start)+' elapsed · goal 20:00'; } },1000);
+if(S.start) $('clock').textContent=fmt(Date.now()-S.start)+' elapsed · goal 20:00';
+updateProgress();
+
+/* reset with inline confirm */
+const zone=$('reset-zone');
+zone.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='reset') zone.innerHTML='<span>Clear every answer and the timer?</span><button type="button" class="btn" id="reset-yes">Clear all</button><button type="button" class="btn quiet" id="reset-no">Cancel</button>';
+  else if(b.id==='reset-no') zone.innerHTML='<button type="button" class="btn quiet" id="reset">Start over</button>';
+  else if(b.id==='reset-yes'){ try{localStorage.removeItem(KEY);}catch(_){} location.reload(); }
+});
+</script>
+</body>
+</html>
