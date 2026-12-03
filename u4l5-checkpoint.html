@@ -517,7 +517,7 @@ function startHTML(){
     <li>When a question has a data table, tap <b>Copy table for Desmos</b>. In Desmos, click an empty line and paste (Ctrl+V). Desmos turns it into a table with columns x₁ and y₁.</li>
     <li>To predict, substitute into the equation, or graph the line and click on it.</li></ol>
    <form class="form" id="startf">${S.err?`<p class="err" role="alert" style="flex-basis:100%">${esc(S.err)}</p>`:''}
-    <label>First and last name<input id="nm" maxlength="40" autocomplete="name" required value="${esc(S.name)}"></label>
+    <label>First name<input id="nm" maxlength="30" autocomplete="given-name" required value="${esc(S.name)}"></label>
     <label>Class period<input id="pd" class="short" maxlength="6" autocomplete="off" value="${esc(S.period)}"></label>
     <button class="btn warn" type="submit">Start</button></form></section>`;
 }
@@ -651,7 +651,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.tar
   const it=ITEMS.find(x=>x.id===el.dataset.in);const p=it.page;checkPart(p,it.part);
   const again=document.querySelector(`[data-in="${it.id}"]${el.dataset.f!=null?`[data-f="${el.dataset.f}"]`:''}`);if(again&&!again.disabled)again.focus();});
 document.addEventListener('submit',e=>{e.preventDefault();
-  if(e.target.id==='startf'){const n=$('#nm').value.trim().replace(/\s+/g,' ');if(!n){S.err='Type your name to start.';return render();}
+  if(e.target.id==='startf'){const n=$('#nm').value.trim().replace(/\s+/g,' ');if(!n){S.err='Type your first name to start.';return render();}
     S.name=n;S.period=$('#pd').value.trim();S.err='';S.started=Date.now();S.page=0;save();render();window.scrollTo({top:0});}
   if(e.target.id==='tkf'){if($('#tkpass').value.trim().toUpperCase()==='MATH1'){teacher.unlocked=true;teacher.msg='';}else teacher.msg='That passcode is not right.';render();}
 });
