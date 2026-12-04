@@ -252,26 +252,26 @@ const PARTS=[
    tip:'Paste the points into Desmos and find the linear regression. Which point is farthest from the line?',
    hint:'Graph the points with the regression line in Desmos. Look for the point that sits farthest above or below the line.'}
  ]},
- {id:'p2',name:'Part 2',title:'Unit 4 Test',practice:false,qs:[
+ {id:'p2',name:'Part 2',title:'More Practice',practice:true,qs:[
   {stem:`An environmental scientist monitors snowpack depth during a warm spring period. The equation ${m('y = −0.75x + 32')} models the snowpack depth ${m('y')}, in inches, after ${m('x')} days. What is the meaning of the <b>slope</b> in this equation?`,
-   opts:['The snowpack depth decreases by 0.75 inch for every 1 day that passes.','The snowpack depth increases by 0.75 inch for every 1 day that passes.','The snowpack depth decreases by 32 inches for every 1 day that passes.','The snowpack depth increases by 32 inches for every 1 day that passes.'],ans:0},
+   opts:['The snowpack depth decreases by 0.75 inch for every 1 day that passes.','The snowpack depth increases by 0.75 inch for every 1 day that passes.','The snowpack depth decreases by 32 inches for every 1 day that passes.','The snowpack depth increases by 32 inches for every 1 day that passes.'],ans:0,hint:'The slope is the number multiplied by x. It is negative, so the depth goes down each day.'},
   {stem:`The function ${m('B(m) = −0.4m + 100')} models the remaining battery percentage of a tablet computer ${m('m')} minutes after being unplugged. What is the meaning of the <b>y-intercept</b> of the function?`,
-   opts:['The rate at which the battery drains per minute','The number of minutes until the battery reaches 0%','The initial battery percentage when unplugged','The average battery percentage over a full day'],ans:2},
+   opts:['The rate at which the battery drains per minute','The number of minutes until the battery reaches 0%','The initial battery percentage when unplugged','The average battery percentage over a full day'],ans:2,hint:'The y-intercept is the value when m = 0, the moment the tablet is unplugged.'},
   {stem:`An agronomist calculates a correlation coefficient of ${m('r = −0.84')} between the elevation of orchards (in feet above sea level) and the average yield of fruit trees (in bushels). Which statement best describes this relationship?`,
-   opts:['There is a strong negative relationship between elevation and tree yield.','There is a weak negative relationship between elevation and tree yield.','There is a strong positive relationship between elevation and tree yield.','There is a weak positive relationship between elevation and tree yield.'],ans:0},
+   opts:['There is a strong negative relationship between elevation and tree yield.','There is a weak negative relationship between elevation and tree yield.','There is a strong positive relationship between elevation and tree yield.','There is a weak positive relationship between elevation and tree yield.'],ans:0,hint:'The sign of r gives the direction. The closer r is to 1 or −1, the stronger the relationship.'},
   {stem:'The table shows the total volume of water stored in a municipal reservoir measured over several hours during a rainfall event. What is the <b>average rate of change</b> in volume from hour 2 to hour 10?',
    table:{cols:['Time (hours)','Water (thousands of gallons)'],rows:[[2,120],[5,285],[8,450],[10,560]]},
-   opts:['45 thousand gallons per hour','55 thousand gallons per hour','60 thousand gallons per hour','70 thousand gallons per hour'],ans:1},
+   opts:['45 thousand gallons per hour','55 thousand gallons per hour','60 thousand gallons per hour','70 thousand gallons per hour'],ans:1,hint:'Average rate of change = (change in water) ÷ (change in hours). Use the hour 2 and hour 10 rows.'},
   {stem:`A pediatric clinic uses the linear model ${m('y = 2.4x + 30')} to estimate childhood growth, where ${m('x')} represents age in years and ${m('y')} represents predicted height in inches. According to this model, what is the predicted height of a <b>12-year-old</b> patient?`,
-   opts:['54.8 inches','58.8 inches','60.0 inches','62.4 inches'],ans:1,four:true},
+   opts:['54.8 inches','58.8 inches','60.0 inches','62.4 inches'],ans:1,four:true,hint:'Substitute 12 for x. You can type 2.4(12) + 30 into Desmos.'},
   {stem:`The linear best-fit model for the resale value of a vehicle based on its age ${m('x')} in years is ${m('y = −1,800x + 24,500')}. A 4-year-old car is currently listed for sale at $16,500. How does the car’s actual price compare to the price predicted by the model?`,
-   opts:['The actual price is $800 higher than the predicted price.','The actual price is $800 lower than the predicted price.','The actual price is $1,200 higher than the predicted price.','The actual price is $1,200 lower than the predicted price.'],ans:1},
+   opts:['The actual price is $800 higher than the predicted price.','The actual price is $800 lower than the predicted price.','The actual price is $1,200 higher than the predicted price.','The actual price is $1,200 lower than the predicted price.'],ans:1,hint:'First find the predicted price: −1,800(4) + 24,500. Then compare it with the actual price of $16,500.'},
   {stem:`The table shows the hours, ${m('x')}, a paving crew worked on a highway and the total distance, ${m('y')}, in miles of completed roadway. What is the <b>slope</b> of the line that fits these data?`,
    table:{cols:['Time (hours)','Distance (miles)'],rows:[[40,1.6],[120,4.8],[200,'8.0'],[280,11.2]]},
-   opts:[fr(1,25),fr(1,40),fr(2,25),fr(1,50)],ans:0,four:true},
+   opts:[fr(1,25),fr(1,40),fr(2,25),fr(1,50)],ans:0,four:true,hint:'Slope = (change in y) ÷ (change in x). From 40 to 120 hours, how much does the distance change?'},
   {stem:`A quality control technician tests five manufacturing components for stress ${m('x')} and strain ${m('y')}: ${m('(1.5, 8.2), (3.0, 14.1), (4.5, 20.0), (6.0, 35.5)')}, and ${m('(7.5, 31.8)')}. After plotting the residuals, the technician excludes the point that diverges most significantly from the linear trend. Which point was excluded?`,
    table:{cols:['x','y'],rows:[[1.5,8.2],['3.0',14.1],[4.5,'20.0'],['6.0',35.5],[7.5,31.8]]},
-   opts:[m('(3.0, 14.1)'),m('(4.5, 20.0)'),m('(6.0, 35.5)'),m('(7.5, 31.8)')],ans:2,four:true,
+   opts:[m('(3.0, 14.1)'),m('(4.5, 20.0)'),m('(6.0, 35.5)'),m('(7.5, 31.8)')],ans:2,four:true,hint:'Graph the points with the regression line in Desmos. Look for the point that sits farthest above or below the line.',
    tip:'Paste the points into Desmos and find the linear regression. Which point is farthest from the line?'}
  ]}
 ];
@@ -290,7 +290,7 @@ const nameKey=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const r=document.execCommand('copy');a.remove();return r;}catch(e2){return false;}}}
 function p1Score(rec){const a=rec&&rec.ans||{};return PARTS[0].qs.filter(q=>a[q.id]&&a[q.id].ok).length;}
-function p2Score(rec){const a=rec&&rec.ans||{};return PARTS[1].qs.filter(q=>a[q.id]&&a[q.id].c===q.ans).length;}
+function p2Score(rec){const a=rec&&rec.ans||{};return PARTS[1].qs.filter(q=>a[q.id]&&a[q.id].ok).length;}
 
 /* ---------- Desmos panel (kept alive across renders) ---------- */
 function calcInit(startOpen){
@@ -356,7 +356,7 @@ function joinHTML(){
     <p>${esc(r.info.teacher)} · ${esc(r.info.period)}. You have answered ${Object.values(r.rec.ans||{}).filter(a=>a&&a.c!=null).length} of ${QS.length} questions. Continue where you left off?</p>
     <div class="row"><button class="btn warn" data-act="resume">Yes, continue</button><button class="btn ghost" data-act="notme">No, that’s someone else</button></div></section>`;}
   return `<section class="panel"><h2>Unit 4: Linear Models and Scatter Plots</h2>
-   <p>There are two parts: an 8-question <b>Study Guide</b> (you can check your answers and try again) and an 8-question <b>Unit 4 Test</b> (you submit it at the end). Each question has its own page.</p>
+   <p>There are 16 practice questions in two parts: the <b>Study Guide</b> and <b>More Practice</b>. You can check every answer and try again. Each question has its own page.</p>
    <p>Use the <b>DESMOS</b> button to open the NC Desmos graphing calculator. Your answers save automatically.</p>
    <form class="form" id="joinf">${ui.err?`<p class="err" role="alert" style="flex-basis:100%">${esc(ui.err)}</p>`:''}
     <label>Class code<input id="jc" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" value="${esc(ui.tc??S.code??'')}" placeholder="ABC12"></label>
@@ -367,7 +367,7 @@ function joinHTML(){
 function navHTML(){
   const cur=S.page<QS.length?QS[S.page]:null;
   return `<nav class="nav" aria-label="Questions">${PARTS.map(p=>{const done=p.qs.filter(q=>qStatus(q)==='done').length;
-    return `<details class="dd${cur&&cur.part===p?' cur':''}"><summary>${p.name}<span class="pt">: ${p.title}</span><span class="ct">${done}/${p.qs.length}</span><span class="car" aria-hidden="true">▾</span></summary>
+    return `<details class="dd${cur&&cur.part===p?' cur':''}"><summary><span>${p.name}<span class="pt">: ${p.title}</span></span><span class="ct">${done}/${p.qs.length}</span><span class="car" aria-hidden="true">▾</span></summary>
     <div class="menu"><span class="mt">${p.name} · ${p.title}${partOpen(p)?'':' (closed by your teacher)'}</span><div class="grid">${p.qs.map(q=>{const i=QS.indexOf(q),s=qStatus(q);
       return `<button class="chip ${s}${i===S.page?' here':''}" data-go="${i}" aria-current="${i===S.page}">Q${q.n}${s==='done'?' ✓':''}</button>`;}).join('')}</div></div></details>`;}).join('')}
     <button class="fin${S.page>=QS.length?' cur':''}" data-go="${QS.length}">Finish ✓</button></nav>`;
@@ -376,7 +376,7 @@ function tableHTML(q){const T=q.table;if(!T)return '';
   return `<div class="scroll"><table class="data"><tr>${T.cols.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr>${T.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>
    <div class="copyrow"><button class="btn small" data-copy="${q.id}">Copy table for Desmos</button><span class="toast" aria-live="polite">${ui.toast[q.id]||''}</span></div>`;}
 function questionHTML(q){
-  const i=QS.indexOf(q),p=q.part,a=(REC.ans||{})[q.id]||{},locked=!p.practice&&REC.submitted,ok=p.practice&&a.ok;
+  const i=QS.indexOf(q),p=q.part,a=(REC.ans||{})[q.id]||{},locked=false,ok=a.ok;
   let h=`<section class="qhead"><span class="kick">${p.name} · ${p.title}</span><h1>Question ${q.n}</h1></section>`;
   if(!partOpen(p)&&!(a.c!=null))return h+`<section class="panel alert"><h3>This part is closed right now.</h3><p>Your teacher will open ${p.name} when it is time.</p></section>`+pnav(i);
   const opts=`<div class="opts${q.four&&q.opts.every(o=>plain(o).length<32)?' four':''}" role="group" aria-label="Answer choices">${q.opts.map((o,k)=>{
@@ -388,7 +388,7 @@ function questionHTML(q){
     if(ok)fb=`<p class="fb ok">✓ Correct${a.tries>1?` (on try ${a.tries})`:''}</p>`;
     else{fb=`<div class="row"><button class="btn" data-check="${q.id}" ${a.c==null?'disabled':''}>Check answer</button></div>`;
       if(ui.fb[q.id]==='no')fb+=`<p class="fb no">Not yet. Try again.</p><p class="hint"><b>Hint:</b> ${esc(q.hint)}</p>`;}
-  }else fb=locked?`<p class="note">You submitted the test. Your answers are locked.</p>`:`<p class="note">Your choice saves automatically. Submit the test on the Finish page.</p>`;
+  }
   const tip=q.tip?`<p class="desmostip"><b>DESMOS:</b> ${esc(q.tip)} Tap <b>Copy table for Desmos</b>, click an empty line in Desmos and paste (Ctrl+V).</p>`:'';
   if(q.table)h+=`<div class="qgrid"><div class="side">${tableHTML(q)}</div><div class="qcol"><p class="stem">${q.stem}</p>${tip}${opts}${fb}</div></div>`;
   else h+=`<p class="stem">${q.stem}</p>${tip}${opts}${fb}`;
@@ -396,28 +396,17 @@ function questionHTML(q){
 }
 function pnav(i){return `<div class="pnav"><button class="btn ghost" data-go="${i-1}" ${i===0?'disabled':''}>← Previous</button><span class="mid">Question ${i+1} of ${QS.length}</span><button class="btn${i===QS.length-1?' warn':''}" data-go="${i+1}">${i===QS.length-1?'Finish →':'Next →'}</button></div>`;}
 function finishHTML(){
-  const a=REC.ans||{},p1=PARTS[0],p2=PARTS[1];
-  const miss1=p1.qs.filter(q=>!(a[q.id]&&a[q.id].ok)),miss2=p2.qs.filter(q=>!(a[q.id]&&a[q.id].c!=null));
-  const chips=l=>l.map(q=>`<button class="chip" data-go="${QS.indexOf(q)}">${q.part.name==='Part 1'?'P1':'P2'} Q${q.n}</button>`).join('');
-  let h=`<section class="panel"><h2>Finish</h2><div class="stats"><span><b>${p1Score(REC)}/8</b>Study Guide correct</span><span><b>${p2.qs.length-miss2.length}/8</b>Test questions answered</span></div>`;
-  if(miss1.length)h+=`<div class="row"><span class="note">Study Guide still to do:</span>${chips(miss1)}</div>`;
-  h+=`</section>`;
-  if(REC.submitted)h+=`<section class="panel" style="border-color:var(--good)"><h3>✓ Test submitted ${esc(fmtDate(REC.submitted))}</h3><p>Your teacher can see your answers. You’re done!</p></section>`;
-  else if(!partOpen(p2))h+=`<section class="panel alert"><h3>The test is closed right now.</h3><p>Your teacher will open Part 2 when it is time.</p></section>`;
-  else{
-    h+=`<section class="panel"><h3>Submit the Unit 4 Test</h3>`;
-    if(miss2.length)h+=`<div class="row"><span class="note">Not answered yet:</span>${chips(miss2)}</div>`;
-    if(!ui.confirmSubmit)h+=`<p>When you submit, your test answers lock and your teacher can grade them.</p><div class="row"><button class="btn warn" data-act="submit">Submit test</button></div>`;
-    else h+=`<p class="err">Submit now?${miss2.length?` You have ${miss2.length} unanswered question${miss2.length>1?'s':''}.`:''} You can’t change your test answers after this.</p><div class="row"><button class="btn warn" data-act="submityes">Yes, submit my test</button><button class="btn ghost" data-act="submitno">Not yet</button></div>`;
-    h+=`</section>`;
-  }
-  h+=`<section class="panel"><h3>Backup copy</h3><p>Your answers save to your teacher automatically. If the status at the top says “Not saved,” copy your answers and paste them where your teacher tells you.</p><div class="row"><button class="btn ghost" data-act="copyall">Copy my answers</button><span class="toast" aria-live="polite">${esc(ui.copied)}</span></div></section>`;
+  const a=REC.ans||{},miss=QS.filter(q=>!(a[q.id]&&a[q.id].ok));
+  let h=`<section class="panel"><h2>Finish</h2><div class="stats">${PARTS.map(p=>`<span><b>${p.qs.filter(q=>a[q.id]&&a[q.id].ok).length}/8</b>${p.name}: ${p.title}</span>`).join('')}<span><b>${QS.filter(q=>a[q.id]&&a[q.id].ok&&a[q.id].tries===1).length}</b>Correct on the first try</span></div>`;
+  if(miss.length)h+=`<div class="row"><span class="note">Still to do:</span>${miss.map(q=>`<button class="chip" data-go="${QS.indexOf(q)}">${q.part.id.toUpperCase()} Q${q.n}</button>`).join('')}</div>`;
+  else h+=`<p class="fb ok">✓ You finished all 16 questions. Your teacher can see your work.</p>`;
+  h+=`</section><section class="panel"><h3>Backup copy</h3><p>Your answers save to your teacher automatically. If the status at the top says “Not saved,” copy your answers and paste them where your teacher tells you.</p><div class="row"><button class="btn ghost" data-act="copyall">Copy my answers</button><span class="toast" aria-live="polite">${esc(ui.copied)}</span></div></section>`;
   return h;
 }
 function answersText(){
   const a=REC.ans||{};let t=`Unit 4: Linear Models and Scatter Plots\nName: ${REC.name}\nClass: ${CLASSINFO?CLASSINFO.teacher+' · '+CLASSINFO.period:''} (${S.code})\n`;
   PARTS.forEach(p=>{t+=`\n${p.name}: ${p.title}\n`;p.qs.forEach(q=>{const x=a[q.id]||{};t+=`Q${q.n}: ${x.c!=null?LET[x.c]:'—'}${p.practice?(x.ok?'  ✓':x.c!=null?'  (not correct yet)':''):''}\n`;});});
-  if(REC.submitted)t+=`\nTest submitted: ${fmtDate(REC.submitted)}\n`;return t;}
+  return t;}
 
 async function join(code,name){
   ui.err='';code=cleanCode(code);name=String(name||'').trim().replace(/\s+/g,' ');ui.tc=code;ui.tn=name;
@@ -443,7 +432,7 @@ function studentClick(e){
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.go!=null){const i=+b.dataset.go;if(i<0||i>QS.length)return;S.page=i;ui.confirmSubmit=false;saveLocal();render();scrollTo({top:0});return;}
   if(b.dataset.pick){const q=QS.find(x=>x.id===b.dataset.pick);if(!partOpen(q.part))return;const a=REC.ans[q.id]||{};
-    if(q.part.practice&&a.ok)return;if(!q.part.practice&&REC.submitted)return;
+    if(a.ok)return;
     a.c=+b.dataset.k;a.t=Date.now();REC.ans[q.id]=a;delete ui.fb[q.id];queueSave();render();return;}
   if(b.dataset.check){const q=QS.find(x=>x.id===b.dataset.check),a=REC.ans[q.id];if(!a||a.c==null)return;
     a.tries=(a.tries||0)+1;a.ok=a.c===q.ans;(a.hist=a.hist||[]).push(LET[a.c]);ui.fb[q.id]=a.ok?'ok':'no';queueSave();render();return;}
@@ -452,9 +441,6 @@ function studentClick(e){
   const act=b.dataset.act;
   if(act==='resume'){const r=ui.resume;S.sid=r.sid;REC=r.rec;REC.ans=REC.ans||{};S.page=Math.max(0,QS.findIndex(q=>!(REC.ans[q.id]&&REC.ans[q.id].c!=null)));if(S.page<0)S.page=QS.length;ui.resume=null;saveLocal();watchClass();saveState='ok';render();return;}
   if(act==='notme'){ui.resume=null;ui.err='That name is already used in this class. Add more to your name, like your full last name.';render();return;}
-  if(act==='submit'){ui.confirmSubmit=true;render();return;}
-  if(act==='submitno'){ui.confirmSubmit=false;render();return;}
-  if(act==='submityes'){REC.submitted=Date.now();ui.confirmSubmit=false;queueSave();render();scrollTo({top:0});return;}
   if(act==='copyall'){copyText(answersText()).then(ok=>{ui.copied=ok?'Copied!':'Copy did not work here.';render();});return;}
   if(act==='leave'){if(unwatch)unwatch();REC=null;CLASSINFO=null;const code=S.code;S={code};LS.set(SKEY,S);saveState='';render();return;}
 }
@@ -478,8 +464,8 @@ function renderTeacher(){
     <div class="row"><label class="tog">Show<select id="tf" style="padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--paper)"><option value="">All teachers</option>${teachers.map(t=>`<option ${t===T.filter?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
     <button class="btn" data-t="csvall" ${list.length?'':'disabled'}>Download CSV: ${T.filter?esc(T.filter)+'’s classes':'all classes'}</button></div></div>
     ${list.length?`<div class="classes">${list.map(([k,c])=>`<div class="ccard${k===T.sel?' sel':''}"><span class="meta">${esc(c.teacher)} · ${esc(c.period)}</span><span class="code">${k}</span>
-      <label class="tog"><input type="checkbox" data-tog="p1" data-c="${k}" ${c.p1!==false?'checked':''}> Part 1 (Study Guide) open</label>
-      <label class="tog"><input type="checkbox" data-tog="p2" data-c="${k}" ${c.p2!==false?'checked':''}> Part 2 (Test) open</label>
+      <label class="tog"><input type="checkbox" data-tog="p1" data-c="${k}" ${c.p1!==false?'checked':''}> Part 1: Study Guide open</label>
+      <label class="tog"><input type="checkbox" data-tog="p2" data-c="${k}" ${c.p2!==false?'checked':''}> Part 2: More Practice open</label>
       <div class="row"><button class="btn small" data-t="view" data-c="${k}">View results</button><button class="btn ghost small" data-t="csv" data-c="${k}">CSV</button><button class="btn ghost small" data-t="project" data-c="${k}">Show code</button></div>
       <button class="linkbtn" style="align-self:flex-start;color:var(--bad)" data-t="del" data-c="${k}">${T.arm==='del'+k?'Tap again to delete this class and all its answers':'Delete class'}</button></div>`).join('')}</div>`:`<p>No classes yet. Create one above.</p>`}</section>`;
   if(T.sel&&T.classes[T.sel])h+=resultsTable();
@@ -490,27 +476,25 @@ function resultsTable(){
   const c=T.classes[T.sel],rows=Object.entries(T.studs||{}).filter(([,r])=>r&&r.name).sort((a,b)=>a[1].name.localeCompare(b[1].name));
   let h=`<section class="panel"><div class="row" style="justify-content:space-between"><h3>${esc(c.teacher)} · ${esc(c.period)} (${T.sel}): ${rows.length} student${rows.length===1?'':'s'}</h3>
     <div class="row"><button class="btn small" data-t="csv" data-c="${T.sel}">Download CSV</button><button class="btn ghost small" data-t="close">Close</button></div></div>
-    <p class="note">Updates live. Part 1 cells show the answer and tries (✓ = correct). Part 2 cells show the answer chosen (green = correct).</p>`;
+    <p class="note">Updates live. Each cell shows the student’s latest answer and how many times they checked it (✓ = correct).</p>`;
   if(!rows.length)return h+`<p>No students have joined yet.</p></section>`;
-  h+=`<div class="scroll"><table class="res"><tr><th>Student</th><th>P1 score</th><th>P2 score</th><th>Test submitted</th>${PARTS[0].qs.map(q=>`<th>P1 Q${q.n}</th>`).join('')}${PARTS[1].qs.map(q=>`<th>P2 Q${q.n}</th>`).join('')}<th>Last active</th><th></th></tr>`;
+  h+=`<div class="scroll"><table class="res"><tr><th>Student</th><th>P1 score</th><th>P2 score</th><th>Total</th>${PARTS[0].qs.map(q=>`<th>P1 Q${q.n}</th>`).join('')}${PARTS[1].qs.map(q=>`<th>P2 Q${q.n}</th>`).join('')}<th>Last active</th><th></th></tr>`;
   rows.forEach(([id,r])=>{const a=r.ans||{};
-    h+=`<tr><td class="nm">${esc(r.name)}</td><td>${p1Score(r)}/8</td><td>${p2Score(r)}/8</td><td>${r.submitted?fmtDate(r.submitted):'—'}</td>`;
-    PARTS[0].qs.forEach(q=>{const x=a[q.id];h+=x&&x.c!=null?`<td class="${x.ok?'y':x.tries?'n':''}">${x.ok?'✓ ':''}${LET[x.c]}${x.tries?` (${x.tries})`:''}</td>`:'<td>—</td>';});
-    PARTS[1].qs.forEach(q=>{const x=a[q.id];h+=x&&x.c!=null?`<td class="${x.c===q.ans?'y':'n'}">${LET[x.c]}</td>`:'<td>—</td>';});
+    h+=`<tr><td class="nm">${esc(r.name)}</td><td>${p1Score(r)}/8</td><td>${p2Score(r)}/8</td><td><b>${p1Score(r)+p2Score(r)}/16</b></td>`;
+    QS.forEach(q=>{const x=a[q.id];h+=x&&x.c!=null?`<td class="${x.ok?'y':x.tries?'n':''}">${x.ok?'✓ ':''}${LET[x.c]}${x.tries?` (${x.tries})`:''}</td>`:'<td>—</td>';});
     h+=`<td>${fmtDate(r.updated)}</td><td><button class="linkbtn" style="color:var(--bad)" data-t="delstu" data-s="${id}">${T.arm==='s'+id?'Tap again to remove':'Remove'}</button></td></tr>`;});
   return h+`</table></div></section>`;
 }
 function csvCell(v){v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function csvRows(code,c,studs){
   return Object.values(studs||{}).filter(r=>r&&r.name).sort((a,b)=>a.name.localeCompare(b.name)).map(r=>{const a=r.ans||{};
-    const row=[c.teacher,c.period,code,r.name,fmtDate(r.started),fmtDate(r.updated),p1Score(r),PARTS[0].qs.filter(q=>a[q.id]&&a[q.id].ok&&a[q.id].tries===1).length,r.submitted?'Yes':'No',r.submitted?fmtDate(r.submitted):'',p2Score(r)];
-    PARTS[0].qs.forEach(q=>{const x=a[q.id]||{};row.push(x.c!=null?LET[x.c]:'',x.ok?'Yes':x.tries?'No':'',x.tries||0);});
-    PARTS[1].qs.forEach(q=>{const x=a[q.id]||{};row.push(x.c!=null?LET[x.c]:'',x.c!=null?(x.c===q.ans?'Yes':'No'):'');});
+    const ft=QS.filter(q=>a[q.id]&&a[q.id].ok&&a[q.id].tries===1).length;
+    const row=[c.teacher,c.period,code,r.name,fmtDate(r.started),fmtDate(r.updated),p1Score(r),p2Score(r),p1Score(r)+p2Score(r),ft];
+    QS.forEach(q=>{const x=a[q.id]||{};row.push(x.c!=null?LET[x.c]:'',x.ok?'Yes':x.tries?'No':'',x.tries||0,(x.hist||[]).join(' '));});
     return row;});
 }
-function csvHeader(){const h=['Teacher','Period','Class code','Student','Started','Last active','Part 1 score (of 8)','Part 1 correct on first try','Test submitted','Submitted at','Part 2 score (of 8)'];
-  PARTS[0].qs.forEach(q=>h.push(`P1 Q${q.n} answer`,`P1 Q${q.n} correct`,`P1 Q${q.n} tries`));
-  PARTS[1].qs.forEach(q=>h.push(`P2 Q${q.n} answer (key ${LET[q.ans]})`,`P2 Q${q.n} correct`));return h;}
+function csvHeader(){const h=['Teacher','Period','Class code','Student','Started','Last active','Part 1 score (of 8)','Part 2 score (of 8)','Total (of 16)','Correct on first try'];
+  QS.forEach(q=>{const t=`P${q.part.id.slice(1)} Q${q.n}`;h.push(`${t} answer (key ${LET[q.ans]})`,`${t} correct`,`${t} tries`,`${t} all answers checked`);});return h;}
 async function downloadCSV(codes,label){
   const rows=[csvHeader()];
   for(const k of codes){const studs=k===T.sel?T.studs:await DB.once(`${CLS(k)}/students`);rows.push(...csvRows(k,T.classes[k],studs));}
