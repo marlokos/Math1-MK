@@ -362,7 +362,8 @@ function joinHTML(){
     <label>Class code<input id="jc" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" value="${esc(ui.tc??S.code??'')}" placeholder="ABC12"></label>
     <label>First name and last initial<input id="jn" maxlength="30" autocomplete="off" placeholder="Maya R." value="${esc(ui.tn??'')}"></label>
     <button class="btn warn" type="submit" id="jbtn">Start</button></form>
-   <p class="note">Your teacher gives you the class code.${DB.mode==='local'?' (Practice mode: answers are saved only in this browser.)':''}</p></section>`;
+   <p class="note">Your teacher gives you the class code.${DB.mode==='local'?' (Practice mode: answers are saved only in this browser.)':''}</p></section>
+   <footer><span>Math 1 · Unit 4: Linear Models and Scatter Plots</span><a class="linkbtn" href="?teacher">Teacher dashboard</a></footer>`;
 }
 function navHTML(){
   const cur=S.page<QS.length?QS[S.page]:null;
