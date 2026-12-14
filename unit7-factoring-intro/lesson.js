@@ -120,23 +120,51 @@ const SECTIONS=[
  E('g20',`Factor ${M('16x² − 24x')}.`,[0,-24,16],'8x(2x − 3)',{opts:{gcf:true},hint:'The GCF of 16 and 24 is 8.'})
 ]},
 
-/* ---------- PART 2: GROUPING ---------- */
+/* ---------- PART 4: GROUPING ---------- */
 {id:'group',title:'Part 4',short:'R',name:'Factor by Grouping',items:[
- {t:'learn',title:'A whole group can be a common factor',html:`<p>Look at ${M('3(x + 2) + x(x + 2)')}. Both parts have <b>(x + 2)</b>.</p><p>It is like “3 apples + x apples = (3 + x) apples,” where the apple is (x + 2):</p><div class="work">3(x + 2) + x(x + 2) = (x + 2)(3 + x) = (x + 2)(x + 3)</div>`},
- {id:'r1',t:'mc',q:`What common factor do ${M('5(x + 4)')} and ${M('x(x + 4)')} share?`,opts:['5','x','(x + 4)','5x'],key:2,why:'Both parts have (x + 4).'},
- E('r2',`Factor out the common group: ${M('x(x + 4) + 5(x + 4)')}`,[20,9,1],'(x + 4)(x + 5)',{hint:'Take (x + 4) out. What is left from each part? x and + 5.',opts:{equalOnly:true}}),
- {t:'learn',title:'Factoring 4 terms by grouping',html:`<ol class="steps-list"><li>Group the first two terms and the last two terms.</li><li>Factor the GCF out of each group.</li><li>The two parentheses should match.</li><li>Factor out the matching parentheses.</li></ol><div class="work">x² + 3x + 2x + 6<br>= <b>x</b>(x + 3) + <b>2</b>(x + 3) <span class="note2">GCF of x² + 3x is x; GCF of 2x + 6 is 2</span><br>= (x + 3)(x + 2) <span class="note2">take out the matching (x + 3)</span></div>`},
- {id:'r3',t:'fill',q:`Group ${M('x² + 2x + 3x + 6')}. Fill in the parentheses.`,parts:['x( x +',{n:true,w:56},') + 3( x +',{n:true,w:56},')'],key:[2,2],hint:'x² + 2x = x(x + ?). 3x + 6 = 3(x + ?).'},
- E('r4',`Now finish: factor ${M('x² + 2x + 3x + 6')}.`,[6,5,1],'(x + 2)(x + 3)',{hint:'Take out the matching (x + 2). What is left? x and + 3.'}),
- {id:'r5',t:'fill',q:`Group ${M('x² − 4x + 5x − 20')}.`,parts:['x( x −',{n:true,w:56},') + 5( x −',{n:true,w:56},')'],key:[4,4],hint:'x² − 4x = x(x − ?). 5x − 20 = 5(x − ?).'},
- E('r6',`Finish: factor ${M('x² − 4x + 5x − 20')}.`,[-20,1,1],'(x − 4)(x + 5)',{hint:'The matching group is (x − 4). What is left is x + 5.'}),
- {t:'learn',title:'When the third term is negative',html:`<p>If the second group starts with a minus, take out a <b>negative</b> number so the parentheses match.</p><div class="work">x² + 3x − 2x − 6<br>= x(x + 3) <b>− 2</b>(x + 3) <span class="note2">−2·x = −2x and −2·3 = −6 ✓</span><br>= (x + 3)(x − 2)</div><p class="tip">If you took out +2, you’d get 2(−x − 3), which doesn’t match (x + 3).</p>`},
- {id:'r7',t:'fill',q:`Group ${M('x² + 3x − 2x − 6')} with a negative GCF in the second group.`,parts:['x( x + 3 ) −',{n:true,w:56},'( x +',{n:true,w:56},')'],key:[2,3],hint:'Factor −2 out of −2x − 6.'},
- E('r8',`Finish: factor ${M('x² + 3x − 2x − 6')}.`,[-6,1,1],'(x + 3)(x − 2)'),
- {id:'r9',t:'fill',q:`Now with a number in front of x². Group ${M('3x² + 6x + 2x + 4')}.`,parts:[{n:true,w:56},'x( x +',{n:true,w:56},') +',{n:true,w:56},'( x +',{n:true,w:56},')'],key:[3,2,2,2],hint:'GCF of 3x² + 6x is 3x. GCF of 2x + 4 is 2.'},
- E('r10',`Finish: factor ${M('3x² + 6x + 2x + 4')}.`,[4,8,3],'(x + 2)(3x + 2)',{hint:'Take out (x + 2). What is left is 3x + 2.'}),
- E('r11',`On your own: factor ${M('6x² + 9x + 4x + 6')}.`,[6,13,6],'(2x + 3)(3x + 2)',{hint:'First group: 3x(2x + 3). Second group: 2(2x + 3).'}),
- E('r12',`On your own: factor ${M('2x² − 8x − 3x + 12')}.`,[12,-11,2],'(x − 4)(2x − 3)',{hint:'First group: 2x(x − 4). Second group starts with a minus, so take out −3: −3(x − 4).'})
+ {t:'learn',title:'A group can be the common factor',html:`<p>Both parts below have <b>(x + 2)</b>. Think: 3 apples + x apples = (3 + x) apples.</p><div class="work">3<b class="hl">(x + 2)</b> + x<b class="hl">(x + 2)</b> = <b class="hl">(x + 2)</b>(3 + x)</div>`},
+ {id:'k1',t:'mc',q:`What do ${M('5(x + 4)')} and ${M('x(x + 4)')} both have?`,opts:['5','x','(x + 4)','5x'],key:2,msgs:['Only the first part has a 5.','Only the second part has an x out front.','Both parts have (x + 4).','5x isn’t in either part.']},
+ {id:'k2',t:'mc',q:`Take ${M('(x + 4)')} out of ${M('5(x + 4) + x(x + 4)')}. What is left?`,opts:['(5 + x)','(5x)','(x + 4)','5'],key:0,msgs:['From the first part 5 is left, from the second x is left: (5 + x).','The 5 and the x are added, not multiplied.','(x + 4) is what you took out.','Don’t forget the x from the second part.']},
+ {id:'k3',t:'mc',q:`So ${M('5(x + 4) + x(x + 4)')} = ?`,opts:['(x + 4)(x + 5)','(x + 4)(5x)','(x + 4)²','5x(x + 4)'],key:0,msgs:['(5 + x) is the same as (x + 5).','5 and x are added, so it is (x + 5), not 5x.','Only one (x + 4) comes out. What’s left is (x + 5).','5 and x are added, not multiplied.']},
+ E('k4',`Your turn. Factor out the common group: ${M('2x(x − 3) − 7(x − 3)')}`,[21,-13,2],'(x − 3)(2x − 7)',{opts:{equalOnly:true},hint:'Take out (x − 3). What is left from each part? 2x and −7.'}),
+
+ {t:'learn',title:'Factoring 4 terms by grouping',html:`<ol class="steps-list"><li>Split the 4 terms into <b>two groups</b>: first two, last two.</li><li>Take the <b>GCF out of each group</b>.</li><li>The parentheses should <b>match</b>.</li><li>Take out the matching group.</li></ol>`},
+ {t:'story',html:`<h2>Problem 1: ${M('x² + 2x + 3x + 6')}</h2>`},
+ {id:'k5',t:'mc',q:'Step 1: which two terms make the <b>first group</b>?',opts:['x² + 2x','x² + 6','2x + 3x'],key:0,msgs:['The first two terms go together.','Group the first two terms, then the last two.','Group the first two terms, then the last two.']},
+ {id:'k6',t:'mc',q:`Step 2: what is the GCF of the first group, ${M('x² + 2x')}?`,opts:['x','2','2x','x²'],key:0,msgs:['Both terms have an x. 1 and 2 only share 1.','x² has no 2 in front.','x² has no 2 in front, so 2x doesn’t go into it.','x² doesn’t go into 2x.']},
+ {id:'k7',t:'fill',q:'Take out the x.',parts:['x² + 2x = x( x +',{n:true,w:56},')'],key:[2],tip:'x times what = 2x?'},
+ {id:'k8',t:'mc',q:`What is the GCF of the second group, ${M('3x + 6')}?`,opts:['3','x','3x','6'],key:0,msgs:['3 divides both.','6 has no x.','6 has no x, so 3x doesn’t go into it.','6 doesn’t go into 3x.']},
+ {id:'k9',t:'fill',q:'Take out the 3.',parts:['3x + 6 = 3( x +',{n:true,w:56},')'],key:[2],tip:'3 times what = 6?'},
+ {id:'k10',t:'mc',q:`Step 3: now we have ${M('x(x + 2) + 3(x + 2)')}. Do the parentheses match?`,opts:['Yes, both are (x + 2)','No'],key:0,msgs:['Matching parentheses mean you are on the right track.','Look again: x(x + 2) and 3(x + 2).']},
+ {id:'k11',t:'mc',q:`Step 4: take out ${M('(x + 2)')}. What is left?`,opts:['(x + 3)','(3x)','(x + 2)','(x · 3)'],key:0,msgs:['From x(x + 2) the x is left. From 3(x + 2) the 3 is left: (x + 3).','x and 3 are added, not multiplied.','That’s the group you took out.','x and 3 are added, not multiplied.']},
+ E('k12',`Write ${M('x² + 2x + 3x + 6')} in factored form.`,[6,5,1],'(x + 2)(x + 3)',{hint:'The group you took out, times what was left: (x + 2)(x + 3).'}),
+
+ {t:'story',html:`<h2>Problem 2: ${M('x² − 4x + 5x − 20')}</h2>`},
+ {id:'k13',t:'fill',q:`First group: ${M('x² − 4x')}.`,parts:['x² − 4x =',['x','4','4x'],'( x −',{n:true,w:56},')'],key:['x',4],tip:'The GCF is x. x times what = 4x?'},
+ {id:'k14',t:'fill',q:`Second group: ${M('5x − 20')}.`,parts:['5x − 20 =',['5','x','5x'],'( x −',{n:true,w:56},')'],key:['5',4],tip:'The GCF is 5. 5 times what = 20?'},
+ {id:'k15',t:'mc',q:`Now we have ${M('x(x − 4) + 5(x − 4)')}. Factored form?`,opts:['(x − 4)(x + 5)','(x − 4)(5x)','(x + 5)(x + 4)','(x − 4)²'],key:0,msgs:['Take out (x − 4); x + 5 is left.','x and 5 are added, not multiplied.','Keep the minus: the group is (x − 4).','Only one (x − 4) comes out.']},
+
+ {t:'learn',title:'When the third term is negative',html:`<p>Take out a <b>negative</b> GCF so the parentheses match.</p><div class="work">−2x − 6 = <b>−2</b>(x + 3) ✓ matches (x + 3)<br>−2x − 6 = 2(−x − 3) ✗ doesn’t match</div>`},
+ {t:'story',html:`<h2>Problem 3: ${M('x² + 3x − 2x − 6')}</h2>`},
+ {id:'k16',t:'fill',q:`First group: ${M('x² + 3x')}.`,parts:['x² + 3x = x( x +',{n:true,w:56},')'],key:[3]},
+ {id:'k17',t:'mc',q:`Second group: ${M('−2x − 6')}. What should you take out so it matches ${M('(x + 3)')}?`,opts:['−2','2','x','−x'],key:0,msgs:['−2(x + 3) = −2x − 6. It matches!','2(−x − 3) doesn’t match (x + 3).','6 has no x.','6 has no x.']},
+ {id:'k18',t:'fill',q:'Take out the −2.',parts:['−2x − 6 = −2( x +',{n:true,w:56},')'],key:[3],tip:'−2 times what = −6?'},
+ E('k19',`Write ${M('x² + 3x − 2x − 6')} in factored form.`,[-6,1,1],'(x + 3)(x − 2)',{hint:'x(x + 3) − 2(x + 3). Take out (x + 3).'}),
+
+ {t:'story',html:`<h2>Problem 4: ${M('3x² + 6x + 2x + 4')}</h2><p>Now there’s a number in front of x².</p>`},
+ {id:'k20',t:'fill',q:`GCF of the first group, ${M('3x² + 6x')}`,parts:['<b>Number part:</b>',{n:true,w:56},'\n','<b>x part:</b>',['no x','x','x²']],key:[3,'x']},
+ {id:'k21',t:'fill',q:'Take the GCF out of each group.',parts:['3x² + 6x = 3x( x +',{n:true,w:56},')','\n','2x + 4 = 2( x +',{n:true,w:56},')'],key:[2,2],tip:'3x times what = 6x? 2 times what = 4?'},
+ E('k22',`Write ${M('3x² + 6x + 2x + 4')} in factored form.`,[4,8,3],'(x + 2)(3x + 2)',{hint:'3x(x + 2) + 2(x + 2). Take out (x + 2); 3x + 2 is left.'}),
+
+ {t:'story',html:`<h2>Problem 5: ${M('6x² + 9x + 4x + 6')}</h2>`},
+ {id:'k23',t:'fill',q:'Take the GCF out of each group.',parts:['6x² + 9x =',{n:true,w:56},'x(',{n:true,w:56},'x +',{n:true,w:56},')','\n','4x + 6 =',{n:true,w:56},'(',{n:true,w:56},'x +',{n:true,w:56},')'],key:[3,2,3,2,2,3],tip:'GCF of 6x² + 9x is 3x. GCF of 4x + 6 is 2.'},
+ E('k24',`Write ${M('6x² + 9x + 4x + 6')} in factored form.`,[6,13,6],'(2x + 3)(3x + 2)'),
+
+ {t:'story',html:`<h2>On your own</h2><p>Group, take out each GCF, then take out the matching group.</p>`},
+ E('k25',`Factor ${M('x² + 5x + 4x + 20')}.`,[20,9,1],'(x + 5)(x + 4)',{hint:'x(x + 5) + 4(x + 5).'}),
+ E('k26',`Factor ${M('x² − 6x + 2x − 12')}.`,[-12,-4,1],'(x − 6)(x + 2)',{hint:'x(x − 6) + 2(x − 6).'}),
+ E('k27',`Factor ${M('2x² − 8x − 3x + 12')}.`,[12,-11,2],'(x − 4)(2x − 3)',{hint:'2x(x − 4). The second group starts with a minus, so take out −3: −3(x − 4).'}),
+ E('k28',`Factor ${M('2x² + 10x − x − 5')}.`,[-5,9,2],'(x + 5)(2x − 1)',{hint:'2x(x + 5). For −x − 5, take out −1: −1(x + 5).'})
 ]},
 
 /* ---------- PART 3: PRODUCT-SUM PUZZLES ---------- */
