@@ -1,7 +1,7 @@
 # Unit 5 Lesson 2: Describing and Graphing Situations (self-guided)
 
 **Student link:** https://marlokos.github.io/Math1-MK/unit5-lesson2/
-**Teacher view:** https://marlokos.github.io/Math1-MK/unit5-lesson2/#teacher (PIN 3109, same as the Quadratics Review)
+**Teacher view:** https://marlokos.github.io/Math1-MK/unit5-lesson2/#teacher (tap your name and enter your PIN)
 
 Students do this whole lesson on their own, without teacher instruction. Each part opens with a **Learn** box that teaches the idea with a worked example. The big questions from the printed lesson are broken into small steps, and students press **Check** after each one. A **Hint** button is on most steps. After two wrong tries a **Show me** button reveals the answer and why, so no student gets stuck. Nothing on the page shows a time.
 
