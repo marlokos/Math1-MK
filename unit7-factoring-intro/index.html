@@ -40,6 +40,8 @@ header.top h1{color:#fff;margin:0}
 .sub{font:500 14px var(--f-ui);opacity:.92}
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 14px var(--f-ui)}
 .pill{background:rgba(255,255,255,.18);border-radius:99px;padding:5px 12px}
+.pillbtn{border:2px solid #fff;color:#fff;font:600 14px var(--f-ui);cursor:pointer;min-height:36px}.pillbtn:hover{background:#fff;color:var(--blue-ink)}
+.card.restartbox{border:2px solid var(--orange);background:var(--orange-soft)}
 .steps{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .step{flex:1 1 100px;background:rgba(255,255,255,.14);color:#fff;border:2px solid transparent;border-radius:10px;padding:7px 10px;font:600 13px/1.25 var(--f-ui);cursor:pointer;text-align:left}
 .step small{display:block;font-weight:500;opacity:.9}
@@ -409,8 +411,17 @@ function pushLive(){if(!DB||!REC)return;try{Promise.resolve(DB.set(`${ROOT}/stud
 function renderStatus(){const el=$('#save');if(el)el.textContent=saveState==='ok'?'Saved on this device':''}
 function renderWho(){
   const w=$('#who');let h='';
-  if(REC&&view!=='login')h+=`<span class="pill">${esc(REC.name)}</span><span class="pill save" id="save" aria-live="polite"></span>`;
+  if(REC&&view!=='login')h+=`<span class="pill">${esc(REC.name)}</span><span class="pill save" id="save" aria-live="polite"></span><button type="button" class="pill pillbtn" id="restart">Start over</button>`;
   w.innerHTML=h;renderStatus();
+  const rb=$('#restart');if(rb)rb.onclick=askRestart;
+}
+function askRestart(){
+  if($('#restartbox'))return;
+  const box=document.createElement('section');box.className='card restartbox';box.id='restartbox';
+  box.innerHTML=`<h3 style="margin:0 0 4px">Go back to the start page?</h3><p style="margin:0 0 8px">Your work is saved. To pick up where you left off, type the same first name.</p><div class="row" style="margin:0"><button type="button" class="btn pri" id="rsyes">Yes, go to the start page</button><button type="button" class="btn" id="rsno">Keep working</button></div>`;
+  $('#app').prepend(box);scrollTo({top:0,behavior:'smooth'});
+  $('#rsno').onclick=()=>box.remove();
+  $('#rsyes').onclick=()=>{if(typeof liveTimer!=='undefined'&&liveTimer){clearTimeout(liveTimer);pushLive()}LS.set(SKEY,'');REC=null;cur=0;saveState='';renderLogin();scrollTo({top:0})};
 }
 function renderSteps(){
   const st=$('#steps');if(view!=='section'){st.hidden=true;return}
