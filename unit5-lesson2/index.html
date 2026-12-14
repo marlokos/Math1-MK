@@ -41,6 +41,10 @@ header.top h1{color:#fff;margin:0}
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 14px var(--f-ui)}
 .pill{background:rgba(255,255,255,.18);border-radius:99px;padding:5px 12px}
 .pillbtn{border:2px solid #fff;color:#fff;font:600 14px var(--f-ui);cursor:pointer;min-height:36px}.pillbtn:hover{background:#fff;color:var(--blue-ink)}
+.tpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.tbtn{font:600 16px var(--f-ui);min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);cursor:pointer}
+.tbtn:hover{border-color:var(--blue)}.tbtn.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.tbtn.all{border-style:dashed}
 .card.restartbox{border:2px solid var(--orange);background:var(--orange-soft)}
 .steps{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .step{flex:1 1 100px;background:rgba(255,255,255,.14);color:#fff;border:2px solid transparent;border-radius:10px;padding:7px 10px;font:600 13px/1.25 var(--f-ui);cursor:pointer;text-align:left}
@@ -205,9 +209,10 @@ const FIREBASE_CONFIG={
 };
 const ROOT='sessions/U5L2';
 /* Class codes: students type one when they sign in; each teacher opens the
-   teacher view with their own code (plus the PIN) and sees only their class.
-   Type ALL in the teacher view to see every class. */
-const CLASSES={KOSA:'Kosan',BARR:'Barrera',CROU:'Crouch',JONE:'Jones'};
+   teacher view with their own code and PIN and sees only their class.
+   Type ALL (with the main PIN, TEACHER.pin) to see every class. */
+const CLASSES={KOSA:{name:'Kosaovich',pin:'3109'},BARR:{name:'Barrera',pin:'3107'},CROU:{name:'Crouch',pin:'3110'},JONE:{name:'Jones',pin:'3108'}};
+const tname=c=>CLASSES[c]?CLASSES[c].name:'';
 const clsRoot=c=>c&&CLASSES[c]?ROOT+'-'+c:ROOT;
 const DB=(()=>{try{if(typeof firebase==='undefined')return null;firebase.initializeApp(FIREBASE_CONFIG);const f=firebase.database();
   return {set:(p,v)=>f.ref(p).set(v),on:(p,cb,err)=>{const r=f.ref(p);const h=r.on('value',x=>cb(x.val()),e=>err&&err(e));return ()=>r.off('value',h)}}}catch(e){return null}})();
@@ -375,13 +380,15 @@ function go(i){cur=Math.max(0,Math.min(SECTIONS.length-1,i));REC.section=cur;que
 function renderLogin(err,nm,cl){
   view='login';renderSteps();renderWho();$('#app').className='wrap';
   const last=nm!=null?nm:(LS.get(SKEY)||''),lastC=cl!=null?cl:(LS.get(SKEY+'-cls')||'');
-  $('#app').innerHTML=`<section class="card login"><h2>Welcome!</h2><p>Type your <b>first name</b> and your teacher’s <b>class code</b>. If you already started on this device, use the same name to pick up where you left off.</p><form id="lf"><label for="fname" class="save">First name</label><input id="fname" type="text" autocomplete="given-name" maxlength="30" value="${esc(last)}"><label for="fcls" class="save" style="display:block;margin-top:12px">Class code</label><input id="fcls" type="text" autocomplete="off" autocapitalize="characters" maxlength="6" placeholder="e.g. ABCD" style="text-transform:uppercase;letter-spacing:.15em;font-weight:700" value="${esc(lastC)}"><div class="row"><button class="btn pri" type="submit">Start</button></div>${err?`<div class="warn">${esc(err)}</div>`:''}</form></section>`;
-  $('#lf').addEventListener('submit',e=>{e.preventDefault();join($('#fname').value,$('#fcls').value)});
+  let pick=CLASSES[lastC]?lastC:'';
+  $('#app').innerHTML=`<section class="card login"><h2>Welcome!</h2><form id="lf"><div class="save">1. Tap your teacher</div><div class="tpick" role="radiogroup" aria-label="Your teacher">${Object.entries(CLASSES).map(([c,t])=>`<button type="button" class="tbtn${c===pick?' on':''}" data-cls="${c}" role="radio" aria-checked="${c===pick}">${esc(t.name)}</button>`).join('')}</div><label for="fname" class="save" style="display:block;margin-top:14px">2. Type your first name</label><input id="fname" type="text" autocomplete="given-name" maxlength="30" value="${esc(last)}"><div class="row"><button class="btn pri" type="submit">Start</button></div><p class="save" style="margin-top:10px">Coming back? Pick the same teacher and type the same name to pick up where you left off.</p>${err?`<div class="warn">${esc(err)}</div>`:''}</form></section>`;
+  $('#app').querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>{pick=b.dataset.cls;$('#app').querySelectorAll('.tbtn').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});$('#fname').focus()});
+  $('#lf').addEventListener('submit',e=>{e.preventDefault();join($('#fname').value,pick)});
 }
 function join(raw,rawC){
   const name=String(raw||'').trim().replace(/\s+/g,' '),cls=String(rawC||'').trim().toUpperCase();
-  if(!name)return renderLogin('Type your first name first.',name,cls);
-  if(!CLASSES[cls])return renderLogin(cls?'That class code isn’t right. Check with your teacher.':'Type your class code.',name,cls);
+  if(!name)return renderLogin('Type your first name.',name,cls);
+  if(!CLASSES[cls])return renderLogin('Tap your teacher’s name first.',name,cls);
   REC=LS.get(recKey(name,cls))||LS.get(recKey(name))||{name,started:Date.now(),updated:Date.now(),sent:0,section:0,answers:{},checks:{}};
   REC.cls=cls;REC.name=name;REC.sid=REC.sid||newId(12);REC.answers=REC.answers||{};REC.checks=REC.checks||{};cur=REC.section||0;queueSave();renderSection();scrollTo({top:0});
 }
@@ -517,7 +524,7 @@ function renderDone(){
    one row per student. A downloaded responses .csv from the Google Sheet
    can also be opened here as a backup.
    ===================================================================== */
-const T={code:null,unsubs:[],liveBy:{},unlocked:false,recs:[],live:{},liveOn:false,src:'',err:'',latest:true,sel:null,key:false,loading:false};
+const T={pick:'',code:null,unsubs:[],liveBy:{},unlocked:false,recs:[],live:{},liveOn:false,src:'',err:'',latest:true,sel:null,key:false,loading:false};
 try{const c=sessionStorage.getItem('u5l2-t');if(c&&(c==='ALL'||CLASSES[c])){T.code=c;T.unlocked=true}}catch(e){}
 function csvCell(v){v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function parseCsv(t){const rows=[];let row=[],cur='',q=false;
@@ -564,16 +571,17 @@ function ptsOf(a){const out=[];String(a||'').replace(/\((-?[\d.]+), (-?[\d.]+)\)
 function renderTeacher(){
   view='teacher';$('#steps').hidden=true;$('#app').className='wide';
   $('#who').innerHTML='<span class="pill">Teacher view</span>';
-  if(!T.unlocked){$('#app').innerHTML=`<section class="card login"><h2>Teacher view</h2><form id="tpf"><label for="tcode" class="save">Your class code</label><input id="tcode" type="text" autocomplete="off" autocapitalize="characters" maxlength="6" style="text-transform:uppercase;letter-spacing:.15em;font-weight:700"><label for="tpin" class="save" style="display:block;margin-top:12px">PIN</label><input id="tpin" type="text" inputmode="numeric" autocomplete="off"><div class="row"><button class="btn pri" type="submit">Open</button><a href="#">Back to the lesson</a></div>${T.err?`<div class="warn">${esc(T.err)}</div>`:''}</form></section>`;
-    $('#tpf').onsubmit=e=>{e.preventDefault();const code=$('#tcode').value.trim().toUpperCase();if(code!=='ALL'&&!CLASSES[code]){T.err='That class code isn’t on the list.';return renderTeacher()}if($('#tpin').value.trim()===TEACHER.pin){T.code=code;T.unlocked=true;T.err='';T.sel=null;try{sessionStorage.setItem('u5l2-t',code)}catch(e){}startLive();renderTeacher();fetchLive()}else{T.err='That PIN isn’t right.';renderTeacher()}};return}
+  if(!T.unlocked){$('#app').innerHTML=`<section class="card login"><h2>Teacher view</h2><form id="tpf"><div class="save">1. Tap your name</div><div class="tpick" role="radiogroup" aria-label="Teacher">${Object.entries(CLASSES).map(([c,t])=>`<button type="button" class="tbtn${c===T.pick?' on':''}" data-cls="${c}" role="radio" aria-checked="${c===T.pick}">${esc(t.name)}</button>`).join('')}<button type="button" class="tbtn all${T.pick==='ALL'?' on':''}" data-cls="ALL" role="radio" aria-checked="${T.pick==='ALL'}">All classes</button></div><label for="tpin" class="save" style="display:block;margin-top:14px">2. Enter your PIN</label><input id="tpin" type="password" inputmode="numeric" autocomplete="off"><div class="row"><button class="btn pri" type="submit">Open</button><a href="#">Back to the lesson</a></div>${T.err?`<div class="warn">${esc(T.err)}</div>`:''}</form></section>`;
+    $('#tpf').onsubmit=e=>{e.preventDefault();const code=T.pick||'';if(code!=='ALL'&&!CLASSES[code]){T.err='Tap your name first.';return renderTeacher()}const pin=$('#tpin').value.trim();if(code==='ALL'?pin===TEACHER.pin:pin===CLASSES[code].pin){T.code=code;T.unlocked=true;T.err='';T.sel=null;try{sessionStorage.setItem('u5l2-t',code)}catch(e){}startLive();renderTeacher();fetchLive()}else{T.err='That PIN isn’t right.';renderTeacher()}};
+    $('#tpf').querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>{T.pick=b.dataset.cls;$('#tpf').querySelectorAll('.tbtn').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});$('#tpin').focus()});return}
   if(T.key)return renderKey();
   const list=shown();
-  let h=`<div class="bar1"><h2>Unit 5 Lesson 2 results</h2><div class="row" style="margin:0"><span class="pill" style="background:var(--blue-soft);color:var(--blue-ink)">${T.code==='ALL'?'All classes':esc(CLASSES[T.code])+' · '+esc(T.code)}</span><button class="btn" id="swc">Switch class</button><button class="btn pri" id="csv" ${list.length?'':'disabled'}>Download CSV</button><button class="btn" id="keyb">Answer key</button></div></div>
+  let h=`<div class="bar1"><h2>Unit 5 Lesson 2 results</h2><div class="row" style="margin:0"><span class="pill" style="background:var(--blue-soft);color:var(--blue-ink)">${T.code==='ALL'?'All classes':esc(tname(T.code))+' · '+esc(T.code)}</span><button class="btn" id="swc">Switch class</button><button class="btn pri" id="csv" ${list.length?'':'disabled'}>Download CSV</button><button class="btn" id="keyb">Answer key</button></div></div>
   <p class="save">${esc(T.loading?'Loading the class list…':list.length?'Updates live as students work. Click a student to see every answer.':'No students yet. They appear here as soon as they type their name and start.')}${T.src?' · '+esc(T.src):''}</p>${T.err?`<div class="warn">${esc(T.err)}</div>`:''}`;
   if(list.length){
     const avg=Math.round(list.reduce((a,r)=>a+(r.ok||0)/AUTO.length,0)/list.length*100);
     h+=`<div class="stats"><div class="stat"><b>${list.length}</b>students</div><div class="stat"><b>${avg}%</b>average checked steps correct</div><div class="stat"><b>${list.reduce((a,r)=>a+(r.shown||0),0)}</b>times “Show me” was used</div></div>
-    <div class="tgrid" style="margin-top:10px"><div class="scroll"><table class="tt"><thead><tr><th>Student</th><th class="nw">Checked correct</th><th>Steps done</th><th class="hm">Show me</th><th class="hm">Last saved</th></tr></thead><tbody>${list.map((r,i)=>`<tr data-i="${i}" class="${T.sel===i?'sel':''}"><td><b>${esc(r.name)}</b><br><span class="save">${T.code==='ALL'?esc(CLASSES[r.cls]||'No class code')+' · ':''}${esc(r.status)}</span></td><td class="nw">${r.ok??'–'}/${AUTO.length}</td><td class="nw"><span class="meter"><i style="width:${Math.round((r.done||0)/REQ.length*100)}%"></i></span>${r.done??'–'}/${REQ.length}</td><td class="hm">${r.shown??''}</td><td class="hm nw">${esc(r.tsText)}</td></tr>`).join('')}</tbody></table></div><div class="detail" id="det">${detailHTML(list)}</div></div>`;
+    <div class="tgrid" style="margin-top:10px"><div class="scroll"><table class="tt"><thead><tr><th>Student</th><th class="nw">Checked correct</th><th>Steps done</th><th class="hm">Show me</th><th class="hm">Last saved</th></tr></thead><tbody>${list.map((r,i)=>`<tr data-i="${i}" class="${T.sel===i?'sel':''}"><td><b>${esc(r.name)}</b><br><span class="save">${T.code==='ALL'?esc(tname(r.cls)||'No class code')+' · ':''}${esc(r.status)}</span></td><td class="nw">${r.ok??'–'}/${AUTO.length}</td><td class="nw"><span class="meter"><i style="width:${Math.round((r.done||0)/REQ.length*100)}%"></i></span>${r.done??'–'}/${REQ.length}</td><td class="hm">${r.shown??''}</td><td class="hm nw">${esc(r.tsText)}</td></tr>`).join('')}</tbody></table></div><div class="detail" id="det">${detailHTML(list)}</div></div>`;
   }
   h+=`<details style="margin-top:22px"><summary class="save" style="cursor:pointer">Backup: open a responses .csv from the Google Sheet</summary><p class="save">If a student’s work is missing above, download your Google Form’s response Sheet as .csv and open it here. This lesson’s submitted rows are added to the list.</p><label class="btn small">Open responses .csv<input type="file" id="file" accept=".csv,text/csv" hidden></label></details>`;
   $('#app').innerHTML=h;
@@ -603,7 +611,7 @@ function downloadClass(list){
   const head=['Class','Teacher','Last saved','Name','Status','Checked correct','Checked total','Steps done','Steps total','Right on first try','Show me used'];
   QS.forEach(q=>{head.push(`${q.tag} ${plain(q.q).slice(0,50)}`);if(isAuto(q))head.push(`${q.tag} result`)});
   const out=[head];
-  list.forEach(r=>{const row=[r.cls||'',CLASSES[r.cls]||'',r.tsText,r.name,r.status,r.ok,AUTO.length,r.done,REQ.length,r.first,r.shown];QS.forEach(q=>{const it=r.items[q.tag]||{st:'',a:''};row.push(it.a);if(isAuto(q))row.push(it.st)});out.push(row)});
+  list.forEach(r=>{const row=[r.cls||'',tname(r.cls),r.tsText,r.name,r.status,r.ok,AUTO.length,r.done,REQ.length,r.first,r.shown];QS.forEach(q=>{const it=r.items[q.tag]||{st:'',a:''};row.push(it.a);if(isAuto(q))row.push(it.st)});out.push(row)});
   const csv='﻿'+out.map(r=>r.map(csvCell).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download=`U5L2-Functions-${T.code||'class'}-results-${dayKey(Date.now())}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);

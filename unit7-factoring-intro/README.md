@@ -1,7 +1,7 @@
 # Unit 7: Introduction to Factoring (self-guided)
 
 **Student link:** https://marlokos.github.io/Math1-MK/unit7-factoring-intro/
-**Teacher view:** https://marlokos.github.io/Math1-MK/unit7-factoring-intro/#teacher (class code + PIN 3109)
+**Teacher view:** https://marlokos.github.io/Math1-MK/unit7-factoring-intro/#teacher (tap your name + your PIN)
 
 Students work through this on their own, one step at a time, like the "Undo It!" activity:
 - Students can jump to any part with the buttons at the top. Finished parts show ✓.
@@ -24,24 +24,17 @@ Students work through this on their own, one step at a time, like the "Undo It!"
 | 6. The a·c Method | Two fully guided trinomials (find a, b, c, a·c → diamond → split the middle term → group), one with less help, the a = 1 shortcut, independent problems, GCF-first (4x² + 10x − 6), and an optional challenge |
 | Wrap-up | Factoring flowchart, a final "factor completely" problem, a 1–4 self-rating on each of the four skills, an optional question |
 
-## Class codes
+## Teachers and classes
 
-Students type their **first name** and their teacher's **class code** when they sign in:
+On the start page, students **tap their teacher** (Kosaovich, Barrera, Crouch or Jones) and type their first name. Each class's work is saved separately.
 
-| Teacher | Class code |
-| --- | --- |
-| Kosan | KOSA |
-| Barrera | BARR |
-| Crouch | CROU |
-| Jones | JONE |
-
-In the teacher view, each teacher enters **their class code and the PIN (3109)**. They see only their own students, and **Download CSV** gives just their class. Enter **ALL** as the code to see every class together (the CSV then has a Class column for sorting). **Switch class** goes back to the code screen. To add or rename a class, edit `CLASSES` near the top of the script in `index.html`.
+In the teacher view, a teacher **taps their name and enters their own PIN**. They see only their own students, and **Download CSV** gives just their class. **All classes** (Kosaovich's PIN only) shows everyone together, and the CSV then has Class and Teacher columns. **Switch class** goes back to the sign-in screen. Teacher names and PINs are in `CLASSES` near the top of the script in `index.html`.
 
 ## Results (CSV)
 
 **Start over** (top bar) erases that student’s answers, after a confirm, and returns to the start page.
 
-Students type their **first name** and class code, and their work saves as they go, both on their device and to the class list. Open the teacher view, enter the PIN, and you'll see each student live (Working or Turned in). Press **Download CSV** for one row per student with:
+Students type their **first name** (after tapping their teacher), and their work saves as they go, both on their device and to the class list. Open the teacher view, enter the PIN, and you'll see each student live (Working or Turned in). Press **Download CSV** for one row per student with:
 
 - score and steps done
 - right on the first try, and Show me used

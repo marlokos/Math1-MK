@@ -24,23 +24,16 @@ Learning targets:
 | Practice 2 | Panthers score table (points gained, touchdowns and field goals, then a story), ribbon prices, the vertical line test and five function / not-a-function items, Noah's afternoon graph, the 20%-off book sale |
 | Wrap-up | Lesson summary, 1–4 self-rating on each learning target, finish-the-sentence definition with examples, an optional question |
 
-## Class codes
+## Teachers and classes
 
-Students type their **first name** and their teacher's **class code** when they sign in:
+On the start page, students **tap their teacher** (Kosaovich, Barrera, Crouch or Jones) and type their first name. Each class's work is saved separately.
 
-| Teacher | Class code |
-| --- | --- |
-| Kosan | KOSA |
-| Barrera | BARR |
-| Crouch | CROU |
-| Jones | JONE |
-
-In the teacher view, each teacher enters **their class code and the PIN (3109)**. They see only their own students, and **Download CSV** gives just their class. Enter **ALL** as the code to see every class together (the CSV then has a Class column for sorting). **Switch class** goes back to the code screen. To add or rename a class, edit `CLASSES` near the top of the script in `index.html`.
+In the teacher view, a teacher **taps their name and enters their own PIN**. They see only their own students, and **Download CSV** gives just their class. **All classes** (Kosaovich's PIN only) shows everyone together, and the CSV then has Class and Teacher columns. **Switch class** goes back to the sign-in screen. Teacher names and PINs are in `CLASSES` near the top of the script in `index.html`.
 
 ## Getting the results (CSV)
 
 1. Students type their **first name** and work. Their work saves as they go, both on their device and to the class list your teacher view reads (the same Firebase database as the other Math 1 activities). On the last page they press **Submit results**, which also sends a copy to the Quadratics Review's Google Form, just like that activity.
-2. Open **https://marlokos.github.io/Math1-MK/unit5-lesson2/#teacher** and enter your class code and PIN **3109**. Students appear as soon as they start and update live, marked **Working** or **Submitted**.
+2. Open **https://marlokos.github.io/Math1-MK/unit5-lesson2/#teacher** and tap your name and enter your PIN. Students appear as soon as they start and update live, marked **Working** or **Submitted**.
 3. Press **Download CSV**. You get one row per student: name, status, checked correct, steps done, right on first try, Show me used, then a column for every step's answer and a column saying whether it was correct.
 
 Click a student to see every answer, with their graphs redrawn. **Answer key** lists every answer and sample written responses. At the bottom, **Backup: open a responses .csv** adds any submitted rows from the Google Sheet if a student's work didn't reach the class list.
