@@ -26,6 +26,8 @@ Students work through this on their own, one step at a time, like the "Undo It!"
 
 ## Results (CSV)
 
+**Start over** (top bar) erases that student’s answers, after a confirm, and returns to the start page.
+
 Students type their **first name** and their work saves as they go, both on their device and to the class list. Open the teacher view, enter the PIN, and you'll see each student live (Working or Turned in). Press **Download CSV** for one row per student with:
 
 - score and steps done

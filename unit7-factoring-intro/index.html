@@ -448,10 +448,13 @@ function renderWho(){
 function askRestart(){
   if($('#restartbox'))return;
   const box=document.createElement('section');box.className='card restartbox';box.id='restartbox';
-  box.innerHTML=`<h3 style="margin:0 0 4px">Go back to the start page?</h3><p style="margin:0 0 8px">Your work is saved. To pick up where you left off, type the same first name.</p><div class="row" style="margin:0"><button type="button" class="btn pri" id="rsyes">Yes, go to the start page</button><button type="button" class="btn" id="rsno">Keep working</button></div>`;
+  box.innerHTML=`<h3 style="margin:0 0 4px">Start over?</h3><p style="margin:0 0 8px">This <b>erases all of your answers</b> and takes you back to the very beginning. You can’t undo this.</p><div class="row" style="margin:0"><button type="button" class="btn pri" id="rsyes">Yes, erase and start over</button><button type="button" class="btn" id="rsno">Keep working</button></div>`;
   $('#app').prepend(box);scrollTo({top:0,behavior:'smooth'});
   $('#rsno').onclick=()=>box.remove();
-  $('#rsyes').onclick=()=>{if(typeof liveTimer!=='undefined'&&liveTimer){clearTimeout(liveTimer);pushLive()}LS.set(SKEY,'');REC=null;cur=0;saveState='';renderLogin();scrollTo({top:0})};
+  $('#rsyes').onclick=()=>{if(typeof liveTimer!=='undefined'&&liveTimer)clearTimeout(liveTimer);
+    REC={name:REC.name,sid:REC.sid,started:Date.now(),updated:Date.now(),sent:0,section:0,answers:{},checks:{},sig:{}};
+    LS.set(recKey(REC.name),REC);pushLive();
+    LS.set(SKEY,'');REC=null;cur=0;saveState='';renderLogin();scrollTo({top:0})};
 }
 const complete=q=>isAuto(q)?!!(REC.checks[q.id]&&REC.checks[q.id].ok):isAnswered(q,REC.answers[q.id]);
 const secDone=i=>REQ.filter(q=>q.sec===SECTIONS[i].id).every(complete);
