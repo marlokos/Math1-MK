@@ -3,16 +3,22 @@
 **Student link:** https://marlokos.github.io/Math1-MK/unit7-factoring-intro/
 **Teacher view:** https://marlokos.github.io/Math1-MK/unit7-factoring-intro/#teacher (PIN 3109)
 
-Students work through this on their own. Each part opens with a **Learn** box and a worked example, then builds from small fill-in steps to full problems. Every step has **Check**, most have a **Hint**, and after two tries **Show me** reveals the answer. When students type a factored answer, the page multiplies it back out and tells them what went wrong. For example: "your answer multiplies out to x² + 6x + 8," "(4x − 2) still has a common factor of 2," or "(2x² + 5x − 3) can still be factored."
+Students work through this on their own, one step at a time, like the "Undo It!" activity:
+- Each part stays **locked** until the one before it is finished.
+- Inside a part, the next step appears only after the current one is right.
+- Choice questions are buttons that check right away, with feedback for each wrong choice.
+- Parts 1 and 3 use a fill-in **box (area) model**: distributing fills the boxes, and factoring fills the top and side.
+
+ Each part opens with a **Learn** box and a worked example, then builds from small fill-in steps to full problems. Every step has **Check**, most have a **Hint**, and after two tries **Show me** reveals the answer. When students type a factored answer, the page multiplies it back out and tells them what went wrong. For example: "your answer multiplies out to x² + 6x + 8," "(4x − 2) still has a common factor of 2," or "(2x² + 5x − 3) can still be factored."
 
 ## The sequence
 
 | Part | What students do |
 | --- | --- |
 | Start here | Goals, how the page works, practice typing x² and parentheses |
-| 1. Multiply ↔ Factor | Six distributing problems (numbers, then x's, then three terms), then the same kinds of problems backward as fill-ins, and checking a factored form by multiplying |
-| 2. Finding the GCF | GCF of six number pairs, GCF of x-powers (x² and x, x³ and x², x and 5…), then number and x part together for seven expressions, plus a common-mistake question |
-| 3. Factor out the GCF | Guided step-by-step factoring (find the GCF, divide each term, write the answer), fill-in practice, then nine to factor on their own |
+| 1. Multiply ↔ Factor | Box model for distributing (2(x + 5), 3(x − 4), x(x + 6), 2x(x + 3)) with "so the answer is…" buttons, one without the box, then the box backward: the products are given and students find what goes on top. Ends with checking a factored form by multiplying |
+| 2. Finding the GCF | Common factors of 12 and 18, then the greatest; a short GCF practice table; x-powers one at a time (x³ and x², x² and 5…); number and x part together for seven expressions; a common-mistake question |
+| 3. Factor out the GCF | Problems worked in 3 steps: find the GCF (the side), divide in the box (the top), write GCF(top). Three with the box, one without, then eight on their own |
 | 4. Factor by Grouping | A binomial as a common factor, the 4-step grouping process, the negative-GCF case, then a = 1 and a ≠ 1 problems (up to 2x² − 8x − 3x + 12) |
 | 5. Multiply & Add Puzzles | Diamond puzzles: list factor pairs, a sign-rules table, then 8 puzzles with positive and negative products and sums |
 | 6. The a·c Method | Two fully guided trinomials (find a, b, c, a·c → diamond → split the middle term → group), one with less help, the a = 1 shortcut, independent problems, GCF-first (4x² + 10x − 6), and an optional challenge |

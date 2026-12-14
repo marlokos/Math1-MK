@@ -151,6 +151,25 @@ footer a{color:var(--blue-ink)}
 .work{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.1em;line-height:1.9;background:var(--paper);border-radius:8px;padding:8px 12px;border:1px solid var(--line)}
 .work .note2{font:13px var(--f-body);color:var(--muted);margin-left:10px}
 .signs td,.signs th{padding:6px 10px}
+.cbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.cbtn{font:600 17px var(--f-body);min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer;text-align:center}
+.cbtn:hover:not(:disabled):not(.no):not(.ok){border-color:var(--blue);background:var(--blue-soft)}.cbtn:disabled{cursor:default}
+.cbtn.ok{border-color:var(--good);background:var(--good-soft);color:var(--good)}.cbtn.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.card.donecard{border-color:var(--good);background:color-mix(in srgb,var(--good-soft) 45%,var(--paper))}
+.ck{flex:none;font:700 13px var(--f-ui);color:var(--good);white-space:nowrap}
+.card.fresh{animation:fresh 1.2s ease-out}@keyframes fresh{from{box-shadow:0 0 0 4px var(--blue)}to{box-shadow:0 0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.card.fresh{animation:none}}
+.parthead{margin:0 0 12px}.ptag{display:inline-block;font:700 13px var(--f-ui);color:var(--orange-ink);background:var(--orange-soft);border-radius:99px;padding:4px 12px}
+.step.locked{opacity:.55;cursor:not-allowed}
+button.big{font-size:17px;padding:12px 22px}
+input.good{border-color:var(--good)!important;background:var(--good-soft)!important}input.bad{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.area{border-collapse:collapse;margin:12px auto;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:20px}
+.area th,.area td{text-align:center;padding:6px}
+.area .corner{color:var(--muted);font:600 16px var(--f-ui)}
+.area .top,.area .side{color:var(--blue-ink);font-weight:700}
+.area .cell{width:120px;height:84px;border:2.5px solid var(--blue);background:var(--blue-soft)}
+.area .given{display:inline-block;min-width:40px}
+.area input.ain{width:92px;text-align:center;font:600 18px ui-monospace,Menlo,Consolas,monospace;padding:6px}
 @media(max-width:820px){.tgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static;max-height:none}}
 @media(max-width:640px){.split,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:1fr}.fig{height:290px}.tt .hm{display:none}body{font-size:16px}.step small{display:none}}
 </style>
@@ -243,7 +262,7 @@ window.U5=(()=>{
   return {esc,num,near,hasPt,nondec,miniGraph,gridSvg,parse,poly,pstr,factorCheck,diamondCheck};
 })();
 </script>
-<script src="lesson.js?v=2"></script>
+<script src="lesson.js?v=3"></script>
 <script>
 {
 /* =====================================================================
@@ -287,7 +306,7 @@ $('#ttl').textContent=L.title;$('#subt').textContent=L.sub;document.title=L.sub.
 const QS=[];SECTIONS.forEach(s=>{let k=0;s.items.forEach(q=>{if(q.id){q.sec=s.id;q.tag=s.short+(++k);QS.push(q)}})});
 const QBY=Object.fromEntries(QS.map(q=>[q.id,q]));
 const fillInputs=q=>q.parts.filter(p=>typeof p!=='string');
-const isAuto=q=>!q.nocheck&&(q.check||(q.key!==undefined&&!(q.t==='fill'&&q.key.every(k=>k===null))))&&q.t!=='text'&&q.t!=='scale';
+const isAuto=q=>!q.nocheck&&(q.t==='area'||q.check||(q.key!==undefined&&!(q.t==='fill'&&q.key.every(k=>k===null))))&&q.t!=='text'&&q.t!=='scale';
 const AUTO=QS.filter(isAuto);
 const REQ=QS.filter(q=>!q.opt);
 
@@ -299,18 +318,22 @@ function isAnswered(q,v){
   if(q.t==='table'||q.t==='fill'||q.t==='match')return Array.isArray(v)&&v.some(x=>String(x??'').trim());
   if(q.t==='diamond')return Array.isArray(v)&&v.every(x=>String(x??'').trim());
   if(q.t==='expr')return String(v).trim().length>0;
+  if(q.t==='area')return Array.isArray(v)&&v.some(x=>String(x??'').trim());
   if(q.t==='scale')return Array.isArray(v)&&v.filter(Boolean).length===q.items.length;
   return v!=='';
 }
 function grade(q,v,A){
   if(!isAnswered(q,v))return{ok:false,msg:'Answer first, then check.',blank:true};
   if(q.check)return q.check(v,A||{});
-  if(q.t==='mc')return +v===q.key?{ok:true,msg:'Correct! '+(q.why||'')}:{ok:false,msg:'Not yet. Reread the choices and try again.'};
+  if(q.t==='mc')return +v===q.key?{ok:true,msg:(q.msgs&&q.msgs[q.key])||('Correct! '+(q.why||''))}:{ok:false,msg:(q.msgs&&q.msgs[+v])||'Not yet. Try another choice.'};
   if(q.t==='multi'){const s=[...v].map(Number).sort().join(),k=[...q.key].sort().join();return s===k?{ok:true,msg:'Correct! '+(q.why||'')}:{ok:false,msg:'Not yet. '+(v.length<q.key.length?'There are more correct choices.':'At least one choice you picked is not true.')}}
   if(q.t==='match'){const wrong=q.key.filter((k,i)=>v[i]!==k).length;return !wrong?{ok:true,msg:'All correct!'}:{ok:false,msg:`${wrong} of ${q.key.length} are not right yet.`}}
-  if(q.t==='fill'){const ins=fillInputs(q);let wrong=0;q.key.forEach((k,i)=>{if(k===null)return;const x=v[i];if(typeof k==='number'?!near(num(x),k):x!==k)wrong++});
+  if(q.t==='fill'){const ins=fillInputs(q);let wrong=0;const marks=q.key.map((k,i)=>{if(k===null)return null;const x=v[i];const bad=typeof k==='number'?!near(num(x),k):x!==k;if(bad)wrong++;return !bad});
     if(ins.some((p,i)=>p.s&&!String(v[i]||'').trim()))return{ok:false,msg:'Fill in every blank.',blank:true};
-    return !wrong?{ok:true,msg:'Correct!'}:{ok:false,msg:wrong===1?'One part is not right yet.':wrong+' parts are not right yet.'}}
+    return !wrong?{ok:true,msg:q.good||'Correct!'}:{ok:false,marks,msg:(wrong===1?'The red box is not right yet.':'The red boxes are not right yet.')+(q.tip?' '+q.tip:'')}}
+  if(q.t==='area'){const U=window.U5;const marks=q.keys.map((k,i)=>{try{const P=U.poly(U.parse(v[i]));const a=P.slice(),b=k.slice();while(a.length<b.length)a.push(0);while(b.length<a.length)b.push(0);return a.every((x,j)=>Math.abs(x-b[j])<1e-9)}catch(e){return false}});
+    if(q.keys.some((k,i)=>!String(v[i]??'').trim()))return{ok:false,msg:'Fill in every box.',blank:true};
+    return marks.every(Boolean)?{ok:true,msg:q.good||'Every box is right!'}:{ok:false,marks,msg:'The red boxes are not right yet. '+(q.tip||'')}}
   return{ok:false,msg:''};
 }
 function showText(q){
@@ -332,6 +355,7 @@ function fmt(q,v){
   if(q.t==='match')return v.map((x,i)=>`${q.graphs?q.graphs[i][0]:q.cards[i][0]} ${x||'—'}`).join('; ');
   if(q.t==='scale')return v.map((x,i)=>`Target ${i+1}: ${x||'-'}`).join('; ');
   if(q.t==='diamond')return `${v[0]??''} and ${v[1]??''}`;
+  if(q.t==='area')return (v||[]).map(x=>x||'_').join(' | ');
   return String(v);
 }
 
@@ -424,13 +448,17 @@ function askRestart(){
   $('#rsno').onclick=()=>box.remove();
   $('#rsyes').onclick=()=>{if(typeof liveTimer!=='undefined'&&liveTimer){clearTimeout(liveTimer);pushLive()}LS.set(SKEY,'');REC=null;cur=0;saveState='';renderLogin();scrollTo({top:0})};
 }
+const complete=q=>isAuto(q)?!!(REC.checks[q.id]&&REC.checks[q.id].ok):isAnswered(q,REC.answers[q.id]);
+const secDone=i=>REQ.filter(q=>q.sec===SECTIONS[i].id).every(complete);
+function maxOpen(){for(let i=0;i<SECTIONS.length;i++)if(!secDone(i))return i;return SECTIONS.length-1}
 function renderSteps(){
   const st=$('#steps');if(view!=='section'){st.hidden=true;return}
-  st.hidden=false;
-  st.innerHTML=SECTIONS.map((s,i)=>{const qs=REQ.filter(q=>q.sec===s.id);const done=qs.filter(q=>isAnswered(q,REC.answers[q.id])).length;return `<button class="step" data-sec="${i}" aria-current="${i===cur}">${esc(s.title)}${s.name?`<small>${esc(s.name)}</small>`:''}<span class="bar"><i style="width:${qs.length?Math.round(done/qs.length*100):0}%"></i></span></button>`}).join('');
+  st.hidden=false;const mx=maxOpen();
+  st.innerHTML=SECTIONS.map((s,i)=>{const qs=REQ.filter(q=>q.sec===s.id);const done=qs.filter(complete).length;const locked=i>mx;
+    return `<button class="step${locked?' locked':''}" data-sec="${i}" aria-current="${i===cur}" ${locked?'disabled':''}>${locked?'🔒 ':secDone(i)?'✓ ':''}${esc(s.title)}${s.name?`<small>${esc(s.name)}</small>`:''}<span class="bar"><i style="width:${qs.length?Math.round(done/qs.length*100):0}%"></i></span></button>`}).join('');
 }
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;go(+b.dataset.sec)});
-function go(i){cur=Math.max(0,Math.min(SECTIONS.length-1,i));REC.section=cur;queueSave();renderSection();scrollTo({top:0})}
+function go(i){cur=Math.max(0,Math.min(maxOpen(),i));REC.section=cur;queueSave();renderSection();scrollTo({top:0})}
 
 /* ---------- start page ---------- */
 function renderLogin(err){
@@ -443,12 +471,15 @@ function join(raw){
   const name=String(raw||'').trim().replace(/\s+/g,' ');
   if(!name)return renderLogin('Type your first name first.');
   REC=LS.get(recKey(name))||{name,started:Date.now(),updated:Date.now(),sent:0,section:0,answers:{},checks:{}};
-  REC.name=name;REC.sid=REC.sid||newId(12);REC.answers=REC.answers||{};REC.checks=REC.checks||{};cur=REC.section||0;queueSave();renderSection();scrollTo({top:0});
+  REC.name=name;REC.sid=REC.sid||newId(12);REC.answers=REC.answers||{};REC.checks=REC.checks||{};cur=Math.min(REC.section||0,maxOpen());queueSave();renderSection();scrollTo({top:0});
 }
 
 /* ---------- rendering questions ---------- */
 function body(q){
   if(q.t==='text')return `<textarea data-q="${q.id}" aria-label="Your answer"></textarea>`;
+  if(q.t==='mc'&&isAuto(q)){const sel=REC.answers[q.id],c=REC.checks[q.id]||{},done=!!c.ok;
+    return `<div class="cbtns">${q.opts.map((o,i)=>{const on=sel!==undefined&&sel!==''&&+sel===i;return `<button type="button" class="cbtn ${on?(i===q.key?'ok':'no'):''}" data-pick="${q.id}" data-i="${i}" ${done?'disabled':''}>${o}</button>`}).join('')}</div>`}
+  if(q.t==='area')return areaHTML(q);
   if(q.t==='mc'){
     const g=q.graphs?`<div class="minis">${Object.entries(q.graphs).map(([k,p])=>`<div class="mini"><div class="lab">Graph ${k}</div>${miniGraph(p,{xMax:10,yMax:10,xl:'Time',yl:'Distance from home'})}</div>`).join('')}</div>`:'';
     return g+`<div class="choices">${q.opts.map((o,i)=>`<label class="choice"><input type="radio" name="${q.id}" value="${q.vals?q.vals[i]:i}" data-q="${q.id}"><span>${o}</span></label>`).join('')}</div>`}
@@ -462,6 +493,10 @@ function body(q){
   if(q.t==='scale')return q.items.map((it,i)=>`<div style="margin-top:10px"><div>${it}</div><div class="scale">${[1,2,3,4].map(n=>`<label><input type="radio" name="${q.id}-${i}" value="${n}" data-q="${q.id}" data-i="${i}">${n}</label>`).join('')}</div></div>`).join('');
   return '';
 }
+function areaHTML(q){
+  const a=q.area,slot=(x,cls)=>typeof x==='string'?`<span class="given">${x}</span>`:`<input type="text" class="ain ${cls||''}" data-q="${q.id}" autocomplete="off" spellcheck="false" aria-label="box">`;
+  return `<div class="scroll"><table class="area"><tr><td class="corner">×</td>${a.inner.map(x=>`<th class="top">${slot(x)}</th>`).join('')}</tr><tr><th class="side">${slot(a.outer)}</th>${a.cells.map(x=>`<td class="cell">${slot(x)}</td>`).join('')}</tr></table></div>`;
+}
 function diamondHTML(q){
   return `<div class="diamond"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M20 20L220 220M220 20L20 220" stroke="currentColor" stroke-width="3"/></svg>
   <div class="dtop"><small>multiply to</small><b>${esc(q.prod)}</b></div><div class="dbot"><small>add to</small><b>${esc(q.sum)}</b></div>
@@ -471,18 +506,21 @@ function fbHTML(q){
   const c=REC.checks[q.id];let h='';
   if(c&&c.last)h+=`<div class="fb ${c.last.ok?'ok':'no'}">${c.last.ok?'✓ ':''}${c.last.msg}</div>`;
   if(c&&c.hint&&q.hint&&!(c.last&&c.last.ok))h+=`<div class="fb hintbox"><b>Hint:</b> ${q.hint}</div>`;
-  if(c&&c.shown)h+=`<div class="fb showbox"><b>Answer:</b> ${esc(showText(q))}${q.why?`<br>${q.why}`:''}<br><small>Fix your answer to match, then press Check.</small></div>`;
+  if(c&&c.shown&&q.t!=='mc')h+=`<div class="fb showbox"><b>Answer:</b> ${esc(showText(q))}${q.why?`<br>${q.why}`:''}<br><small>Fix your answer to match, then press Check.</small></div>`;
   return h;
 }
 function controls(q){
   if(!isAuto(q))return q.hint?`<div class="row"><button class="btn small hint" data-hint="${q.id}">Hint</button></div><div data-fb="${q.id}">${fbHTML(q)}</div>`:'';
   const c=REC.checks[q.id]||{};const canShow=(c.n||0)>=2&&!(c.last&&c.last.ok)&&!c.shown;
+  if(c.ok)return `<div data-fb="${q.id}">${fbHTML(q)}</div>`;
+  if(q.t==='mc')return `${q.hint&&!c.ok?`<div class="row"><button class="btn small hint" data-hint="${q.id}">Hint</button></div>`:''}<div data-fb="${q.id}">${fbHTML(q)}</div>`;
   return `<div class="row"><button class="btn small pri" data-check="${q.id}">Check</button>${q.hint?`<button class="btn small hint" data-hint="${q.id}">Hint</button>`:''}${canShow?`<button class="btn small" data-show="${q.id}">Show me</button>`:''}</div><div data-fb="${q.id}">${fbHTML(q)}</div>`;
 }
 function renderItem(q,k){
   if(q.t==='learn')return `<section class="card learn"><div class="lhead"><span class="tagl learn">Learn</span><h3 style="margin:0">${q.title}</h3></div>${q.html}</section>`;
   if(q.t==='story')return `<section class="card story">${q.html}</section>`;
-  return `<section class="card" id="c-${q.id}"><div class="qn"><span class="num">${k}</span><div>${q.q}${q.opt?' <span class="opt">(optional)</span>':''}</div></div>${body(q)}<div data-ctl="${q.id}">${controls(q)}</div></section>`;
+  const dn=complete(q)&&isAuto(q);
+  return `<section class="card${dn?' donecard':''}" id="c-${q.id}"><div class="qn"><span class="num">${k}</span><div style="flex:1">${q.q}${q.opt?' <span class="opt">(optional)</span>':''}</div>${dn?'<span class="ck">✓ Done</span>':''}</div>${body(q)}<div data-ctl="${q.id}">${controls(q)}</div></section>`;
 }
 function fillValues(q,root){
   const v=REC.answers[q.id];const els=[...root.querySelectorAll(`[data-q="${q.id}"]`)];
@@ -490,7 +528,7 @@ function fillValues(q,root){
   if(v==null)return;
   if(q.t==='mc')els.forEach(e=>e.checked=e.value===String(v));
   if(q.t==='multi')els.forEach(e=>e.checked=v.map(String).includes(e.value));
-  if(['fill','table','match','diamond'].includes(q.t))els.forEach((e,i)=>e.value=v[i]??'');
+  if(['fill','table','match','diamond','area'].includes(q.t))els.forEach((e,i)=>e.value=v[i]??'');
   if(q.t==='expr')els[0].value=v;
   if(q.t==='scale')els.forEach(e=>e.checked=String(v[+e.dataset.i])===e.value);
 }
@@ -499,36 +537,42 @@ function readValue(q,root){
   if(q.t==='text')return els[0].value;
   if(q.t==='mc'){const c=els.find(e=>e.checked);return c?c.value:''}
   if(q.t==='multi')return els.filter(e=>e.checked).map(e=>+e.value);
-  if(['fill','table','match','diamond'].includes(q.t))return els.map(e=>e.value);
+  if(['fill','table','match','diamond','area'].includes(q.t))return els.map(e=>e.value);
   if(q.t==='expr')return els[0].value;
   if(q.t==='scale'){const a=q.items.map(()=>'');els.forEach(e=>{if(e.checked)a[+e.dataset.i]=e.value});return a}
 }
 function refreshCtl(q){const el=$(`[data-ctl="${q.id}"]`);if(el)el.innerHTML=controls(q)}
 
-function renderSection(){
+function renderSection(scrollId){
   view='section';renderWho();
   const sec=SECTIONS[cur],app=$('#app');let k=0;
   const last=cur===SECTIONS.length-1;
-  app.innerHTML=sec.items.map(q=>renderItem(q,q.id?++k:0)).join('')+`<div class="nav"><button class="btn" data-nav="-1" ${cur===0?'disabled':''}>← Back</button><span id="navmsg" style="flex:1 1 200px"></span><button class="btn pri" data-nav="1">${last?'Finish and turn in':'Next part →'}</button></div>`;
-  sec.items.forEach(q=>{if(!q.id)return;
+  const vis=[];for(const q of sec.items){vis.push(q);if(q.id&&!q.opt&&!complete(q))break}
+  const allDone=sec.items.every(q=>!q.id||q.opt||complete(q));
+  app.innerHTML=`<div class="parthead"><span class="ptag">${esc(sec.title)}${sec.name?' · '+esc(sec.name):''}</span></div>`+vis.map(q=>renderItem(q,q.id?++k:0)).join('')+`<div class="nav"><button class="btn" data-nav="-1" ${cur===0?'disabled':''}>← Back</button>${allDone?`<button class="btn pri big" data-nav="1">${last?'Finish and turn in':'Next: '+esc(SECTIONS[cur+1].name||SECTIONS[cur+1].title)+' →'}</button>`:'<span class="save">Finish the step above to keep going.</span>'}</div>`;
+  vis.forEach(q=>{if(!q.id)return;
     if(q.t==='graph')sketcher(app.querySelector(`[data-graph="${q.id}"]`),q,REC.answers[q.id],v=>{REC.answers[q.id]=JSON.parse(JSON.stringify(v));queueSave();renderSteps()});
     else fillValues(q,app)});
-  app.oninput=app.onchange=e=>{const id=e.target.dataset&&e.target.dataset.q;if(!id)return;const q=QBY[id];REC.answers[id]=readValue(q,app);queueSave();if(e.type==='change')renderSteps()};
+  const doneAtRender=new Set(vis.filter(q=>q.id&&complete(q)).map(q=>q.id));
+  app.oninput=app.onchange=e=>{const id=e.target.dataset&&e.target.dataset.q;if(!id)return;const q=QBY[id];REC.answers[id]=readValue(q,app);queueSave();
+    if(e.target.classList){e.target.classList.remove('good','bad')}
+    if(!isAuto(q)&&!doneAtRender.has(q.id)&&complete(q)&&(e.type==='change'||q.t!=='text'))return renderSection(q.id);
+    if(e.type==='change')renderSteps()};
+  const record=(q,r)=>{const c=REC.checks[q.id]||{n:0};const was=!!c.ok;if(!r.blank){c.n=(c.n||0)+1;if(c.first===undefined)c.first=!!r.ok}c.last={ok:!!r.ok,msg:r.msg};if(r.ok)c.ok=true;REC.checks[q.id]=c;queueSave();return !was&&r.ok};
   app.onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.ins){const inp=app.querySelector(`input[data-q="${b.dataset.for}"]`);const t=b.dataset.ins==='x²'?'x^2':b.dataset.ins==='−'?'-':b.dataset.ins;
       const a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??inp.value.length;inp.value=inp.value.slice(0,a)+t+inp.value.slice(z);inp.focus();inp.setSelectionRange(a+t.length,a+t.length);inp.dispatchEvent(new Event('input',{bubbles:true}));return}
+    if(b.dataset.pick){const q=QBY[b.dataset.pick];REC.answers[q.id]=String(b.dataset.i);const r=grade(q,REC.answers[q.id],REC.answers);const nw=record(q,r);renderSection(nw?q.id:null);return}
     if(b.dataset.check){const q=QBY[b.dataset.check];let r;try{r=grade(q,REC.answers[q.id],REC.answers)}catch(err){r={ok:false,msg:'Check your answer and try again.'}}
-      const c=REC.checks[q.id]||{n:0};if(!r.blank){c.n=(c.n||0)+1;if(c.first===undefined)c.first=!!r.ok}c.last={ok:!!r.ok,msg:r.msg};if(r.ok)c.ok=true;REC.checks[q.id]=c;queueSave();refreshCtl(q);return}
+      const nw=record(q,r);if(nw)return renderSection(q.id);refreshCtl(q);
+      if(r.marks){const els=[...app.querySelectorAll(`[data-q="${q.id}"]`)].filter(x=>x.tagName!=='BUTTON');r.marks.forEach((m,i)=>{if(els[i]&&m!==null){els[i].classList.toggle('good',m===true);els[i].classList.toggle('bad',m===false)}})}return}
     if(b.dataset.hint){const q=QBY[b.dataset.hint];const c=REC.checks[q.id]||{n:0};c.hint=true;if(c.last&&c.last.ok)c.last=null;REC.checks[q.id]=c;queueSave();refreshCtl(q);return}
     if(b.dataset.show){const q=QBY[b.dataset.show];const c=REC.checks[q.id]||{n:0};c.shown=true;REC.checks[q.id]=c;queueSave();refreshCtl(q);return}
-    if(b.dataset.nav){const d=+b.dataset.nav;
-      if(d>0){const blank=sec.items.filter(q=>q.id&&!q.opt&&!isAnswered(q,REC.answers[q.id]));
-        if(blank.length&&b.dataset.sure!=='1'){let n=0;const nums=[];sec.items.forEach(q=>{if(q.id){n++;if(blank.includes(q))nums.push(n)}});$('#navmsg').innerHTML=`<div class="warn">You skipped step${nums.length>1?'s':''} ${nums.join(', ')}. Go back and try ${nums.length>1?'them':'it'}, or press the button again to move on.</div>`;b.dataset.sure='1';return}
-        if(last){REC.finished=Date.now();queueSave();return renderDone()}}
-      go(cur+d)}
+    if(b.dataset.nav){const d=+b.dataset.nav;if(d>0&&last){REC.finished=Date.now();queueSave();return renderDone()}go(cur+d)}
   };
   renderSteps();
+  if(scrollId){const el=$('#c-'+scrollId);const nx=el&&el.nextElementSibling;if(nx){nx.classList.add('fresh');setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'nearest'}),30)}}
 }
 
 /* ---------- results and submitting ---------- */

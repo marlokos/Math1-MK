@@ -17,6 +17,10 @@ const M=t=>`<span class="m">${t}</span>`;
 /* builders */
 const E=(id,q,target,show,more={})=>Object.assign({id,t:'expr',q,check:factorCheck(target,more.opts||{}),show,ph:more.ph||'type the factored form'},more);
 const D=(id,prod,sum,q,more={})=>Object.assign({id,t:'diamond',prod,sum,q:q||`Find two numbers that multiply to <b>${prod}</b> and add to <b>${sum}</b>.`,check:diamondCheck(prod,sum)},more);
+const K=t=>({k:t});
+const AR=(id,q,area,more={})=>{const slots=[...area.inner,area.outer,...area.cells];const ins=slots.filter(x=>typeof x!=='string');
+  const plainS=x=>typeof x==='string'?x.replace(/<[^>]+>/g,''):x.k;
+  return Object.assign({id,t:'area',q,area,keys:ins.map(o=>poly(parse(o.k))),show:'Top: '+area.inner.map(plainS).join(', ')+' · Side: '+plainS(area.outer)+' · Boxes: '+area.cells.map(plainS).join(', ')},more)};
 const pairCheck=(prod,sum,i=0)=>v=>{const a=num(v[i]),b=num(v[i+1]);if(a===null||b===null)return{ok:false,msg:'Fill in both numbers.',blank:true};
   return Math.abs(a*b-prod)<1e-9&&Math.abs(a+b-sum)<1e-9?{ok:true,msg:`Yes: ${a} × ${b} = ${prod} and ${a} + ${b} = ${sum}.`}:{ok:false,msg:`Use the two numbers from the puzzle: they multiply to ${prod} and add to ${sum}.`}};
 const abcCheck=(a,b,c)=>v=>{const n=v.map(num);const ac=a*c;
@@ -42,63 +46,78 @@ const SECTIONS=[
 
 /* ---------- PART 1: MULTIPLY <-> FACTOR ---------- */
 {id:'mult',title:'Part 1',short:'M',name:'Multiply ↔ Factor',items:[
- {t:'learn',title:'Distributing',html:`<p>Multiply the outside by <b>each</b> term inside.</p><div class="work">2(x + 5) = 2·x + 2·5 = <b>2x + 10</b></div>`},
- {id:'m1',t:'fill',q:`Distribute: ${M('2(x + 5)')}`,parts:['2(x + 5) =',{n:true,w:56},'x +',{n:true,w:56}],key:[2,10],hint:'2 · x = 2x. Then 2 · 5 = ?'},
- {id:'m2',t:'fill',q:`Distribute: ${M('3(x − 4)')}`,parts:['3(x − 4) =',{n:true,w:56},'x −',{n:true,w:56}],key:[3,12],hint:'3 · x = 3x. Then 3 · 4 = ?'},
- {id:'m3',t:'fill',q:`Distribute: ${M('x(x + 6)')}`,parts:['x(x + 6) = x² +',{n:true,w:56},'x'],key:[6],hint:'x · x = x². Then x · 6 = ?'},
- {t:'learn',title:'When the outside has a number and an x',html:`<p>Multiply the numbers, then the x’s.</p>${AREA}<div class="work">3x(x + 2) = 3x·x + 3x·2 = <b>3x² + 6x</b></div>`},
- {id:'m4',t:'fill',q:`Distribute: ${M('2x(x + 3)')}`,parts:['2x(x + 3) =',{n:true,w:56},'x² +',{n:true,w:56},'x'],key:[2,6],hint:'2x · x = 2x². Then 2x · 3 = ?'},
- {id:'m5',t:'fill',q:`Distribute: ${M('4x(2x − 1)')}`,parts:['4x(2x − 1) =',{n:true,w:56},'x² −',{n:true,w:56},'x'],key:[8,4],hint:'4x · 2x = 8x². Then 4x · 1 = ?'},
- {id:'m6',t:'fill',q:`Distribute: ${M('3(x² + 2x + 5)')}`,parts:['3(x² + 2x + 5) =',{n:true,w:56},'x² +',{n:true,w:56},'x +',{n:true,w:56}],key:[3,6,15],hint:'Multiply 3 by each of the three terms.'},
- {t:'learn',title:'Factoring is distributing backward',html:`<div class="work">2(x + 5) &nbsp;<b>→ distribute →</b>&nbsp; 2x + 10<br>2x + 10 &nbsp;<b>→ factor →</b>&nbsp; 2(x + 5)</div><p>To factor, ask: <b>what was multiplied</b> to make this?</p>`},
- {id:'m7',t:'fill',q:`Factor: ${M('2x + 10')}. What goes in the box?`,parts:['2x + 10 = 2( x +',{n:true,w:56},')'],key:[5],hint:'2 times what makes 10?'},
- {id:'m8',t:'fill',q:`Factor: ${M('3x − 12')}`,parts:['3x − 12 = 3( x −',{n:true,w:56},')'],key:[4],hint:'3 times what makes 12?'},
- {id:'m9',t:'fill',q:`Factor: ${M('x² + 6x')}`,parts:['x² + 6x = x( x +',{n:true,w:56},')'],key:[6],hint:'x times what makes 6x?'},
- {id:'m10',t:'fill',q:`Factor: ${M('2x² + 6x')}`,parts:['2x² + 6x = 2x( x +',{n:true,w:56},')'],key:[3],hint:'2x times what makes 6x?'},
- {id:'m11',t:'fill',q:`Factor: ${M('8x² − 4x')}`,parts:['8x² − 4x = 4x(',{n:true,w:56},'x −',{n:true,w:56},')'],key:[2,1],hint:'4x times what makes 8x²? 4x times what makes 4x?'},
- {id:'m12',t:'fill',q:`Factor: ${M('3x² + 6x + 15')}`,parts:['3x² + 6x + 15 = 3( x² +',{n:true,w:56},'x +',{n:true,w:56},')'],key:[2,5],hint:'Divide each term by 3.'},
- {id:'m13',t:'mc',q:`Check by multiplying. Is ${M('2(x + 6)')} the factored form of ${M('2x + 6')}?`,opts:['Yes','No'],key:1,hint:'Distribute 2(x + 6). Do you get 2x + 6?',why:'2(x + 6) = 2x + 12, not 2x + 6. The right answer is 2(x + 3).'},
- {id:'m14',t:'mc',q:`Which is the factored form of ${M('5x + 15')}?`,opts:['5(x + 15)','5(x + 3)','5x(1 + 3)','x(5 + 15)'],key:1,hint:'Multiply each choice back out. Which one gives 5x + 15?',why:'5(x + 3) = 5x + 15.'}
+ {t:'learn',title:'The box method',html:`<p>To distribute, multiply the <b>side</b> by each <b>top</b> term. Each answer goes in its box.</p>${AREA}<div class="work">3x(x + 2) = 3x² + 6x</div>`},
+ AR('m1',`Fill in the boxes for ${M('2(x + 5)')}.`,{inner:['x','+5'],outer:'2',cells:[K('2x'),K('10')]},{tip:'Box 1: 2 · x. Box 2: 2 · 5.',good:'2 · x = 2x and 2 · 5 = 10.'}),
+ {id:'m2',t:'mc',q:`So ${M('2(x + 5)')} = ?`,opts:['2x + 10','2x + 5','x + 10','7x'],key:0,msgs:['Add up the boxes: 2x + 10.','The 2 multiplies the 5 too. Look at your second box.','The 2 multiplies the x too. Look at your first box.','2x and 10 are not like terms, so they can’t combine.']},
+ AR('m3',`Fill in the boxes for ${M('3(x − 4)')}. Keep the minus sign!`,{inner:['x','−4'],outer:'3',cells:[K('3x'),K('-12')]},{tip:'3 · x = ? and 3 · (−4) = ?'}),
+ AR('m4',`Fill in the boxes for ${M('x(x + 6)')}.`,{inner:['x','+6'],outer:'x',cells:[K('x^2'),K('6x')]},{tip:'x · x = x². Type x^2 or use x².'}),
+ AR('m5',`Fill in the boxes for ${M('2x(x + 3)')}.`,{inner:['x','+3'],outer:'2x',cells:[K('2x^2'),K('6x')]},{tip:'2x · x = 2x². 2x · 3 = ?'}),
+ {id:'m6',t:'mc',q:`So ${M('2x(x + 3)')} = ?`,opts:['2x² + 6x','2x² + 3','2x + 6x','3x² + 6x'],key:0,msgs:['Add up the boxes.','2x times 3 is 6x, not 3.','2x times x is 2x², not 2x.','2x times x is 2x². The 2 stays.']},
+ {id:'m7',t:'fill',q:`No box this time. Distribute ${M('4x(2x − 1)')}.`,parts:['4x(2x − 1) =',{n:true,w:56},'x² −',{n:true,w:56},'x'],key:[8,4],tip:'4x · 2x = ? and 4x · 1 = ?'},
+ {t:'learn',title:'Now go backward',html:`<p><b>Factoring</b> undoes distributing. The answers are already in the boxes. You find what was multiplied.</p><div class="work">2(x + 5) &nbsp;→ multiply →&nbsp; 2x + 10<br>2x + 10 &nbsp;→ factor →&nbsp; 2(x + 5)</div>`},
+ AR('m8',`${M('2x + 10')} is in the boxes. The side is 2. What goes on top?`,{inner:[K('x'),K('5')],outer:'2',cells:['2x','10']},{tip:'2 times what = 2x? 2 times what = 10?',good:'2 · x = 2x and 2 · 5 = 10. So 2x + 10 = 2(x + 5).'}),
+ {id:'m9',t:'mc',q:`So ${M('2x + 10')} factors as…`,opts:['2(x + 5)','2(x + 10)','2x(5)','x(2 + 10)'],key:0,msgs:['Use your top row: (x + 5).','Check: 2(x + 10) = 2x + 20, not 2x + 10.','2x · 5 = 10x, not 2x + 10.','Check: x(2 + 10) = 12x.']},
+ AR('m10',`Factor ${M('3x − 12')}. The side is 3.`,{inner:[K('x'),K('-4')],outer:'3',cells:['3x','−12']},{tip:'3 times what = −12? The sign matters.'}),
+ AR('m11',`Factor ${M('x² + 6x')}. The side is x.`,{inner:[K('x'),K('6')],outer:'x',cells:['x²','6x']},{tip:'x times what = x²? x times what = 6x?'}),
+ AR('m12',`Factor ${M('2x² + 6x')}. The side is 2x.`,{inner:[K('x'),K('3')],outer:'2x',cells:['2x²','6x']},{tip:'2x times what = 2x²? 2x times what = 6x?'}),
+ {id:'m13',t:'fill',q:`No box. Factor ${M('8x² − 4x')}.`,parts:['8x² − 4x = 4x(',{n:true,w:56},'x −',{n:true,w:56},')'],key:[2,1],tip:'4x times what = 8x²? 4x times what = 4x?'},
+ {id:'m14',t:'mc',q:`Check by multiplying. Is ${M('2(x + 6)')} the factored form of ${M('2x + 6')}?`,opts:['Yes','No'],key:1,msgs:['Multiply it out: 2(x + 6) = 2x + 12. That isn’t 2x + 6.','Right. 2(x + 6) = 2x + 12. The correct factored form is 2(x + 3).']},
+ {id:'m15',t:'mc',q:`Which is the factored form of ${M('5x + 15')}?`,opts:['5(x + 15)','5(x + 3)','5x(3)','x(5 + 15)'],key:1,msgs:['Check: 5(x + 15) = 5x + 75.','5(x + 3) = 5x + 15.','5x · 3 = 15x.','x(5 + 15) = 20x.']}
 ]},
 
 /* ---------- PART 2: FINDING THE GCF ---------- */
 {id:'gfind',title:'Part 2',short:'F',name:'Finding the GCF',items:[
- {t:'learn',title:'GCF of numbers',html:`<p>The <b>greatest common factor</b> is the <b>biggest</b> number that divides into all of them.</p><div class="work">12 and 18: &nbsp;2 works, 3 works, <b>6</b> works, nothing bigger works → GCF = 6</div>`},
- {id:'f1',t:'table',q:'Find the GCF of each pair.',cols:['Numbers','GCF'],rows:[['6 and 9',{w:70}],['8 and 12',{w:70}],['10 and 15',{w:70}],['14 and 21',{w:70}],['16 and 24',{w:70}],['6, 12 and 18',{w:70}]],
-  check:v=>{const k=[3,4,5,7,8,6],L=['6 and 9','8 and 12','10 and 15','14 and 21','16 and 24','6, 12 and 18'];const bad=k.map((x,i)=>U.near(num(v[i]),x)?null:L[i]).filter(Boolean);return bad.length?{ok:false,msg:'Check: '+bad.join('; ')+'. Try the biggest number that divides both.'}:{ok:true,msg:'All six are right.'}},
-  hint:'Start with the smaller number. Does it divide the bigger one? If not, try smaller numbers until one divides both.',show:'3, 4, 5, 7, 8, 6'},
- {t:'learn',title:'GCF of the x’s',html:`<div class="work">x³ = x · x · x<br>x² = x · x<br>They share <b>x · x = x²</b></div><p>The GCF uses the <b>smallest</b> power of x. If a term has <b>no x</b>, the GCF has no x.</p>`},
- {id:'f2',t:'fill',q:'Find the GCF of the x parts.',parts:['x² and x:',['no x','x','x²','x³'],'\n','x³ and x²:',['no x','x','x²','x³'],'\n','x⁴ and x²:',['no x','x','x²','x³'],'\n','x and 5:',['no x','x','x²','x³'],'\n','x² and x²:',['no x','x','x²','x³']],key:['x','x²','x²','no x','x²'],hint:'Pick the smaller power. If one has no x, pick “no x.”'},
- {t:'learn',title:'Put them together',html:`<div class="work">6x² and 9x<br>numbers: GCF of 6 and 9 = <b>3</b><br>x’s: x² and x → <b>x</b><br>GCF = <b>3x</b></div>`},
- {id:'f3',t:'fill',q:`GCF of ${M('4x²')} and ${M('6x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[2,'x'],hint:'GCF of 4 and 6, and the smaller power of x.'},
- {id:'f4',t:'fill',q:`GCF of ${M('10x²')} and ${M('5x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[5,'x']},
- {id:'f5',t:'fill',q:`GCF of ${M('9x²')} and ${M('12')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[3,'no x'],hint:'12 has no x.'},
- {id:'f6',t:'fill',q:`GCF of ${M('12x³')} and ${M('8x²')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²','x³']],key:[4,'x²']},
- {id:'f7',t:'fill',q:`GCF of all the terms in ${M('14x² − 21x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[7,'x'],hint:'Ignore the minus sign when finding the GCF.'},
- {id:'f8',t:'fill',q:`GCF of all the terms in ${M('6x² + 9x + 3')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[3,'no x'],hint:'The last term, 3, has no x.'},
- {id:'f9',t:'fill',q:`GCF of all the terms in ${M('15x² + 10x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[5,'x']},
- {id:'f10',t:'mc',q:`Maya says the GCF of ${M('8x²')} and ${M('12x')} is ${M('2x')}. Is she right?`,opts:['Yes','No, it is 4x','No, it is 4x²','No, it is 2x²'],key:1,why:'2 divides 8 and 12, but 4 is bigger and still divides both. The smaller power of x is x. So the GCF is 4x.'}
+ {t:'learn',title:'Greatest common factor',html:`<p>The <b>GCF</b> is the <b>biggest</b> thing that divides into every term.</p>`},
+ {id:'f1',t:'multi',q:'Which numbers divide into <b>both</b> 12 and 18? Pick all of them.',opts:['1','2','3','4','6','9','12','18'],key:[0,1,2,4],hint:'Try each one. Does it go into 12 evenly? Into 18?',why:'1, 2, 3 and 6 divide both. 4 and 12 don’t go into 18. 9 and 18 don’t go into 12.'},
+ {id:'f2',t:'mc',q:'So the <b>greatest</b> common factor of 12 and 18 is…',opts:['2','3','6','36'],key:2,msgs:['2 works, but there is a bigger one.','3 works, but there is a bigger one.','6 is the biggest number that divides both.','36 is a multiple, not a factor. 36 doesn’t go into 12.']},
+ {id:'f3',t:'mc',q:'GCF of 8 and 12?',opts:['2','4','8','24'],key:1,msgs:['2 works, but there is a bigger one.','4 × 2 = 8 and 4 × 3 = 12.','8 doesn’t go into 12 evenly.','24 is a multiple, not a factor.']},
+ {id:'f4',t:'table',q:'Find the GCF of each pair.',cols:['Numbers','GCF'],rows:[['6 and 9',{w:70}],['10 and 15',{w:70}],['14 and 21',{w:70}],['16 and 24',{w:70}],['6, 12 and 18',{w:70}]],
+  check:v=>{const k=[3,5,7,8,6];const marks=k.map((x,i)=>U.near(num(v[i]),x));return marks.every(Boolean)?{ok:true,msg:'All five are right.'}:{ok:false,marks,msg:'The red boxes are not right yet. Try the biggest number that divides all of them.'}},
+  hint:'Start with the smaller number. Does it go into the bigger one? If not, try smaller numbers.',show:'3, 5, 7, 8, 6'},
+ {t:'learn',title:'GCF of the x’s',html:`<div class="work">x³ = x · x · x<br>x² = x · x<br>They share <b>x · x = x²</b></div><p>Use the <b>smaller</b> power. If a term has <b>no x</b>, the GCF has no x.</p>`},
+ {id:'f5',t:'mc',q:`GCF of ${M('x³')} and ${M('x²')}?`,opts:['x','x²','x³','x⁵'],key:1,msgs:['x works, but they share more: x · x.','They both have at least x · x = x².','x³ doesn’t go into x². Use the smaller power.','x⁵ is what you get by multiplying them. The GCF divides them.']},
+ {id:'f6',t:'mc',q:`GCF of ${M('x²')} and ${M('x')}?`,opts:['no x','x','x²'],key:1,msgs:['Both have an x, so the GCF has one.','The smaller power is x.','x² doesn’t go into x. Use the smaller power.']},
+ {id:'f7',t:'mc',q:`GCF of ${M('x²')} and ${M('5')}?`,opts:['no x','x','x²'],key:0,msgs:['5 has no x, so the GCF has no x.','5 has no x in it, so x can’t divide it.','5 has no x in it.']},
+ {id:'f8',t:'mc',q:`GCF of ${M('x⁴')} and ${M('x²')}?`,opts:['x','x²','x⁴','x⁶'],key:1,msgs:['They share more than one x.','The smaller power is x².','x⁴ doesn’t go into x².','x⁶ is what you get by multiplying them.']},
+ {t:'learn',title:'Put them together',html:`<div class="work">6x² and 9x<br>numbers: GCF of 6 and 9 → <b>3</b><br>x’s: x² and x → <b>x</b><br>GCF = <b>3x</b></div>`},
+ {id:'f9',t:'fill',q:`GCF of ${M('4x²')} and ${M('6x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[2,'x'],tip:'GCF of 4 and 6, then the smaller power of x.'},
+ {id:'f10',t:'fill',q:`GCF of ${M('10x²')} and ${M('5x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[5,'x']},
+ {id:'f11',t:'fill',q:`GCF of ${M('9x²')} and ${M('12')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[3,'no x'],tip:'12 has no x.'},
+ {id:'f12',t:'fill',q:`GCF of ${M('12x³')} and ${M('8x²')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²','x³']],key:[4,'x²']},
+ {id:'f13',t:'fill',q:`GCF of every term in ${M('14x² − 21x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[7,'x'],tip:'Ignore the minus sign when you find the GCF.'},
+ {id:'f14',t:'fill',q:`GCF of every term in ${M('6x² + 9x + 3')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[3,'no x'],tip:'The last term, 3, has no x.'},
+ {id:'f15',t:'fill',q:`GCF of every term in ${M('15x² + 10x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[5,'x']},
+ {id:'f16',t:'mc',q:`Maya says the GCF of ${M('8x²')} and ${M('12x')} is ${M('2x')}. Is she right?`,opts:['Yes','No, it is 4x','No, it is 4x²','No, it is 2x²'],key:1,msgs:['2x divides both, but it isn’t the greatest. Is there a bigger number?','4 is the biggest number that divides 8 and 12, and the smaller power is x.','4x² doesn’t go into 12x. Use the smaller power of x.','2x² doesn’t go into 12x, and 4 is bigger than 2.']}
 ]},
 
 /* ---------- PART 3: FACTOR OUT THE GCF ---------- */
 {id:'gcf',title:'Part 3',short:'G',name:'Factor out the GCF',items:[
- {t:'learn',title:'Factoring out the GCF',html:`<ol class="steps-list"><li>Find the GCF.</li><li>Divide <b>each</b> term by the GCF.</li><li>Write GCF( what is left ).</li><li>Check by multiplying.</li></ol><div class="work">6x² + 9x → GCF = 3x<br>6x² ÷ 3x = 2x, &nbsp; 9x ÷ 3x = 3<br>= <b>3x(2x + 3)</b></div>`},
- {id:'g1',t:'fill',q:`Step by step: factor ${M('8x² + 12x')}.`,parts:['GCF: number',{n:true,w:56},'x part',['no x','x','x²'],'\n','8x² ÷ GCF =',{n:true,w:56},'x','\n','12x ÷ GCF =',{n:true,w:56}],key:[4,'x',2,3],hint:'The GCF is 4x. 8x² ÷ 4x = 2x and 12x ÷ 4x = 3.'},
- E('g1b',`Now write the answer: ${M('8x² + 12x')} = ?`,[0,12,8],'4x(2x + 3)',{opts:{gcf:true},hint:'Put the GCF outside and what was left inside: 4x(2x + 3).'}),
- {id:'g2',t:'fill',q:`Step by step: factor ${M('10x² − 15x')}.`,parts:['GCF: number',{n:true,w:56},'x part',['no x','x','x²'],'\n','10x² ÷ GCF =',{n:true,w:56},'x','\n','15x ÷ GCF =',{n:true,w:56}],key:[5,'x',2,3],hint:'The GCF is 5x.'},
- E('g3',`Now write the answer: ${M('10x² − 15x')} = ?`,[0,-15,10],'5x(2x − 3)',{opts:{gcf:true},hint:'Use your numbers from the step above: 5x(2x − 3).'}),
- {id:'g4',t:'fill',q:`Step by step: factor ${M('4x² + 8x + 12')}.`,parts:['GCF: number',{n:true,w:56},'x part',['no x','x','x²'],'\n','4x² + 8x + 12 = 4( x² +',{n:true,w:56},'x +',{n:true,w:56},')'],key:[4,'no x',2,3],hint:'12 has no x, so the GCF is just 4.'},
- {id:'g5',t:'fill',q:`Factor ${M('5x² + 15x')}.`,parts:['5x² + 15x =',{n:true,w:56},'x( x +',{n:true,w:56},')'],key:[5,3]},
- {id:'g6',t:'fill',q:`Factor ${M('4x² − 10x')}.`,parts:['4x² − 10x =',{n:true,w:56},'x(',{n:true,w:56},'x −',{n:true,w:56},')'],key:[2,2,5],hint:'The GCF is 2x.'},
- {id:'g7',t:'mc',q:`Which shows ${M('12x² + 8x')} with the <b>greatest</b> common factor taken out?`,opts:['2x(6x + 4)','4(3x² + 2x)','4x(3x + 2)','x(12x + 8)'],key:2,hint:'If the terms inside the parentheses still share a factor, it wasn’t the greatest.',why:'4x is the GCF. In the other choices, the terms inside still share a factor.'},
- E('g8',`On your own: factor ${M('7x² + 21x')}.`,[0,21,7],'7x(x + 3)',{opts:{gcf:true},hint:'GCF: biggest number dividing 7 and 21, and the smaller power of x.'}),
- E('g9',`Factor ${M('x² − 7x')}.`,[0,-7,1],'x(x − 7)',{opts:{gcf:true},hint:'The numbers 1 and 7 only share 1, so the GCF is just x.'}),
- E('g10',`Factor ${M('6x² − 4x')}.`,[0,-4,6],'2x(3x − 2)',{opts:{gcf:true}}),
- E('g11',`Factor ${M('9x² + 6x')}.`,[0,6,9],'3x(3x + 2)',{opts:{gcf:true}}),
- E('g12',`Factor ${M('12x² + 18x')}.`,[0,18,12],'6x(2x + 3)',{opts:{gcf:true},hint:'The GCF of 12 and 18 is 6.'}),
- E('g13',`Factor ${M('5x² + 20x − 10')}.`,[-10,20,5],'5(x² + 4x − 2)',{opts:{gcf:true},hint:'−10 has no x, so the GCF is only a number.'}),
- E('g14',`Factor ${M('6x² + 18x + 24')}.`,[24,18,6],'6(x² + 3x + 4)',{opts:{gcf:true},hint:'GCF of 6, 18 and 24.'}),
- E('g15',`Factor ${M('16x² − 24x')}.`,[0,-24,16],'8x(2x − 3)',{opts:{gcf:true},hint:'GCF of 16 and 24 is 8.'})
+ {t:'learn',title:'Factor out the GCF in 3 steps',html:`<ol class="steps-list"><li>Find the GCF. It goes on the <b>side</b> of the box.</li><li>Divide each term by the GCF. The answers go on <b>top</b>.</li><li>Write GCF( top ).</li></ol>`},
+ {t:'story',html:`<h2>Problem 1: ${M('6x² + 9x')}</h2>`},
+ {id:'g1',t:'fill',q:'Step 1: find the GCF.',parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[3,'x'],good:'The GCF is 3x.',tip:'GCF of 6 and 9, then the smaller power of x.'},
+ AR('g2','Step 2: the GCF, 3x, goes on the side. What goes on top?',{inner:[K('2x'),K('3')],outer:'3x',cells:['6x²','9x']},{tip:'3x times what = 6x²? 3x times what = 9x?'}),
+ E('g3','Step 3: write the factored form: GCF( top ).',[0,9,6],'3x(2x + 3)',{opts:{gcf:true},hint:'Side outside, top inside: 3x(2x + 3).'}),
+ {t:'story',html:`<h2>Problem 2: ${M('8x² + 12x')}</h2>`},
+ {id:'g4',t:'fill',q:'Step 1: find the GCF.',parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[4,'x'],good:'The GCF is 4x.'},
+ AR('g5','Step 2: what goes on top?',{inner:[K('2x'),K('3')],outer:'4x',cells:['8x²','12x']},{tip:'4x times what = 8x²? 4x times what = 12x?'}),
+ E('g6','Step 3: write the factored form.',[0,12,8],'4x(2x + 3)',{opts:{gcf:true}}),
+ {t:'story',html:`<h2>Problem 3: ${M('4x² + 8x + 12')}</h2><p>Three terms means three boxes.</p>`},
+ {id:'g7',t:'fill',q:'Step 1: find the GCF.',parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[4,'no x'],good:'The GCF is 4 (12 has no x).',tip:'12 has no x.'},
+ AR('g8','Step 2: what goes on top?',{inner:[K('x^2'),K('2x'),K('3')],outer:'4',cells:['4x²','8x','12']},{tip:'4 times what = 4x²? 4 times what = 8x? 4 times what = 12?'}),
+ E('g9','Step 3: write the factored form.',[12,8,4],'4(x² + 2x + 3)',{opts:{gcf:true}}),
+ {t:'story',html:`<h2>Problem 4: ${M('10x² − 15x')}</h2><p>No box this time. Do the steps in your head.</p>`},
+ {id:'g10',t:'fill',q:'Step 1: find the GCF.',parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[5,'x'],good:'The GCF is 5x.'},
+ E('g11','Steps 2 and 3: divide each term by 5x and write the factored form.',[0,-15,10],'5x(2x − 3)',{opts:{gcf:true},hint:'10x² ÷ 5x = 2x and 15x ÷ 5x = 3. Keep the minus.'}),
+ {id:'g12',t:'mc',q:`Which shows ${M('12x² + 8x')} with the <b>greatest</b> common factor taken out?`,opts:['2x(6x + 4)','4(3x² + 2x)','4x(3x + 2)','x(12x + 8)'],key:2,msgs:['6x and 4 still share a 2. Not the greatest.','3x² and 2x still share an x. Not the greatest.','Nothing more can come out of (3x + 2).','12x and 8 still share a 4. Not the greatest.']},
+ {t:'story',html:`<h2>On your own</h2><p>Find the GCF, divide, and write the factored form. The checker will tell you if anything can still come out.</p>`},
+ E('g13',`Factor ${M('7x² + 21x')}.`,[0,21,7],'7x(x + 3)',{opts:{gcf:true}}),
+ E('g14',`Factor ${M('x² − 7x')}.`,[0,-7,1],'x(x − 7)',{opts:{gcf:true},hint:'1 and 7 only share 1, so the GCF is just x.'}),
+ E('g15',`Factor ${M('6x² − 4x')}.`,[0,-4,6],'2x(3x − 2)',{opts:{gcf:true}}),
+ E('g16',`Factor ${M('9x² + 6x')}.`,[0,6,9],'3x(3x + 2)',{opts:{gcf:true}}),
+ E('g17',`Factor ${M('12x² + 18x')}.`,[0,18,12],'6x(2x + 3)',{opts:{gcf:true},hint:'The GCF of 12 and 18 is 6.'}),
+ E('g18',`Factor ${M('5x² + 20x − 10')}.`,[-10,20,5],'5(x² + 4x − 2)',{opts:{gcf:true},hint:'−10 has no x, so the GCF is only a number.'}),
+ E('g19',`Factor ${M('6x² + 18x + 24')}.`,[24,18,6],'6(x² + 3x + 4)',{opts:{gcf:true}}),
+ E('g20',`Factor ${M('16x² − 24x')}.`,[0,-24,16],'8x(2x − 3)',{opts:{gcf:true},hint:'The GCF of 16 and 24 is 8.'})
 ]},
 
 /* ---------- PART 2: GROUPING ---------- */
