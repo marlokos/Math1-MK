@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit 5 Lesson 2: Describing and Graphing Situations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* BRHS brand (matches the other Math 1 activities): Carolina Blue for structure and actions,
+   Clemson Orange for student marks and hints, Determined Gray for text. */
+@font-face{font-family:"KGSummer Sunshine";src:url(../public/fonts/KGSummerSunshine.woff) format("woff");font-display:swap}
+:root{
+  --paper:#ffffff; --ink:#1f2a33; --muted:#5f5953; --line:#cbc4bc; --tint:#f5f3f0; --grid:#e3eef7;
+  --blue:#4b9cd3; --blue-ink:#22679a; --blue-soft:#eaf4fb;
+  --orange:#f56600; --orange-ink:#a94700; --orange-soft:#fff0e5;
+  --good:#2e8a57; --good-soft:#e6f4ec; --bad:#b3261e; --bad-soft:#fdecea;
+  --f-display:"KGSummer Sunshine","Comic Sans MS","Chalkboard SE",Arial,sans-serif;
+  --f-ui:"Poppins",Arial,Helvetica,sans-serif; --f-body:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141b21; --ink:#eef2f5; --muted:#aaa39b; --line:#3b454e; --tint:#1d262e; --grid:#1c2a36;
+  --blue:#5aaee6; --blue-ink:#9ad0f3; --blue-soft:#17303f;
+  --orange:#ff7a1f; --orange-ink:#ffb27a; --orange-soft:#3a2416;
+  --good:#4cc285; --good-soft:#163326; --bad:#ff8a80; --bad-soft:#3a1c1a; color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:var(--f-body);font-size:17px;line-height:1.5;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue-ink);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;letter-spacing:.01em;line-height:1.15;margin:0 0 .35em}
+h1{font-size:clamp(28px,4.4vw,42px)}h2{font-size:clamp(23px,3vw,30px);color:var(--blue-ink)}h3{font-size:21px}
+p{margin:.35em 0 .7em}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}.wide{max-width:1240px;margin:0 auto}
+header.top{background:var(--blue);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:14px}
+header.top h1{color:#fff;margin:0}
+.bar1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sub{font:500 14px var(--f-ui);opacity:.92}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 14px var(--f-ui)}
+.pill{background:rgba(255,255,255,.18);border-radius:99px;padding:5px 12px}
+.steps{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.step{flex:1 1 100px;background:rgba(255,255,255,.14);color:#fff;border:2px solid transparent;border-radius:10px;padding:7px 10px;font:600 13px/1.25 var(--f-ui);cursor:pointer;text-align:left}
+.step small{display:block;font-weight:500;opacity:.9}
+.step .bar{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.3);margin-top:6px;overflow:hidden}.step .bar i{display:block;height:100%;background:#fff}
+.step[aria-current=true]{background:#fff;color:var(--blue-ink);border-color:#fff}.step[aria-current=true] .bar{background:var(--blue-soft)}.step[aria-current=true] .bar i{background:var(--blue)}
+main{padding-block:24px 80px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px clamp(16px,3vw,24px);margin:0 0 16px}
+.card.learn{background:var(--blue-soft);border-color:var(--blue)}
+.card.story{border-left:6px solid var(--blue)}
+.lhead{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.tagl{flex:none;font:700 12px var(--f-ui);text-transform:none;border-radius:6px;padding:2px 8px;background:var(--blue);color:#fff}
+.tagl.learn{background:var(--blue)}
+.qn{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
+.num{flex:none;font:700 14px var(--f-ui);background:var(--orange);color:#fff;border-radius:8px;padding:2px 9px}
+.opt{font-size:14px;color:var(--muted)}
+textarea,input[type=text],select{font-size:16px;background:var(--paper);border:1.5px solid var(--line);border-radius:9px;padding:8px 10px}
+textarea{width:100%;min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+button.btn,label.btn{display:inline-flex;align-items:center;font:600 15px var(--f-ui);border-radius:10px;border:2px solid var(--blue);background:var(--paper);color:var(--blue-ink);padding:9px 16px;cursor:pointer;min-height:44px}
+button.btn:hover,label.btn:hover{background:var(--blue-soft)}
+button.pri{background:var(--blue);color:#fff}button.pri:hover{background:var(--blue-ink);border-color:var(--blue-ink)}
+button.hint{border-color:var(--orange);color:var(--orange-ink)}button.hint:hover{background:var(--orange-soft)}
+button.small{font-size:14px;padding:5px 12px;min-height:36px}
+button:disabled{opacity:.5;cursor:default}
+.choices{display:grid;gap:8px;margin-top:8px}
+.choice{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.choice input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--blue)}
+.fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;line-height:2}
+.fill input[type=text]{text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.fb{margin-top:10px;border-radius:9px;padding:9px 12px}
+.fb.ok{background:var(--good-soft);color:var(--good)}.fb.no{background:var(--bad-soft);color:var(--bad)}
+.fb.hintbox{background:var(--orange-soft);color:var(--orange-ink)}.fb.showbox{background:var(--tint);color:var(--ink);border:1px dashed var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse}
+.tbl td,.tbl th{border:1px solid var(--line);padding:6px 10px;text-align:center}
+.tbl th{background:var(--tint);font:600 14px var(--f-ui)}
+.tbl input{text-align:center;padding:6px}
+.tbl td.pre{background:var(--tint);color:var(--muted)}
+.fig{position:relative;height:340px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);touch-action:none;user-select:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.pts{font-size:14px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.axes label{display:grid;gap:4px;font:500 14px var(--f-ui);color:var(--muted)}
+.sign{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:10px 16px;font:500 16px var(--f-ui);background:var(--paper);align-self:start}
+.sign b{display:block;color:var(--orange);font:22px var(--f-display);margin-bottom:4px}
+.sign td{padding:2px 14px 2px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0;text-align:center;font-size:15px}
+.two>div,.three>div{background:var(--paper);border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.good{border-color:var(--good)!important}.bad{border-color:var(--bad)!important}
+.up{color:var(--blue-ink)}.flat{color:var(--good)}.down{color:var(--orange-ink)}
+.example{background:var(--paper);border:1.5px dashed var(--blue);border-radius:10px;padding:10px 14px;margin:8px 0}
+.example.inline{display:inline-block;padding:4px 10px;margin:4px 0}
+.tip{background:var(--orange-soft);color:var(--orange-ink);border-radius:9px;padding:8px 12px}
+.pic{width:100%;max-width:440px;height:auto;display:block;margin:8px auto;color:var(--ink)}
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:8px auto}
+.vfig{margin:0;text-align:center;font-size:14px}.vfig svg{width:100%;height:auto;background:var(--paper);border-radius:8px}
+.goals li,.how li{margin:.3em 0}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:10px}
+.mini{border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--paper)}
+.mini svg{width:100%;height:auto;display:block}
+.mini .lab{font:700 15px var(--f-ui);margin-bottom:4px}
+.mini select{width:100%;margin-top:6px}
+.m0{margin:0}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.warn{background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:10px 14px;margin-top:12px}
+.note{background:var(--tint);border-radius:10px;padding:10px 14px;font-size:15px}
+.login{max-width:520px;margin:5vh auto 0}
+.login input{width:100%;font-size:20px;padding:12px}
+.save{font:500 13px var(--f-ui)}
+.scale{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.scale label{border:1.5px solid var(--line);border-radius:9px;padding:6px 14px;cursor:pointer;font:600 15px var(--f-ui)}
+.scale label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.code{width:100%;min-height:140px;font:13px ui-monospace,monospace}
+/* teacher */
+.tt{width:100%;font-size:15px}
+.tt th{text-align:left;font:600 13px var(--f-ui);color:var(--muted);border-bottom:2px solid var(--line);padding:8px}
+.tt td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:middle}
+.tt tr.sel td{background:var(--blue-soft)}
+.tt tbody tr{cursor:pointer}
+.meter{width:80px;height:8px;border-radius:8px;background:var(--line);display:inline-block;vertical-align:middle;margin-right:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--blue)}
+.nw{white-space:nowrap}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.detail{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.ans{border-top:1px solid var(--line);padding:9px 0}
+.ans .q{font-size:13px;color:var(--muted)}
+.ans .a{white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{font:700 12px var(--f-ui);border-radius:6px;padding:1px 7px;margin-left:6px}
+.tag.ok{background:var(--good-soft);color:var(--good)}.tag.no{background:var(--bad-soft);color:var(--bad)}.tag.sh{background:var(--orange-soft);color:var(--orange-ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 14px}.stat b{display:block;font:700 28px var(--f-ui);color:var(--blue-ink)}
+footer{text-align:center;font:500 13px var(--f-ui);color:var(--muted);padding:20px}
+footer a{color:var(--blue-ink)}
+@media(max-width:820px){.tgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static;max-height:none}}
+@media(max-width:640px){.split,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:1fr}.fig{height:290px}.tt .hm{display:none}body{font-size:16px}.step small{display:none}}
+</style>
+</head>
+<body>
+<header class="top gut">
+  <div class="wide">
+    <div class="bar1">
+      <div><h1 id="ttl">Describing and Graphing Situations</h1><div class="sub" id="subt">Math 1 · Unit 5 · Lesson 2</div></div>
+      <div class="who" id="who"></div>
+    </div>
+    <nav class="steps" id="steps" hidden></nav>
+  </div>
+</header>
+<main class="gut"><div class="wrap" id="app"><p>Loading…</p></div></main>
+<footer id="foot"></footer>
+
+<script>
+/* Shared drawing and checking helpers used by lesson.js */
+window.U5=(()=>{
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num=v=>{const n=parseFloat(String(v??'').replace(/[$,%\s]/g,''));return isNaN(n)?null:n};
+  const near=(a,b,t=0.011)=>a!==null&&a!==undefined&&Math.abs(a-b)<t;
+  const hasPt=(pts,x,y)=>pts.some(p=>Math.abs(p[0]-x)<1e-6&&Math.abs(p[1]-y)<0.13);
+  const nondec=pts=>pts.every((p,i)=>!i||p[1]>=pts[i-1][1]-1e-9);
+  function miniGraph(pts,{xMax=180,yMax=5,w=200,h=120,xl='Time (s)',yl='Distance (ft)'}={}){
+    const L=22,B=16,T=8,R=8,px=x=>L+x/xMax*(w-L-R),py=y=>h-B-y/yMax*(h-T-B);
+    const d=(pts||[]).map((p,i)=>(i?'L':'M')+px(p[0]).toFixed(1)+','+py(p[1]).toFixed(1)).join('');
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" style="color:var(--ink)"><path d="M${L},${T}V${h-B}H${w-R}" fill="none" stroke="currentColor" stroke-width="1.5"/>${xl?`<text x="${(w+L)/2}" y="${h-3}" font-size="9" text-anchor="middle" fill="currentColor">${esc(xl)}</text>`:''}${yl?`<text transform="translate(9 ${(h-B+T)/2}) rotate(-90)" font-size="9" text-anchor="middle" fill="currentColor">${esc(yl)}</text>`:''}<path d="${d}" fill="none" stroke="var(--orange)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  }
+  function gridSvg(inner){return `<svg viewBox="0 0 160 160" role="img" style="color:var(--ink)"><g stroke="var(--line)" stroke-width=".6">${Array.from({length:17},(_,i)=>`<path d="M${i*10},0V160M0,${i*10}H160"/>`).join('')}</g><path d="M80,0V160M0,80H160" stroke="currentColor" stroke-width="1.2"/>${inner}</svg>`}
+  return {esc,num,near,hasPt,nondec,miniGraph,gridSvg};
+})();
+</script>
+<script src="lesson.js?v=1"></script>
+<script>
+{
+/* =====================================================================
+   Unit 5 Lesson 2 app.
+   Students: type a first name, work through the parts, then press Submit.
+   Results go to the same Google Form (and its response Sheet) as the
+   Quadratics Review. Each row's Results start with "Lesson: U5L2" so the
+   two lessons' teacher views can tell their rows apart.
+   Teachers: open this page with #teacher at the end of the address.
+   ===================================================================== */
+const LESSON_TAG='Lesson: U5L2';
+const FORM={ action:'https://docs.google.com/forms/d/e/1FAIpQLSdYFg6s14tf5e5EjPBW_zoCv1OfYQGc4oPGGE1SF61Bu1iFYQ/formResponse',
+  name:'entry.1534870776', score:'entry.307974600', results:'entry.889971812' };
+/* pin: the teacher view PIN. resultsCsv: your response Sheet's "Publish to web" CSV link (optional;
+   without it, open a downloaded .csv of the responses instead). */
+const TEACHER={ pin:'3109', resultsCsv:'' };
+const SKEY='u5l2-student-v2';
+
+const {esc,num,near,miniGraph}=window.U5;
+const $=s=>document.querySelector(s);
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmtDate=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+const dayKey=t=>{const d=new Date(t||0);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nameKey=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
+
+/* ---------- lesson model ---------- */
+const L=window.LESSON;const SECTIONS=L.sections;
+$('#ttl').textContent=L.title;$('#subt').textContent=L.sub;document.title=L.sub.replace(/ · /g,' ')+': '+L.title;
+const QS=[];SECTIONS.forEach(s=>{let k=0;s.items.forEach(q=>{if(q.id){q.sec=s.id;q.tag=s.short+(++k);QS.push(q)}})});
+const QBY=Object.fromEntries(QS.map(q=>[q.id,q]));
+const fillInputs=q=>q.parts.filter(p=>typeof p!=='string');
+const isAuto=q=>!q.nocheck&&(q.check||(q.key!==undefined&&!(q.t==='fill'&&q.key.every(k=>k===null))))&&q.t!=='text'&&q.t!=='scale';
+const AUTO=QS.filter(isAuto);
+const REQ=QS.filter(q=>!q.opt);
+
+function isAnswered(q,v){
+  if(v==null)return false;
+  if(q.t==='text')return String(v).trim().length>0&&String(v).trim()!==String(q.frame||'').trim();
+  if(q.t==='graph')return (v.pts||[]).length>((q.start||[]).length);
+  if(q.t==='multi')return Array.isArray(v)&&v.length>0;
+  if(q.t==='table'||q.t==='fill'||q.t==='match')return Array.isArray(v)&&v.some(x=>String(x??'').trim());
+  if(q.t==='scale')return Array.isArray(v)&&v.filter(Boolean).length===q.items.length;
+  return v!=='';
+}
+function grade(q,v,A){
+  if(!isAnswered(q,v))return{ok:false,msg:'Answer first, then check.',blank:true};
+  if(q.check)return q.check(v,A||{});
+  if(q.t==='mc')return +v===q.key?{ok:true,msg:'Correct! '+(q.why||'')}:{ok:false,msg:'Not yet. Reread the choices and try again.'};
+  if(q.t==='multi'){const s=[...v].map(Number).sort().join(),k=[...q.key].sort().join();return s===k?{ok:true,msg:'Correct! '+(q.why||'')}:{ok:false,msg:'Not yet. '+(v.length<q.key.length?'There are more correct choices.':'At least one choice you picked is not true.')}}
+  if(q.t==='match'){const wrong=q.key.filter((k,i)=>v[i]!==k).length;return !wrong?{ok:true,msg:'All correct!'}:{ok:false,msg:`${wrong} of ${q.key.length} are not right yet.`}}
+  if(q.t==='fill'){const ins=fillInputs(q);let wrong=0;q.key.forEach((k,i)=>{if(k===null)return;const x=v[i];if(typeof k==='number'?!near(num(x),k):x!==k)wrong++});
+    if(ins.some((p,i)=>p.s&&!String(v[i]||'').trim()))return{ok:false,msg:'Fill in every blank.',blank:true};
+    return !wrong?{ok:true,msg:'Correct!'}:{ok:false,msg:wrong===1?'One part is not right yet.':wrong+' parts are not right yet.'}}
+  return{ok:false,msg:''};
+}
+function showText(q){
+  if(q.show)return q.show;
+  if(q.t==='mc')return q.opts[q.key].replace(/<[^>]+>/g,'');
+  if(q.t==='multi')return q.key.map(i=>q.opts[i].replace(/<[^>]+>/g,'')).join(' · ');
+  if(q.t==='match')return q.key.map((k,i)=>`${q.graphs?q.graphs[i][0]:q.cards[i][0]} ${k}`).join(' · ');
+  if(q.t==='fill'){let i=0;return q.parts.map(p=>typeof p==='string'?p.replace(/<[^>]+>/g,''):((q.key||[])[i++]??'___')).join(' ').replace(/ ([.,)])/g,'$1')}
+  return '';
+}
+const plain=s=>String(s||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+function fmt(q,v){
+  if(v==null)return '';
+  if(q.t==='mc')return plain(q.vals?(q.opts[q.vals.indexOf(String(v))]||''):(q.opts[+v]||''));
+  if(q.t==='multi')return v.map(i=>plain(q.opts[i])).join('; ');
+  if(q.t==='graph')return `${v.xl||'?'} vs ${v.yl||'?'}: `+(v.pts||[]).map(p=>`(${p[0]}, ${p[1]})`).join(' ');
+  if(q.t==='table'){const labs=[];q.rows.forEach(r=>r.forEach((c,j)=>{if(typeof c==='object'&&!c.pre)labs.push(q.rows.length>1?`${plain(r[0])}${q.cols.length>2?' '+plain(q.cols[j]):''}`:plain(q.cols[j]))}));return v.map((x,i)=>`${labs[i]}: ${x??''}`).join('; ')}
+  if(q.t==='fill'){let i=0;return q.parts.map(p=>typeof p==='string'?plain(p):`[${v[i++]??''}]`).join(' ')}
+  if(q.t==='match')return v.map((x,i)=>`${q.graphs?q.graphs[i][0]:q.cards[i][0]} ${x||'—'}`).join('; ');
+  if(q.t==='scale')return v.map((x,i)=>`Target ${i+1}: ${x||'-'}`).join('; ');
+  return String(v);
+}
+
+/* ---------- graph sketcher ---------- */
+function sketcher(host,q,val,onChange){
+  const cfg=q.cfg;
+  let v=Object.assign({pts:JSON.parse(JSON.stringify(q.start||[])),xl:cfg.xl||'',yl:cfg.yl||'',xMax:cfg.xMax,yMax:cfg.yMax},val||{});
+  v.pts=v.pts||[];
+  if(!cfg.editAxes){v.xMax=cfg.xMax;v.yMax=cfg.yMax;v.xl=cfg.xl;v.yl=cfg.yl}
+  const hist=[];let drag=-1,msg='';
+  const lab=k=>cfg.labelOpts?`<select data-k="${k}"><option value="">choose…</option>${cfg.labelOpts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input type="text" data-k="${k}">`;
+  const sel=(k,o)=>o.length>1?`<label>${k==='xMax'?'Horizontal':'Vertical'} axis goes up to<select data-k="${k}">${o.map(x=>`<option>${x}</option>`).join('')}</select></label>`:'';
+  host.innerHTML=`${cfg.editAxes?`<div class="axes"><label>Horizontal axis (input) label${lab('xl')}</label><label>Vertical axis (output) label${lab('yl')}</label>${sel('xMax',cfg.xOpts)}${sel('yMax',cfg.yOpts)}</div>`:''}<div class="fig"><svg></svg></div><div class="row"><button class="btn small" data-a="undo">Undo</button><button class="btn small" data-a="clear">Start over</button><span class="save" data-msg></span></div><div class="pts" data-pts></div>`;
+  const fig=host.querySelector('.fig'),s=fig.querySelector('svg'),M={L:56,R:16,T:14,B:46};
+  host.querySelectorAll('[data-k]').forEach(el=>{el.value=v[el.dataset.k]??'';el.addEventListener('change',()=>{const k=el.dataset.k;v[k]=k.endsWith('Max')?+el.value:el.value.trim();if(k.endsWith('Max'))v.pts=v.pts.filter(p=>p[0]<=v.xMax&&p[1]<=v.yMax);draw();onChange(v)})});
+  const xs=()=>v.xMax/(cfg.xSnapN||20),ys=()=>v.yMax/(cfg.ySnapN||20);
+  function tickStep(max,px){const raw=max/Math.max(2,Math.floor(px/48));const e=10**Math.floor(Math.log10(raw));for(const k of [1,2,2.5,5,10])if(k*e>=raw)return k*e;return 10*e}
+  function geo(){const W=s.clientWidth,H=s.clientHeight;return{W,H,px:x=>M.L+x/v.xMax*(W-M.L-M.R),py:y=>H-M.B-y/v.yMax*(H-M.T-M.B),ix:X=>(X-M.L)/(W-M.L-M.R)*v.xMax,iy:Y=>(H-M.B-Y)/(H-M.T-M.B)*v.yMax}}
+  function draw(){
+    const g=geo();if(!g.W)return;const {W,H,px,py}=g;let o='';
+    const gx=v.xMax/(cfg.gridX||20),gy=v.yMax/(cfg.gridY||20);
+    for(let x=0;x<=v.xMax+1e-9;x+=gx)o+=`<line x1="${px(x)}" x2="${px(x)}" y1="${py(0)}" y2="${py(v.yMax)}" stroke="var(--grid)"/>`;
+    for(let y=0;y<=v.yMax+1e-9;y+=gy)o+=`<line x1="${px(0)}" x2="${px(v.xMax)}" y1="${py(y)}" y2="${py(y)}" stroke="var(--grid)"/>`;
+    const tx=tickStep(v.xMax,W-M.L-M.R),ty=tickStep(v.yMax,(H-M.T-M.B)*1.4);
+    for(let x=0;x<=v.xMax+1e-9;x+=tx)o+=`<text x="${px(x)}" y="${py(0)+17}" text-anchor="middle" font-size="13" fill="var(--muted)">${+x.toFixed(2)}</text>`;
+    for(let y=0;y<=v.yMax+1e-9;y+=ty)o+=`<text x="${px(0)-7}" y="${py(y)+4}" text-anchor="end" font-size="13" fill="var(--muted)">${+y.toFixed(2)}</text>`;
+    o+=`<path d="M${px(0)},${py(v.yMax)}V${py(0)}H${px(v.xMax)}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    o+=`<text x="${(px(0)+px(v.xMax))/2}" y="${H-6}" text-anchor="middle" font-size="14" fill="var(--ink)" font-weight="700">${esc(v.xl||'(choose a label)')}</text>`;
+    o+=`<text transform="translate(15 ${(py(0)+py(v.yMax))/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="var(--ink)" font-weight="700">${esc(v.yl||'(choose a label)')}</text>`;
+    if(v.pts.length>1)o+=`<path d="${v.pts.map((p,i)=>(i?'L':'M')+px(p[0])+','+py(p[1])).join('')}" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linejoin="round"/>`;
+    v.pts.forEach(p=>o+=`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="7" fill="var(--orange)" stroke="var(--paper)" stroke-width="2"/>`);
+    if(v.pts.length<=(q.start||[]).length)o+=`<text x="${(px(0)+px(v.xMax))/2}" y="${py(v.yMax)+24}" text-anchor="middle" font-size="15" fill="var(--muted)">Tap the grid to add points</text>`;
+    s.innerHTML=o;
+    host.querySelector('[data-pts]').textContent=v.pts.length?'Your points: '+v.pts.map(p=>`(${+p[0].toFixed(2)}, ${+p[1].toFixed(2)})`).join('  →  '):'';
+    host.querySelector('[data-msg]').textContent=msg;
+  }
+  const snap=(val,st,max)=>Math.min(max,Math.max(0,Math.round(val/st)*st));
+  const at=e=>{const r=s.getBoundingClientRect();return{X:e.clientX-r.left,Y:e.clientY-r.top,g:geo()}};
+  s.addEventListener('pointerdown',e=>{
+    const {X,Y,g}=at(e);msg='';
+    const i=v.pts.findIndex(p=>Math.hypot(g.px(p[0])-X,g.py(p[1])-Y)<16);
+    hist.push(JSON.stringify(v.pts));if(hist.length>60)hist.shift();
+    if(i>=0)drag=i;else{
+      if(g.ix(X)<-v.xMax*0.04||g.iy(Y)<-v.yMax*0.06||g.ix(X)>v.xMax*1.03||g.iy(Y)>v.yMax*1.05){hist.pop();return}
+      const x=+snap(g.ix(X),xs(),v.xMax).toFixed(4),y=+snap(g.iy(Y),ys(),v.yMax).toFixed(4);
+      const j=v.pts.findIndex(p=>Math.abs(p[0]-x)<1e-6);
+      if(j>=0){v.pts[j][1]=y;msg='One input can only have one output, so that point moved.'}else{v.pts.push([x,y]);v.pts.sort((a,b)=>a[0]-b[0])}
+      drag=v.pts.findIndex(p=>Math.abs(p[0]-x)<1e-6);
+    }
+    try{s.setPointerCapture(e.pointerId)}catch(err){}draw();e.preventDefault();
+  });
+  s.addEventListener('pointermove',e=>{
+    if(drag<0)return;const {X,Y,g}=at(e);
+    const x=+snap(g.ix(X),xs(),v.xMax).toFixed(4),y=+snap(g.iy(Y),ys(),v.yMax).toFixed(4);
+    const clash=v.pts.some((p,k)=>k!==drag&&Math.abs(p[0]-x)<1e-6);
+    v.pts[drag]=[clash?v.pts[drag][0]:x,y];const keep=v.pts[drag];v.pts.sort((a,b)=>a[0]-b[0]);drag=v.pts.indexOf(keep);draw();
+  });
+  const end=()=>{if(drag>=0){drag=-1;onChange(v)}};
+  s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+  host.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+    if(a==='undo'&&hist.length)v.pts=JSON.parse(hist.pop());
+    if(a==='clear'){hist.push(JSON.stringify(v.pts));v.pts=JSON.parse(JSON.stringify(q.start||[]))}
+    msg='';draw();onChange(v)});
+  new ResizeObserver(draw).observe(fig);
+  if(!val)setTimeout(()=>onChange(v),0);
+}
+
+/* ---------- student state (saved on this device) ---------- */
+let REC=null;             // {name,started,updated,sent,section,answers,checks}
+let view='login',cur=0,saveState='';
+const IS_T=()=>location.hash==='#teacher'||new URLSearchParams(location.search).has('teacher');
+const recKey=n=>SKEY+'-rec-'+nameKey(n);
+
+function queueSave(){if(!REC)return;REC.updated=Date.now();LS.set(recKey(REC.name),REC);LS.set(SKEY,REC.name);saveState='ok';renderStatus()}
+function renderStatus(){const el=$('#save');if(el)el.textContent=saveState==='ok'?'Saved on this device':''}
+function renderWho(){
+  const w=$('#who');let h='';
+  if(REC&&view!=='login')h+=`<span class="pill">${esc(REC.name)}</span><span class="pill save" id="save" aria-live="polite"></span>`;
+  w.innerHTML=h;renderStatus();
+}
+function renderSteps(){
+  const st=$('#steps');if(view!=='section'){st.hidden=true;return}
+  st.hidden=false;
+  st.innerHTML=SECTIONS.map((s,i)=>{const qs=REQ.filter(q=>q.sec===s.id);const done=qs.filter(q=>isAnswered(q,REC.answers[q.id])).length;return `<button class="step" data-sec="${i}" aria-current="${i===cur}">${esc(s.title)}${s.name?`<small>${esc(s.name)}</small>`:''}<span class="bar"><i style="width:${qs.length?Math.round(done/qs.length*100):0}%"></i></span></button>`}).join('');
+}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;go(+b.dataset.sec)});
+function go(i){cur=Math.max(0,Math.min(SECTIONS.length-1,i));REC.section=cur;queueSave();renderSection();scrollTo({top:0})}
+
+/* ---------- start page ---------- */
+function renderLogin(err){
+  view='login';renderSteps();renderWho();$('#app').className='wrap';
+  const last=LS.get(SKEY)||'';
+  $('#app').innerHTML=`<section class="card login"><h2>Welcome!</h2><p>Type your <b>first name</b> to start. If you already started on this device, use the same name to pick up where you left off.</p><form id="lf"><label for="fname" class="save">First name</label><input id="fname" type="text" autocomplete="given-name" maxlength="30" value="${esc(last)}"><div class="row"><button class="btn pri" type="submit">Start</button></div>${err?`<div class="warn">${esc(err)}</div>`:''}</form></section>`;
+  $('#lf').addEventListener('submit',e=>{e.preventDefault();join($('#fname').value)});
+}
+function join(raw){
+  const name=String(raw||'').trim().replace(/\s+/g,' ');
+  if(!name)return renderLogin('Type your first name first.');
+  REC=LS.get(recKey(name))||{name,started:Date.now(),updated:Date.now(),sent:0,section:0,answers:{},checks:{}};
+  REC.name=name;REC.answers=REC.answers||{};REC.checks=REC.checks||{};cur=REC.section||0;queueSave();renderSection();scrollTo({top:0});
+}
+
+/* ---------- rendering questions ---------- */
+function body(q){
+  if(q.t==='text')return `<textarea data-q="${q.id}" aria-label="Your answer"></textarea>`;
+  if(q.t==='mc'){
+    const g=q.graphs?`<div class="minis">${Object.entries(q.graphs).map(([k,p])=>`<div class="mini"><div class="lab">Graph ${k}</div>${miniGraph(p,{xMax:10,yMax:10,xl:'Time',yl:'Distance from home'})}</div>`).join('')}</div>`:'';
+    return g+`<div class="choices">${q.opts.map((o,i)=>`<label class="choice"><input type="radio" name="${q.id}" value="${q.vals?q.vals[i]:i}" data-q="${q.id}"><span>${o}</span></label>`).join('')}</div>`}
+  if(q.t==='multi')return `<div class="choices">${q.opts.map((o,i)=>`<label class="choice"><input type="checkbox" value="${i}" data-q="${q.id}"><span><b>${String.fromCharCode(97+i)}.</b> ${o}</span></label>`).join('')}</div>`;
+  if(q.t==='fill')return `<div class="fill">${q.parts.map(p=>typeof p==='string'?`<span>${p}</span>`:Array.isArray(p)?`<select data-q="${q.id}"><option value="">choose…</option>${p.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:p.n?`<input type="text" inputmode="decimal" data-q="${q.id}" style="width:${p.w}px" aria-label="number">`:`<input type="text" data-q="${q.id}" style="width:min(100%,${p.w}px);text-align:left" placeholder="${esc(p.ph||'')}" aria-label="your words">`).join('')}</div>`;
+  if(q.t==='table')return `<div class="scroll"><table class="tbl"><tr>${q.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${q.rows.map(r=>`<tr>${r.map(c=>typeof c!=='object'?`<td>${c}</td>`:c.pre!==undefined?`<td class="pre">${esc(c.pre)}</td>`:`<td><input type="text" inputmode="decimal" data-q="${q.id}" style="width:${c.w}px" aria-label="answer"></td>`).join('')}</tr>`).join('')}</table></div>`;
+  if(q.t==='match'){const list=q.graphs?q.graphs.map(([l,p])=>[l,miniGraph(p)]):q.cards;return `<div class="minis">${list.map(([l,h])=>`<div class="mini"><div class="lab">${l}</div>${h}<select data-q="${q.id}" aria-label="${esc(l)}"><option value="">choose…</option>${q.opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('')}</div>`}
+  if(q.t==='graph')return `<div data-graph="${q.id}"></div>`;
+  if(q.t==='scale')return q.items.map((it,i)=>`<div style="margin-top:10px"><div>${it}</div><div class="scale">${[1,2,3,4].map(n=>`<label><input type="radio" name="${q.id}-${i}" value="${n}" data-q="${q.id}" data-i="${i}">${n}</label>`).join('')}</div></div>`).join('');
+  return '';
+}
+function fbHTML(q){
+  const c=REC.checks[q.id];let h='';
+  if(c&&c.last)h+=`<div class="fb ${c.last.ok?'ok':'no'}">${c.last.ok?'✓ ':''}${c.last.msg}</div>`;
+  if(c&&c.hint&&q.hint&&!(c.last&&c.last.ok))h+=`<div class="fb hintbox"><b>Hint:</b> ${q.hint}</div>`;
+  if(c&&c.shown)h+=`<div class="fb showbox"><b>Answer:</b> ${esc(showText(q))}${q.why?`<br>${q.why}`:''}<br><small>Fix your answer to match, then press Check.</small></div>`;
+  return h;
+}
+function controls(q){
+  if(!isAuto(q))return q.hint?`<div class="row"><button class="btn small hint" data-hint="${q.id}">Hint</button></div><div data-fb="${q.id}">${fbHTML(q)}</div>`:'';
+  const c=REC.checks[q.id]||{};const canShow=(c.n||0)>=2&&!(c.last&&c.last.ok)&&!c.shown;
+  return `<div class="row"><button class="btn small pri" data-check="${q.id}">Check</button>${q.hint?`<button class="btn small hint" data-hint="${q.id}">Hint</button>`:''}${canShow?`<button class="btn small" data-show="${q.id}">Show me</button>`:''}</div><div data-fb="${q.id}">${fbHTML(q)}</div>`;
+}
+function renderItem(q,k){
+  if(q.t==='learn')return `<section class="card learn"><div class="lhead"><span class="tagl learn">Learn</span><h3 style="margin:0">${q.title}</h3></div>${q.html}</section>`;
+  if(q.t==='story')return `<section class="card story">${q.html}</section>`;
+  return `<section class="card" id="c-${q.id}"><div class="qn"><span class="num">${k}</span><div>${q.q}${q.opt?' <span class="opt">(optional)</span>':''}</div></div>${body(q)}<div data-ctl="${q.id}">${controls(q)}</div></section>`;
+}
+function fillValues(q,root){
+  const v=REC.answers[q.id];const els=[...root.querySelectorAll(`[data-q="${q.id}"]`)];
+  if(q.t==='text'){els[0].value=v!=null?v:(q.frame||'');return}
+  if(v==null)return;
+  if(q.t==='mc')els.forEach(e=>e.checked=e.value===String(v));
+  if(q.t==='multi')els.forEach(e=>e.checked=v.map(String).includes(e.value));
+  if(['fill','table','match'].includes(q.t))els.forEach((e,i)=>e.value=v[i]??'');
+  if(q.t==='scale')els.forEach(e=>e.checked=String(v[+e.dataset.i])===e.value);
+}
+function readValue(q,root){
+  const els=[...root.querySelectorAll(`[data-q="${q.id}"]`)];
+  if(q.t==='text')return els[0].value;
+  if(q.t==='mc'){const c=els.find(e=>e.checked);return c?c.value:''}
+  if(q.t==='multi')return els.filter(e=>e.checked).map(e=>+e.value);
+  if(['fill','table','match'].includes(q.t))return els.map(e=>e.value);
+  if(q.t==='scale'){const a=q.items.map(()=>'');els.forEach(e=>{if(e.checked)a[+e.dataset.i]=e.value});return a}
+}
+function refreshCtl(q){const el=$(`[data-ctl="${q.id}"]`);if(el)el.innerHTML=controls(q)}
+
+function renderSection(){
+  view='section';renderWho();
+  const sec=SECTIONS[cur],app=$('#app');let k=0;
+  const last=cur===SECTIONS.length-1;
+  app.innerHTML=sec.items.map(q=>renderItem(q,q.id?++k:0)).join('')+`<div class="nav"><button class="btn" data-nav="-1" ${cur===0?'disabled':''}>← Back</button><span id="navmsg" style="flex:1 1 200px"></span><button class="btn pri" data-nav="1">${last?'Finish and turn in':'Next part →'}</button></div>`;
+  sec.items.forEach(q=>{if(!q.id)return;
+    if(q.t==='graph')sketcher(app.querySelector(`[data-graph="${q.id}"]`),q,REC.answers[q.id],v=>{REC.answers[q.id]=JSON.parse(JSON.stringify(v));queueSave();renderSteps()});
+    else fillValues(q,app)});
+  app.oninput=app.onchange=e=>{const id=e.target.dataset&&e.target.dataset.q;if(!id)return;const q=QBY[id];REC.answers[id]=readValue(q,app);queueSave();if(e.type==='change')renderSteps()};
+  app.onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.check){const q=QBY[b.dataset.check];let r;try{r=grade(q,REC.answers[q.id],REC.answers)}catch(err){r={ok:false,msg:'Check your answer and try again.'}}
+      const c=REC.checks[q.id]||{n:0};if(!r.blank){c.n=(c.n||0)+1;if(c.first===undefined)c.first=!!r.ok}c.last={ok:!!r.ok,msg:r.msg};if(r.ok)c.ok=true;REC.checks[q.id]=c;queueSave();refreshCtl(q);return}
+    if(b.dataset.hint){const q=QBY[b.dataset.hint];const c=REC.checks[q.id]||{n:0};c.hint=true;if(c.last&&c.last.ok)c.last=null;REC.checks[q.id]=c;queueSave();refreshCtl(q);return}
+    if(b.dataset.show){const q=QBY[b.dataset.show];const c=REC.checks[q.id]||{n:0};c.shown=true;REC.checks[q.id]=c;queueSave();refreshCtl(q);return}
+    if(b.dataset.nav){const d=+b.dataset.nav;
+      if(d>0){const blank=sec.items.filter(q=>q.id&&!q.opt&&!isAnswered(q,REC.answers[q.id]));
+        if(blank.length&&b.dataset.sure!=='1'){let n=0;const nums=[];sec.items.forEach(q=>{if(q.id){n++;if(blank.includes(q))nums.push(n)}});$('#navmsg').innerHTML=`<div class="warn">You skipped step${nums.length>1?'s':''} ${nums.join(', ')}. Go back and try ${nums.length>1?'them':'it'}, or press the button again to move on.</div>`;b.dataset.sure='1';return}
+        if(last){REC.finished=Date.now();queueSave();return renderDone()}}
+      go(cur+d)}
+  };
+  renderSteps();
+}
+
+/* ---------- results and submitting ---------- */
+const flat=t=>String(t??'').replace(/\s*\n\s*/g,' / ').trim();
+function totals(){
+  const A=REC.answers,C=REC.checks;
+  const done=REQ.filter(q=>isAnswered(q,A[q.id])).length;
+  const ok=AUTO.filter(q=>C[q.id]&&C[q.id].ok).length;
+  const first=AUTO.filter(q=>C[q.id]&&C[q.id].first).length;
+  const shown=AUTO.filter(q=>C[q.id]&&C[q.id].shown).length;
+  return{done,ok,first,shown};
+}
+function resultsText(){
+  const t=totals(),A=REC.answers,C=REC.checks;
+  const lines=[LESSON_TAG+' · '+L.title,
+    `Steps done: ${t.done} of ${REQ.length} | Checked correct: ${t.ok} of ${AUTO.length} | Right on first try: ${t.first} | Show me used: ${t.shown}`,
+    'Parts: '+SECTIONS.filter(s=>AUTO.some(q=>q.sec===s.id)).map(s=>{const a=AUTO.filter(q=>q.sec===s.id);return s.title+' '+a.filter(q=>C[q.id]&&C[q.id].ok).length+'/'+a.length}).join(' | ')];
+  QS.forEach(q=>{const c=C[q.id]||{};const st=isAuto(q)?(c.ok?'correct':isAnswered(q,A[q.id])?'not yet':'blank'):(isAnswered(q,A[q.id])?'written':'blank');
+    const extra=[st];if(c.n)extra.push(c.n+' check'+(c.n>1?'s':''));if(c.first)extra.push('first try');if(c.shown)extra.push('used Show me');
+    lines.push(`${q.tag} [${extra.join('; ')}]: ${flat(fmt(q,A[q.id]))}`)});
+  return lines.join('\n');
+}
+function rowCSV(){
+  const t=totals();const head=['Submitted','Name','Checked correct','Checked total','Steps done','Steps total','Right on first try','Show me used'];
+  const row=[new Date().toLocaleString(),REC.name,t.ok,AUTO.length,t.done,REQ.length,t.first,t.shown];
+  QS.forEach(q=>{head.push(`${q.tag} ${plain(q.q).slice(0,50)}`);row.push(fmt(q,REC.answers[q.id]))});
+  return '﻿'+[head,row].map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+async function submit(btn){
+  const fb=$('#fb-send');const t=totals();
+  const body=new URLSearchParams();
+  body.set(FORM.name,REC.name);body.set(FORM.score,`${t.ok} / ${AUTO.length} (${Math.round(t.ok/AUTO.length*100)}%)`);body.set(FORM.results,resultsText());
+  btn.disabled=true;fb.className='fb';fb.textContent='Sending…';
+  try{await fetch(FORM.action,{method:'POST',mode:'no-cors',body});REC.sent=Date.now();queueSave();
+    fb.className='fb ok';fb.textContent='Submitted. Your teacher has your results.';btn.textContent='Submit again'}
+  catch(e){fb.className='fb no';fb.textContent='Couldn’t send. Check your internet connection and press Submit again, or press Download a copy.'}
+  btn.disabled=false;
+}
+function download(){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rowCSV()],{type:'text/csv;charset=utf-8'}));
+  a.download='U5L2 Functions - '+REC.name.replace(/[^A-Za-z0-9 _-]/g,'').slice(0,40)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+function renderDone(){
+  view='done';renderSteps();renderWho();
+  const t=totals();
+  const todo=SECTIONS.map((s,i)=>[s,i,REQ.filter(q=>q.sec===s.id&&!isAnswered(q,REC.answers[q.id])).length]).filter(x=>x[2]);
+  $('#app').innerHTML=`<section class="card story"><h2>Results</h2><p style="font:600 20px var(--f-ui)">${esc(REC.name)} · ${t.ok} of ${AUTO.length} checked steps correct</p><p>You finished ${t.done} of ${REQ.length} steps.</p>
+  ${todo.length?`<p><b>Not finished:</b> ${todo.map(([s,i,n])=>`<button class="btn small" data-goto="${i}">${esc(s.title)} (${n})</button>`).join(' ')}</p>`:'<p>You finished every step.</p>'}
+  <div class="card" style="border:2px solid var(--blue);margin:14px 0 0"><h3>Send to your teacher</h3><div class="row"><button class="btn pri" id="send">${REC.sent?'Submit again':'Submit results'}</button><button class="btn" id="dl">Download a copy</button><button class="btn" data-goto="0">Review my answers</button></div><div class="fb${REC.sent?' ok':''}" id="fb-send">${REC.sent?'Submitted at '+esc(new Date(REC.sent).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))+'.':''}</div></div></section>`;
+  $('#send').onclick=e=>submit(e.currentTarget);$('#dl').onclick=download;
+  $('#app').querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(+b.dataset.goto));
+}
+
+/* =====================================================================
+   TEACHER VIEW  (open with #teacher at the end of the link)
+   Reads the Google Form's response Sheet: a downloaded .csv, or the
+   Sheet's "Publish to web" CSV link in TEACHER.resultsCsv.
+   ===================================================================== */
+const T={unlocked:false,recs:[],src:'',err:'',latest:true,sel:null,key:false,loading:false};
+try{T.unlocked=sessionStorage.getItem('u5l2-t')==='1'}catch(e){}
+function csvCell(v){v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function parseCsv(t){const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}
+    else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur=''}else if(c!=='\r')cur+=c}
+  if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function parseResults(text){
+  const r={items:{},done:null,ok:null,first:null,shown:null};
+  String(text||'').split(/\r?\n/).forEach(l=>{let m;
+    if((m=l.match(/^Steps done: (\d+) of \d+ \| Checked correct: (\d+) of \d+ \| Right on first try: (\d+) \| Show me used: (\d+)/))){r.done=+m[1];r.ok=+m[2];r.first=+m[3];r.shown=+m[4]}
+    else if((m=l.match(/^([A-Z]\d+) \[([^\]]*)\]: ?(.*)$/)))r.items[m[1]]={st:m[2],a:m[3]}});
+  return r;
+}
+function loadRecords(text){
+  const rows=parseCsv(text.replace(/^﻿/,''));if(!rows.length)throw new Error('empty');
+  const h=rows[0].map(x=>x.trim().toLowerCase()),col=k=>h.findIndex(x=>x.includes(k));
+  const cT=col('timestamp'),cN=col('name'),cR=col('result');
+  if(cN<0||cR<0)throw new Error('This file doesn’t look like the responses Sheet. It needs Name and Results columns.');
+  const recs=rows.slice(1).filter(r=>r.length>Math.max(cN,cR)&&r[cN].trim()&&String(r[cR]).startsWith(LESSON_TAG)).map(r=>{const ts=cT>=0?r[cT]:'';return Object.assign({tsText:ts,ts:Date.parse(ts)||0,name:r[cN].trim()},parseResults(r[cR]))});
+  if(!recs.length)throw new Error('No Unit 5 Lesson 2 results in this file yet.');
+  return recs;
+}
+async function fetchLive(){
+  if(!TEACHER.resultsCsv)return;T.loading=true;T.err='';renderTeacher();
+  try{const u=TEACHER.resultsCsv+(TEACHER.resultsCsv.includes('?')?'&':'?')+'t='+Date.now();const res=await fetch(u,{cache:'no-store'});if(!res.ok)throw new Error('bad');
+    T.recs=loadRecords(await res.text());T.src='Live results · updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+  catch(e){T.err=e.message&&e.message.length>12?e.message:'Couldn’t load live results. Press Refresh, or open a downloaded .csv instead.'}
+  T.loading=false;renderTeacher();
+}
+function shown(){let list=T.recs.slice();
+  if(T.latest){const m=new Map();list.forEach(r=>{const k=nameKey(r.name),o=m.get(k);if(!o||r.ts>=o.ts)m.set(k,r)});list=[...m.values()]}
+  return list.sort((a,b)=>a.name.localeCompare(b.name))}
+function ptsOf(a){const out=[];String(a||'').replace(/\((-?[\d.]+), (-?[\d.]+)\)/g,(m,x,y)=>out.push([+x,+y]));return out}
+function renderTeacher(){
+  view='teacher';$('#steps').hidden=true;$('#app').className='wide';
+  $('#who').innerHTML='<span class="pill">Teacher view</span>';
+  if(!T.unlocked){$('#app').innerHTML=`<section class="card login"><h2>Teacher view</h2><form id="tpf"><label for="tpin" class="save">PIN</label><input id="tpin" type="text" inputmode="numeric" autocomplete="off"><div class="row"><button class="btn pri" type="submit">Open</button><a href="#">Back to the lesson</a></div>${T.err?`<div class="warn">${esc(T.err)}</div>`:''}</form></section>`;
+    $('#tpf').onsubmit=e=>{e.preventDefault();if($('#tpin').value.trim()===TEACHER.pin){T.unlocked=true;T.err='';try{sessionStorage.setItem('u5l2-t','1')}catch(e){}renderTeacher();fetchLive()}else{T.err='That PIN isn’t right.';renderTeacher()}};return}
+  if(T.key)return renderKey();
+  const list=shown();
+  let h=`<div class="bar1"><h2>Unit 5 Lesson 2 results</h2><div class="row" style="margin:0"><label class="btn">Open responses .csv<input type="file" id="file" accept=".csv,text/csv" hidden></label>${TEACHER.resultsCsv?'<button class="btn" id="refresh">Refresh</button>':''}<button class="btn pri" id="csv" ${list.length?'':'disabled'}>Download CSV</button><button class="btn" id="keyb">Answer key</button></div></div>
+  <p class="save">${esc(T.loading?'Loading…':T.src||'In your Google Sheet of Form responses choose File → Download → Comma-separated values (.csv), then open that file here. Only this lesson’s rows are shown.')}</p>${T.err?`<div class="warn">${esc(T.err)}</div>`:''}`;
+  if(list.length){
+    const avg=Math.round(list.reduce((a,r)=>a+(r.ok||0)/AUTO.length,0)/list.length*100);
+    h+=`<div class="stats"><div class="stat"><b>${list.length}</b>students</div><div class="stat"><b>${avg}%</b>average checked steps correct</div><div class="stat"><b>${list.reduce((a,r)=>a+(r.shown||0),0)}</b>times “Show me” was used</div></div>
+    <label class="save"><input type="checkbox" id="latest" ${T.latest?'checked':''}> Show only each student’s latest submission</label>
+    <div class="tgrid" style="margin-top:10px"><div class="scroll"><table class="tt"><thead><tr><th>Student</th><th class="nw">Checked correct</th><th>Steps done</th><th class="hm">Show me</th><th class="hm">Submitted</th></tr></thead><tbody>${list.map((r,i)=>`<tr data-i="${i}" class="${T.sel===i?'sel':''}"><td><b>${esc(r.name)}</b></td><td class="nw">${r.ok??'–'}/${AUTO.length}</td><td class="nw"><span class="meter"><i style="width:${Math.round((r.done||0)/REQ.length*100)}%"></i></span>${r.done??'–'}/${REQ.length}</td><td class="hm">${r.shown??''}</td><td class="hm nw">${esc(r.tsText)}</td></tr>`).join('')}</tbody></table></div><div class="detail" id="det">${detailHTML(list)}</div></div>`;
+  }
+  $('#app').innerHTML=h;
+  $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{T.recs=loadRecords(await f.text());T.src='From file: '+f.name;T.err='';T.sel=null}catch(err){T.err=err.message&&err.message.length>12?err.message:'Couldn’t read that file. Download the responses Sheet as .csv and try again.'}renderTeacher()};
+  if($('#refresh'))$('#refresh').onclick=fetchLive;
+  $('#csv').onclick=()=>downloadClass(list);$('#keyb').onclick=()=>{T.key=true;renderTeacher();scrollTo({top:0})};
+  if($('#latest'))$('#latest').onchange=e=>{T.latest=e.target.checked;T.sel=null;renderTeacher()};
+  $('#app').querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{T.sel=+tr.dataset.i;renderTeacher();if(innerWidth<820)$('#det').scrollIntoView({block:'start'})});
+}
+function detailHTML(list){
+  const r=list[T.sel];if(!r)return `<div class="card"><p class="save" style="margin:0">Select a student to see every answer.</p></div>`;
+  let h=`<div class="card"><h3 style="margin:0">${esc(r.name)}</h3><p class="save">${r.ok}/${AUTO.length} checked correct · ${r.done}/${REQ.length} steps · right on first try ${r.first} · Show me ${r.shown} · ${esc(r.tsText)}</p>`;
+  SECTIONS.forEach(sec=>{const qs=QS.filter(q=>q.sec===sec.id);if(!qs.length)return;h+=`<h3 style="margin-top:12px;font-size:18px">${esc(sec.title)}${sec.name?': '+esc(sec.name):''}</h3>`;
+    qs.forEach((q,i)=>{const it=r.items[q.tag]||{st:'blank',a:''};const st=it.st.split('; ');const ok=st[0]==='correct',bad=st[0]==='not yet';
+      let a=it.a?esc(it.a):'<span class="save">(blank)</span>';
+      if(q.t==='graph'&&it.a){const p=ptsOf(it.a);const xm=q.cfg.editAxes?Math.max(1,...p.map(x=>x[0])):q.cfg.xMax,ym=q.cfg.editAxes?Math.max(1,...p.map(x=>x[1]))*1.1:q.cfg.yMax;a=miniGraph(p,{xMax:xm,yMax:ym,w:260,h:150,xl:'',yl:''})+`<div class="pts">${esc(it.a)}</div>`}
+      h+=`<div class="ans"><div class="q">${i+1}. ${esc(plain(q.q).slice(0,130))}${plain(q.q).length>130?'…':''}</div><div class="a">${a}${ok?'<span class="tag ok">correct</span>':bad?'<span class="tag no">not yet</span>':''}${st.includes('used Show me')?'<span class="tag sh">used Show me</span>':''}${st.slice(1).filter(x=>x!=='used Show me').length?`<span class="save"> · ${esc(st.slice(1).filter(x=>x!=='used Show me').join(', '))}</span>`:''}</div></div>`})});
+  return h+'</div>';
+}
+function renderKey(){
+  let h=`<div class="bar1"><h2>Answer key</h2><button class="btn" id="unkey">← Back to results</button></div>`;
+  SECTIONS.forEach(sec=>{const qs=QS.filter(q=>q.sec===sec.id);if(!qs.length)return;h+=`<section class="card"><h3>${esc(sec.title)}${sec.name?': '+esc(sec.name):''}</h3>`;
+    qs.forEach((q,i)=>{const k=isAuto(q)?showText(q):(q.sample||'Written answer: you read this one.');h+=`<div class="ans"><div class="q">${q.tag} · ${i+1}. ${esc(plain(q.q))}</div><div class="a">${esc(k)}</div></div>`});h+='</section>'});
+  $('#app').innerHTML=h;$('#unkey').onclick=()=>{T.key=false;renderTeacher()};
+}
+function downloadClass(list){
+  const head=['Submitted','Name','Checked correct','Checked total','Steps done','Steps total','Right on first try','Show me used'];
+  QS.forEach(q=>{head.push(`${q.tag} ${plain(q.q).slice(0,50)}`);if(isAuto(q))head.push(`${q.tag} result`)});
+  const out=[head];
+  list.forEach(r=>{const row=[r.tsText,r.name,r.ok,AUTO.length,r.done,REQ.length,r.first,r.shown];QS.forEach(q=>{const it=r.items[q.tag]||{st:'',a:''};row.push(it.a);if(isAuto(q))row.push(it.st)});out.push(row)});
+  const csv='﻿'+out.map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=`U5L2-Functions-results-${dayKey(Date.now())}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+
+/* ---------- start ---------- */
+function route(){scrollTo({top:0});if(IS_T()){$('#foot').innerHTML='<a href="#">Back to the lesson</a>';renderTeacher();if(T.unlocked&&TEACHER.resultsCsv&&!T.recs.length)fetchLive()}
+  else{$('#foot').innerHTML='Math 1 · Unit 5 · Lesson 2 · <a href="#teacher">Teacher view</a>';$('#app').className='wrap';if(REC)renderSection();else renderLogin()}}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>

@@ -142,3 +142,13 @@ Everything is in `fall/activity.js`: prompts, choices, answers and explanations.
 | --- | --- |
 | `fall/index.html` | The teacher and student page, including the Firebase settings |
 | `fall/activity.js` | Steps, prompts, answers and explanations |
+
+---
+
+# Unit 5 Lesson 2: Describing and Graphing Situations (self-guided)
+
+A self-guided lesson on functions (NC.M1.F-IF.1, F-IF.4) that students complete on their own:
+
+**https://marlokos.github.io/Math1-MK/unit5-lesson2/**
+
+Students type their first name, work through a warm-up, two activities, practice and a wrap-up with Learn boxes, Check, Hint and Show me on every step, then press **Submit results**. Results go to the same Google Form and Sheet as the Quadratics Review. Open the teacher view with `#teacher` at the end of the link (PIN 3109) and load the responses .csv. See `unit5-lesson2/README.md` for the full teacher guide.

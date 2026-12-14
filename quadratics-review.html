@@ -667,7 +667,7 @@ function loadRecords(text){
   const h=rows[0].map(x=>x.trim().toLowerCase()), col=k=>h.findIndex(x=>x.includes(k));
   const cT=col('timestamp'), cN=col('name'), cS=col('score'), cR=col('result');
   if(cN<0||cS<0||cR<0) throw new Error('This file doesn’t look like the review’s responses. It needs First Name, Score and Results columns.');
-  return rows.slice(1).filter(r=>r.length>Math.max(cN,cS,cR)&&r[cN].trim()).map(r=>{
+  return rows.slice(1).filter(r=>r.length>Math.max(cN,cS,cR)&&r[cN].trim()&&!/^Lesson: /.test(r[cR]||'')).map(r=>{
     const sc=(r[cS]||'').match(/(\d+)\s*\/\s*(\d+)/), p=parseResultsText(r[cR]);
     const ts=cT>=0?r[cT]:''; return Object.assign({ tsText:ts, ts:Date.parse(ts)||0, name:r[cN].trim(), score:sc?+sc[1]:null, total:sc?+sc[2]:ITEMS.length }, p);
   });
