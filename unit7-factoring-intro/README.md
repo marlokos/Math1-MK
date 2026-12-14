@@ -1,0 +1,36 @@
+# Unit 7: Introduction to Factoring (self-guided)
+
+**Student link:** https://marlokos.github.io/Math1-MK/unit7-factoring-intro/
+**Teacher view:** https://marlokos.github.io/Math1-MK/unit7-factoring-intro/#teacher (PIN 3109)
+
+Students work through this on their own. Each part opens with a **Learn** box and a worked example, then builds from small fill-in steps to full problems. Every step has **Check**, most have a **Hint**, and after two tries **Show me** reveals the answer. When students type a factored answer, the page multiplies it back out and tells them what went wrong. For example: "your answer multiplies out to x² + 6x + 8," "(4x − 2) still has a common factor of 2," or "(2x² + 5x − 3) can still be factored."
+
+## The sequence
+
+| Part | What students do |
+| --- | --- |
+| Start here | Goals, how the page works, practice typing x² and parentheses |
+| 1. Greatest Common Factor | Factoring as "multiplying backward," GCF of numbers and of x-powers, fill-in GCF factoring, then 7x² + 21x, 6x² − 4x, 5x² + 20x − 10 on their own |
+| 2. Factor by Grouping | A binomial as a common factor, the 4-step grouping process, the negative-GCF case, then a = 1 and a ≠ 1 problems (up to 2x² − 8x − 3x + 12) |
+| 3. Multiply & Add Puzzles | Diamond puzzles: list factor pairs, a sign-rules table, then 8 puzzles with positive and negative products and sums |
+| 4. The a·c Method | Two fully guided trinomials (find a, b, c, a·c → diamond → split the middle term → group), one with less help, the a = 1 shortcut, independent problems, GCF-first (4x² + 10x − 6), and an optional challenge |
+| Wrap-up | Factoring flowchart, a final "factor completely" problem, a 1–4 self-rating on each of the four skills, an optional question |
+
+## Results (CSV)
+
+Students type their **first name** and their work saves as they go, both on their device and to the class list. Open the teacher view, enter the PIN, and you'll see each student live (Working or Turned in). Press **Download CSV** for one row per student with:
+
+- score and steps done
+- right on the first try, and Show me used
+- every answer, and whether each was correct
+
+Click a student to see all their work. **Answer key** lists every answer.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page: sign-in, checking (including the factoring checker), saving, teacher view, PIN |
+| `lesson.js` | All content: Learn boxes, problems, answers, hints |
+
+To change a problem, edit `lesson.js` and raise the `?v=` number on the `lesson.js` line in `index.html` so browsers load the new version.
