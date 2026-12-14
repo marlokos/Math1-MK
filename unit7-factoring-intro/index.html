@@ -308,6 +308,11 @@ const QBY=Object.fromEntries(QS.map(q=>[q.id,q]));
 const fillInputs=q=>q.parts.filter(p=>typeof p!=='string');
 const isAuto=q=>!q.nocheck&&(q.t==='area'||q.check||(q.key!==undefined&&!(q.t==='fill'&&q.key.every(k=>k===null))))&&q.t!=='text'&&q.t!=='scale';
 const AUTO=QS.filter(isAuto);
+/* Each saved answer is stamped with a fingerprint of its question, so answers
+   saved for an older version of a question are dropped instead of reappearing. */
+const SIG={};QS.forEach(q=>{const str=JSON.stringify([q.t,q.q,q.parts,q.area,q.opts,q.key,q.cols,q.rows,q.prod,q.sum,q.show,q.items]);let h=7;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;SIG[q.id]=(h>>>0).toString(36)});
+function cleanRec(r){r.sig=r.sig||{};r.answers=r.answers||{};r.checks=r.checks||{};
+  new Set([...Object.keys(r.answers),...Object.keys(r.checks)]).forEach(id=>{if(!SIG[id]||r.sig[id]!==SIG[id]){delete r.answers[id];delete r.checks[id];delete r.sig[id]}});return r}
 const REQ=QS.filter(q=>!q.opt);
 
 function isAnswered(q,v){
@@ -430,7 +435,7 @@ const IS_T=()=>location.hash==='#teacher'||new URLSearchParams(location.search).
 const recKey=n=>SKEY+'-rec-'+nameKey(n);
 
 let liveTimer=null;
-function queueSave(){if(!REC)return;REC.updated=Date.now();LS.set(recKey(REC.name),REC);LS.set(SKEY,REC.name);saveState='ok';renderStatus();
+function queueSave(){if(!REC)return;REC.sig=REC.sig||{};Object.keys(REC.answers||{}).concat(Object.keys(REC.checks||{})).forEach(id=>{if(SIG[id])REC.sig[id]=SIG[id]});REC.updated=Date.now();LS.set(recKey(REC.name),REC);LS.set(SKEY,REC.name);saveState='ok';renderStatus();
   if(DB){clearTimeout(liveTimer);liveTimer=setTimeout(pushLive,800)}}
 function pushLive(){if(!DB||!REC)return;try{Promise.resolve(DB.set(`${ROOT}/students/${REC.sid}`,JSON.parse(JSON.stringify(REC)))).catch(()=>{})}catch(e){}}
 function renderStatus(){const el=$('#save');if(el)el.textContent=saveState==='ok'?'Saved on this device':''}
@@ -471,7 +476,7 @@ function join(raw){
   const name=String(raw||'').trim().replace(/\s+/g,' ');
   if(!name)return renderLogin('Type your first name first.');
   REC=LS.get(recKey(name))||{name,started:Date.now(),updated:Date.now(),sent:0,section:0,answers:{},checks:{}};
-  REC.name=name;REC.sid=REC.sid||newId(12);REC.answers=REC.answers||{};REC.checks=REC.checks||{};cur=Math.min(REC.section||0,maxOpen());queueSave();renderSection();scrollTo({top:0});
+  REC.name=name;REC.sid=REC.sid||newId(12);cleanRec(REC);cur=Math.min(REC.section||0,maxOpen());queueSave();renderSection();scrollTo({top:0});
 }
 
 /* ---------- rendering questions ---------- */
