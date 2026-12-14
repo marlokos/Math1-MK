@@ -154,6 +154,8 @@ footer a{color:var(--blue-ink)}
 <main class="gut"><div class="wrap" id="app"><p>Loading…</p></div></main>
 <footer id="foot"></footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 /* Shared drawing and checking helpers used by lesson.js */
 window.U5=(()=>{
@@ -171,7 +173,7 @@ window.U5=(()=>{
   return {esc,num,near,hasPt,nondec,miniGraph,gridSvg};
 })();
 </script>
-<script src="lesson.js?v=1"></script>
+<script src="lesson.js?v=2"></script>
 <script>
 {
 /* =====================================================================
@@ -189,6 +191,20 @@ const FORM={ action:'https://docs.google.com/forms/d/e/1FAIpQLSdYFg6s14tf5e5EjPB
    without it, open a downloaded .csv of the responses instead). */
 const TEACHER={ pin:'3109', resultsCsv:'' };
 const SKEY='u5l2-student-v2';
+/* Live saving for the teacher view: Firebase Realtime Database (same project as the other Math 1 activities). */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBx-di3zHX-CwOUih35YEWRKndIRJJZh54",
+  authDomain:"data-jeopardy.firebaseapp.com",
+  databaseURL:"https://data-jeopardy-default-rtdb.firebaseio.com",
+  projectId:"data-jeopardy",
+  storageBucket:"data-jeopardy.firebasestorage.app",
+  messagingSenderId:"1065653714728",
+  appId:"1:1065653714728:web:decb90858e0b2c98501a1d"
+};
+const ROOT='sessions/U5L2';
+const DB=(()=>{try{if(typeof firebase==='undefined')return null;firebase.initializeApp(FIREBASE_CONFIG);const f=firebase.database();
+  return {set:(p,v)=>f.ref(p).set(v),on:(p,cb,err)=>{const r=f.ref(p);r.on('value',x=>cb(x.val()),e=>err&&err(e));return ()=>r.off()}}}catch(e){return null}})();
+const newId=n=>{const c='abcdefghijkmnpqrstuvwxyz23456789';let s='';const a=new Uint32Array(n);crypto.getRandomValues(a);a.forEach(x=>s+=c[x%c.length]);return s};
 
 const {esc,num,near,miniGraph}=window.U5;
 const $=s=>document.querySelector(s);
@@ -318,7 +334,10 @@ let view='login',cur=0,saveState='';
 const IS_T=()=>location.hash==='#teacher'||new URLSearchParams(location.search).has('teacher');
 const recKey=n=>SKEY+'-rec-'+nameKey(n);
 
-function queueSave(){if(!REC)return;REC.updated=Date.now();LS.set(recKey(REC.name),REC);LS.set(SKEY,REC.name);saveState='ok';renderStatus()}
+let liveTimer=null;
+function queueSave(){if(!REC)return;REC.updated=Date.now();LS.set(recKey(REC.name),REC);LS.set(SKEY,REC.name);saveState='ok';renderStatus();
+  if(DB){clearTimeout(liveTimer);liveTimer=setTimeout(pushLive,800)}}
+function pushLive(){if(!DB||!REC)return;try{Promise.resolve(DB.set(`${ROOT}/students/${REC.sid}`,JSON.parse(JSON.stringify(REC)))).catch(()=>{})}catch(e){}}
 function renderStatus(){const el=$('#save');if(el)el.textContent=saveState==='ok'?'Saved on this device':''}
 function renderWho(){
   const w=$('#who');let h='';
@@ -344,7 +363,7 @@ function join(raw){
   const name=String(raw||'').trim().replace(/\s+/g,' ');
   if(!name)return renderLogin('Type your first name first.');
   REC=LS.get(recKey(name))||{name,started:Date.now(),updated:Date.now(),sent:0,section:0,answers:{},checks:{}};
-  REC.name=name;REC.answers=REC.answers||{};REC.checks=REC.checks||{};cur=REC.section||0;queueSave();renderSection();scrollTo({top:0});
+  REC.name=name;REC.sid=REC.sid||newId(12);REC.answers=REC.answers||{};REC.checks=REC.checks||{};cur=REC.section||0;queueSave();renderSection();scrollTo({top:0});
 }
 
 /* ---------- rendering questions ---------- */
@@ -423,16 +442,16 @@ function renderSection(){
 
 /* ---------- results and submitting ---------- */
 const flat=t=>String(t??'').replace(/\s*\n\s*/g,' / ').trim();
-function totals(){
-  const A=REC.answers,C=REC.checks;
+function totals(rec=REC){
+  const A=rec.answers||{},C=rec.checks||{};
   const done=REQ.filter(q=>isAnswered(q,A[q.id])).length;
   const ok=AUTO.filter(q=>C[q.id]&&C[q.id].ok).length;
   const first=AUTO.filter(q=>C[q.id]&&C[q.id].first).length;
   const shown=AUTO.filter(q=>C[q.id]&&C[q.id].shown).length;
   return{done,ok,first,shown};
 }
-function resultsText(){
-  const t=totals(),A=REC.answers,C=REC.checks;
+function resultsText(rec=REC){
+  const t=totals(rec),A=rec.answers||{},C=rec.checks||{};
   const lines=[LESSON_TAG+' · '+L.title,
     `Steps done: ${t.done} of ${REQ.length} | Checked correct: ${t.ok} of ${AUTO.length} | Right on first try: ${t.first} | Show me used: ${t.shown}`,
     'Parts: '+SECTIONS.filter(s=>AUTO.some(q=>q.sec===s.id)).map(s=>{const a=AUTO.filter(q=>q.sec===s.id);return s.title+' '+a.filter(q=>C[q.id]&&C[q.id].ok).length+'/'+a.length}).join(' | ')];
@@ -452,7 +471,7 @@ async function submit(btn){
   const body=new URLSearchParams();
   body.set(FORM.name,REC.name);body.set(FORM.score,`${t.ok} / ${AUTO.length} (${Math.round(t.ok/AUTO.length*100)}%)`);body.set(FORM.results,resultsText());
   btn.disabled=true;fb.className='fb';fb.textContent='Sending…';
-  try{await fetch(FORM.action,{method:'POST',mode:'no-cors',body});REC.sent=Date.now();queueSave();
+  try{await fetch(FORM.action,{method:'POST',mode:'no-cors',body});REC.sent=Date.now();queueSave();pushLive();
     fb.className='fb ok';fb.textContent='Submitted. Your teacher has your results.';btn.textContent='Submit again'}
   catch(e){fb.className='fb no';fb.textContent='Couldn’t send. Check your internet connection and press Submit again, or press Download a copy.'}
   btn.disabled=false;
@@ -474,10 +493,11 @@ function renderDone(){
 
 /* =====================================================================
    TEACHER VIEW  (open with #teacher at the end of the link)
-   Reads the Google Form's response Sheet: a downloaded .csv, or the
-   Sheet's "Publish to web" CSV link in TEACHER.resultsCsv.
+   Shows every student live (saved as they work), and Download CSV saves
+   one row per student. A downloaded responses .csv from the Google Sheet
+   can also be opened here as a backup.
    ===================================================================== */
-const T={unlocked:false,recs:[],src:'',err:'',latest:true,sel:null,key:false,loading:false};
+const T={unlocked:false,recs:[],live:{},liveOn:false,src:'',err:'',latest:true,sel:null,key:false,loading:false};
 try{T.unlocked=sessionStorage.getItem('u5l2-t')==='1'}catch(e){}
 function csvCell(v){v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function parseCsv(t){const rows=[];let row=[],cur='',q=false;
@@ -509,30 +529,35 @@ async function fetchLive(){
   catch(e){T.err=e.message&&e.message.length>12?e.message:'Couldn’t load live results. Press Refresh, or open a downloaded .csv instead.'}
   T.loading=false;renderTeacher();
 }
-function shown(){let list=T.recs.slice();
-  if(T.latest){const m=new Map();list.forEach(r=>{const k=nameKey(r.name),o=m.get(k);if(!o||r.ts>=o.ts)m.set(k,r)});list=[...m.values()]}
-  return list.sort((a,b)=>a.name.localeCompare(b.name))}
+function startLive(){if(!DB||T.liveOn)return;T.liveOn=true;T.loading=true;
+  DB.on(`${ROOT}/students`,v=>{T.live=v||{};T.loading=false;if(view==='teacher'&&!T.key)renderTeacher()},()=>{T.loading=false;T.err='Could not reach the live class list. You can still open a downloaded responses .csv below.';if(view==='teacher')renderTeacher()})}
+function liveRecs(){return Object.entries(T.live||{}).filter(([,r])=>r&&r.name).map(([sid,r])=>{const t=r.sent||r.updated||r.started;
+  return Object.assign({sid,name:r.name,ts:t||0,tsText:fmtDate(t),status:r.sent?'Submitted':'Working'},parseResults(resultsText(r)))})}
+function shown(){
+  const live=liveRecs(),names=new Set(live.map(r=>nameKey(r.name)));
+  let file=T.recs.filter(r=>!names.has(nameKey(r.name))).map(r=>Object.assign({status:'Submitted'},r));
+  if(T.latest){const m=new Map();file.forEach(r=>{const k=nameKey(r.name),o=m.get(k);if(!o||r.ts>=o.ts)m.set(k,r)});file=[...m.values()]}
+  return live.concat(file).sort((a,b)=>a.name.localeCompare(b.name)||b.ts-a.ts)}
 function ptsOf(a){const out=[];String(a||'').replace(/\((-?[\d.]+), (-?[\d.]+)\)/g,(m,x,y)=>out.push([+x,+y]));return out}
 function renderTeacher(){
   view='teacher';$('#steps').hidden=true;$('#app').className='wide';
   $('#who').innerHTML='<span class="pill">Teacher view</span>';
   if(!T.unlocked){$('#app').innerHTML=`<section class="card login"><h2>Teacher view</h2><form id="tpf"><label for="tpin" class="save">PIN</label><input id="tpin" type="text" inputmode="numeric" autocomplete="off"><div class="row"><button class="btn pri" type="submit">Open</button><a href="#">Back to the lesson</a></div>${T.err?`<div class="warn">${esc(T.err)}</div>`:''}</form></section>`;
-    $('#tpf').onsubmit=e=>{e.preventDefault();if($('#tpin').value.trim()===TEACHER.pin){T.unlocked=true;T.err='';try{sessionStorage.setItem('u5l2-t','1')}catch(e){}renderTeacher();fetchLive()}else{T.err='That PIN isn’t right.';renderTeacher()}};return}
+    $('#tpf').onsubmit=e=>{e.preventDefault();if($('#tpin').value.trim()===TEACHER.pin){T.unlocked=true;T.err='';try{sessionStorage.setItem('u5l2-t','1')}catch(e){}startLive();renderTeacher();fetchLive()}else{T.err='That PIN isn’t right.';renderTeacher()}};return}
   if(T.key)return renderKey();
   const list=shown();
-  let h=`<div class="bar1"><h2>Unit 5 Lesson 2 results</h2><div class="row" style="margin:0"><label class="btn">Open responses .csv<input type="file" id="file" accept=".csv,text/csv" hidden></label>${TEACHER.resultsCsv?'<button class="btn" id="refresh">Refresh</button>':''}<button class="btn pri" id="csv" ${list.length?'':'disabled'}>Download CSV</button><button class="btn" id="keyb">Answer key</button></div></div>
-  <p class="save">${esc(T.loading?'Loading…':T.src||'In your Google Sheet of Form responses choose File → Download → Comma-separated values (.csv), then open that file here. Only this lesson’s rows are shown.')}</p>${T.err?`<div class="warn">${esc(T.err)}</div>`:''}`;
+  let h=`<div class="bar1"><h2>Unit 5 Lesson 2 results</h2><div class="row" style="margin:0"><button class="btn pri" id="csv" ${list.length?'':'disabled'}>Download CSV</button><button class="btn" id="keyb">Answer key</button></div></div>
+  <p class="save">${esc(T.loading?'Loading the class list…':list.length?'Updates live as students work. Click a student to see every answer.':'No students yet. They appear here as soon as they type their name and start.')}${T.src?' · '+esc(T.src):''}</p>${T.err?`<div class="warn">${esc(T.err)}</div>`:''}`;
   if(list.length){
     const avg=Math.round(list.reduce((a,r)=>a+(r.ok||0)/AUTO.length,0)/list.length*100);
     h+=`<div class="stats"><div class="stat"><b>${list.length}</b>students</div><div class="stat"><b>${avg}%</b>average checked steps correct</div><div class="stat"><b>${list.reduce((a,r)=>a+(r.shown||0),0)}</b>times “Show me” was used</div></div>
-    <label class="save"><input type="checkbox" id="latest" ${T.latest?'checked':''}> Show only each student’s latest submission</label>
-    <div class="tgrid" style="margin-top:10px"><div class="scroll"><table class="tt"><thead><tr><th>Student</th><th class="nw">Checked correct</th><th>Steps done</th><th class="hm">Show me</th><th class="hm">Submitted</th></tr></thead><tbody>${list.map((r,i)=>`<tr data-i="${i}" class="${T.sel===i?'sel':''}"><td><b>${esc(r.name)}</b></td><td class="nw">${r.ok??'–'}/${AUTO.length}</td><td class="nw"><span class="meter"><i style="width:${Math.round((r.done||0)/REQ.length*100)}%"></i></span>${r.done??'–'}/${REQ.length}</td><td class="hm">${r.shown??''}</td><td class="hm nw">${esc(r.tsText)}</td></tr>`).join('')}</tbody></table></div><div class="detail" id="det">${detailHTML(list)}</div></div>`;
+    <div class="tgrid" style="margin-top:10px"><div class="scroll"><table class="tt"><thead><tr><th>Student</th><th class="nw">Checked correct</th><th>Steps done</th><th class="hm">Show me</th><th class="hm">Last saved</th></tr></thead><tbody>${list.map((r,i)=>`<tr data-i="${i}" class="${T.sel===i?'sel':''}"><td><b>${esc(r.name)}</b><br><span class="save">${esc(r.status)}</span></td><td class="nw">${r.ok??'–'}/${AUTO.length}</td><td class="nw"><span class="meter"><i style="width:${Math.round((r.done||0)/REQ.length*100)}%"></i></span>${r.done??'–'}/${REQ.length}</td><td class="hm">${r.shown??''}</td><td class="hm nw">${esc(r.tsText)}</td></tr>`).join('')}</tbody></table></div><div class="detail" id="det">${detailHTML(list)}</div></div>`;
   }
+  h+=`<details style="margin-top:22px"><summary class="save" style="cursor:pointer">Backup: open a responses .csv from the Google Sheet</summary><p class="save">If a student’s work is missing above, download your Google Form’s response Sheet as .csv and open it here. This lesson’s submitted rows are added to the list.</p><label class="btn small">Open responses .csv<input type="file" id="file" accept=".csv,text/csv" hidden></label></details>`;
   $('#app').innerHTML=h;
   $('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{T.recs=loadRecords(await f.text());T.src='From file: '+f.name;T.err='';T.sel=null}catch(err){T.err=err.message&&err.message.length>12?err.message:'Couldn’t read that file. Download the responses Sheet as .csv and try again.'}renderTeacher()};
   if($('#refresh'))$('#refresh').onclick=fetchLive;
   $('#csv').onclick=()=>downloadClass(list);$('#keyb').onclick=()=>{T.key=true;renderTeacher();scrollTo({top:0})};
-  if($('#latest'))$('#latest').onchange=e=>{T.latest=e.target.checked;T.sel=null;renderTeacher()};
   $('#app').querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{T.sel=+tr.dataset.i;renderTeacher();if(innerWidth<820)$('#det').scrollIntoView({block:'start'})});
 }
 function detailHTML(list){
@@ -552,17 +577,17 @@ function renderKey(){
   $('#app').innerHTML=h;$('#unkey').onclick=()=>{T.key=false;renderTeacher()};
 }
 function downloadClass(list){
-  const head=['Submitted','Name','Checked correct','Checked total','Steps done','Steps total','Right on first try','Show me used'];
+  const head=['Last saved','Name','Status','Checked correct','Checked total','Steps done','Steps total','Right on first try','Show me used'];
   QS.forEach(q=>{head.push(`${q.tag} ${plain(q.q).slice(0,50)}`);if(isAuto(q))head.push(`${q.tag} result`)});
   const out=[head];
-  list.forEach(r=>{const row=[r.tsText,r.name,r.ok,AUTO.length,r.done,REQ.length,r.first,r.shown];QS.forEach(q=>{const it=r.items[q.tag]||{st:'',a:''};row.push(it.a);if(isAuto(q))row.push(it.st)});out.push(row)});
+  list.forEach(r=>{const row=[r.tsText,r.name,r.status,r.ok,AUTO.length,r.done,REQ.length,r.first,r.shown];QS.forEach(q=>{const it=r.items[q.tag]||{st:'',a:''};row.push(it.a);if(isAuto(q))row.push(it.st)});out.push(row)});
   const csv='﻿'+out.map(r=>r.map(csvCell).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download=`U5L2-Functions-results-${dayKey(Date.now())}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 
 /* ---------- start ---------- */
-function route(){scrollTo({top:0});if(IS_T()){$('#foot').innerHTML='<a href="#">Back to the lesson</a>';renderTeacher();if(T.unlocked&&TEACHER.resultsCsv&&!T.recs.length)fetchLive()}
+function route(){scrollTo({top:0});if(IS_T()){$('#foot').innerHTML='<a href="#">Back to the lesson</a>';if(T.unlocked)startLive();renderTeacher();if(T.unlocked&&TEACHER.resultsCsv&&!T.recs.length)fetchLive()}
   else{$('#foot').innerHTML='Math 1 · Unit 5 · Lesson 2 · <a href="#teacher">Teacher view</a>';$('#app').className='wrap';if(REC)renderSection();else renderLogin()}}
 window.addEventListener('hashchange',route);
 route();

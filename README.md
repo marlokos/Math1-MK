@@ -151,4 +151,4 @@ A self-guided lesson on functions (NC.M1.F-IF.1, F-IF.4) that students complete 
 
 **https://marlokos.github.io/Math1-MK/unit5-lesson2/**
 
-Students type their first name, work through a warm-up, two activities, practice and a wrap-up with Learn boxes, Check, Hint and Show me on every step, then press **Submit results**. Results go to the same Google Form and Sheet as the Quadratics Review. Open the teacher view with `#teacher` at the end of the link (PIN 3109) and load the responses .csv. See `unit5-lesson2/README.md` for the full teacher guide.
+Students type their first name, work through a warm-up, two activities, practice and a wrap-up with Learn boxes, Check, Hint and Show me on every step, then press **Submit results**. Open the teacher view with `#teacher` at the end of the link (PIN 3109) to see every student live and press **Download CSV**. See `unit5-lesson2/README.md` for the full teacher guide.
