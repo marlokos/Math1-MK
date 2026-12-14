@@ -4,7 +4,7 @@
 **Teacher view:** https://marlokos.github.io/Math1-MK/unit7-factoring-intro/#teacher (PIN 3109)
 
 Students work through this on their own, one step at a time, like the "Undo It!" activity:
-- Each part stays **locked** until the one before it is finished.
+- Students can jump to any part with the buttons at the top. Finished parts show ✓.
 - Inside a part, the next step appears only after the current one is right.
 - Choice questions are buttons that check right away, with feedback for each wrong choice.
 - Parts 1 and 3 use a fill-in **box (area) model**: distributing fills the boxes, and factoring fills the top and side.

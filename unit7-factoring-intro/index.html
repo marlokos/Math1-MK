@@ -460,7 +460,8 @@ function askRestart(){
 }
 const complete=q=>isAuto(q)?!!(REC.checks[q.id]&&REC.checks[q.id].ok):isAnswered(q,REC.answers[q.id]);
 const secDone=i=>REQ.filter(q=>q.sec===SECTIONS[i].id).every(complete);
-function maxOpen(){for(let i=0;i<SECTIONS.length;i++)if(!secDone(i))return i;return SECTIONS.length-1}
+/* Students may jump to any part. (To lock parts until the one before is finished, return the first unfinished part here.) */
+function maxOpen(){return SECTIONS.length-1}
 function renderSteps(){
   const st=$('#steps');if(view!=='section'){st.hidden=true;return}
   st.hidden=false;const mx=maxOpen();
