@@ -10,10 +10,12 @@ Students work through this on their own. Each part opens with a **Learn** box an
 | Part | What students do |
 | --- | --- |
 | Start here | Goals, how the page works, practice typing x² and parentheses |
-| 1. Greatest Common Factor | Factoring as "multiplying backward," GCF of numbers and of x-powers, fill-in GCF factoring, then 7x² + 21x, 6x² − 4x, 5x² + 20x − 10 on their own |
-| 2. Factor by Grouping | A binomial as a common factor, the 4-step grouping process, the negative-GCF case, then a = 1 and a ≠ 1 problems (up to 2x² − 8x − 3x + 12) |
-| 3. Multiply & Add Puzzles | Diamond puzzles: list factor pairs, a sign-rules table, then 8 puzzles with positive and negative products and sums |
-| 4. The a·c Method | Two fully guided trinomials (find a, b, c, a·c → diamond → split the middle term → group), one with less help, the a = 1 shortcut, independent problems, GCF-first (4x² + 10x − 6), and an optional challenge |
+| 1. Multiply ↔ Factor | Six distributing problems (numbers, then x's, then three terms), then the same kinds of problems backward as fill-ins, and checking a factored form by multiplying |
+| 2. Finding the GCF | GCF of six number pairs, GCF of x-powers (x² and x, x³ and x², x and 5…), then number and x part together for seven expressions, plus a common-mistake question |
+| 3. Factor out the GCF | Guided step-by-step factoring (find the GCF, divide each term, write the answer), fill-in practice, then nine to factor on their own |
+| 4. Factor by Grouping | A binomial as a common factor, the 4-step grouping process, the negative-GCF case, then a = 1 and a ≠ 1 problems (up to 2x² − 8x − 3x + 12) |
+| 5. Multiply & Add Puzzles | Diamond puzzles: list factor pairs, a sign-rules table, then 8 puzzles with positive and negative products and sums |
+| 6. The a·c Method | Two fully guided trinomials (find a, b, c, a·c → diamond → split the middle term → group), one with less help, the a = 1 shortcut, independent problems, GCF-first (4x² + 10x − 6), and an optional challenge |
 | Wrap-up | Factoring flowchart, a final "factor completely" problem, a 1–4 self-rating on each of the four skills, an optional question |
 
 ## Results (CSV)

@@ -34,33 +34,75 @@ const SECTIONS=[
 
 /* ---------- START ---------- */
 {id:'start',title:'Start here',short:'S',items:[
- {t:'learn',title:'What you will learn today',html:`<ul class="goals"><li>Factor out the <b>greatest common factor (GCF)</b>.</li><li>Factor <b>4 terms</b> by <b>grouping</b>.</li><li>Find <b>two numbers</b> that multiply to one number and add to another.</li><li>Factor <b>3 terms</b> (like ${M('2x² + 7x + 3')}) with the <b>a·c method</b>.</li></ul>
+ {t:'learn',title:'What you will learn today',html:`<ul class="goals"><li>See factoring as distributing <b>backward</b>.</li><li>Find and factor out the <b>greatest common factor (GCF)</b>.</li><li>Factor <b>4 terms</b> by <b>grouping</b>.</li><li>Find <b>two numbers</b> that multiply to one number and add to another.</li><li>Factor <b>3 terms</b> (like ${M('2x² + 7x + 3')}) with the <b>a·c method</b>.</li></ul>
  <h3>How this works</h3><ol class="how"><li>Read each <span class="tagl learn">Learn</span> box first. It shows you how with an example.</li><li>Answer one step at a time, then press <b>Check</b>.</li><li>Stuck? Press <b>Hint</b>. After two tries you can press <b>Show me</b>.</li><li>Your work saves by itself. Use the same first name if you come back.</li></ol>
  <h3>Typing math</h3><p>Use the buttons under the answer box, or type: <b>x^2</b> for x², parentheses for groups, and <b>-</b> for minus. Examples: <code>3x(x+2)</code> and <code>(x-4)(2x+1)</code>.</p>`},
  {id:'s1',t:'expr',q:`Practice typing. Type ${M('x² + 3x')} in the box (use the <b>x²</b> button or type x^2).`,ph:'x^2 + 3x',check:v=>{try{return pstr(poly(parse(v)))==='x² + 3x'?{ok:true,msg:'Perfect. You are ready.'}:{ok:false,msg:'The box reads that as '+pstr(poly(parse(v)))+'. Try again.'}}catch(e){return{ok:false,msg:'Type x^2 + 3x, or press the x² button, then + 3x.'}}},show:'x^2 + 3x'}
 ]},
 
-/* ---------- PART 1: GCF ---------- */
-{id:'gcf',title:'Part 1',short:'G',name:'Greatest Common Factor',items:[
- {t:'learn',title:'What does factoring mean?',html:`<p><b>Multiplying</b> (distributing) turns a product into a sum:</p><div class="work">3x(x + 2) = 3x·x + 3x·2 = 3x² + 6x</div>${AREA}<p><b>Factoring</b> goes backward: it turns a sum into a product.</p><div class="work">3x² + 6x = 3x(x + 2)</div><p>It is like writing 12 as 3 × 4. Same value, written as things multiplied together.</p>`},
- {id:'g1',t:'fill',q:`Warm up by multiplying. Distribute: ${M('3x(x + 4)')}`,parts:['3x(x + 4) =',{n:true,w:60},'x² +',{n:true,w:60},'x'],key:[3,12],hint:'3x · x = 3x². Then 3x · 4 = ?'},
- {t:'learn',title:'Finding the GCF',html:`<p>The <b>greatest common factor</b> is the biggest thing that divides into <b>every</b> term.</p><ul><li><b>Number part:</b> the biggest number that divides all the numbers.</li><li><b>x part:</b> the <b>smallest</b> power of x that is in every term. If any term has no x, the GCF has no x.</li></ul><div class="example"><b>Example:</b> 6x² and 9x<br>Numbers: 6 and 9 → GCF is <b>3</b>. &nbsp; x’s: x² and x → smallest is <b>x</b>.<br>GCF = <b>3x</b></div>`},
- {id:'g2',t:'fill',q:'What is the GCF of 12 and 18?',parts:['GCF =',{n:true,w:70}],key:[6],hint:'List factors of 12: 1, 2, 3, 4, 6, 12. Which is the biggest that also divides 18?'},
- {id:'g3',t:'mc',q:`What is the GCF of ${M('x³')} and ${M('x²')}?`,opts:['x³','x²','x','1'],key:1,hint:'Use the smallest power that is in both.',why:'x² goes into both x³ and x². x³ does not go into x².'},
- {id:'g4',t:'fill',q:`Find the GCF of ${M('8x²')} and ${M('12x')}.`,parts:['Number part:',{n:true,w:60},'x part:',['no x','x','x²']],key:[4,'x'],hint:'The biggest number that divides 8 and 12 is 4. The smallest power of x in both terms is x.'},
- {id:'g5',t:'fill',q:`Find the GCF of all three terms: ${M('10x² + 15x + 5')}.`,parts:['Number part:',{n:true,w:60},'x part:',['no x','x','x²']],key:[5,'no x'],hint:'The last term, 5, has no x at all. So the GCF can’t have an x.'},
- {t:'learn',title:'Factoring out the GCF',html:`<ol class="steps-list"><li>Find the GCF of all the terms.</li><li>Divide <b>each</b> term by the GCF.</li><li>Write: GCF( what is left ).</li><li>Check by multiplying back.</li></ol><div class="work">6x² + 9x<br>GCF = 3x <span class="note2">6x² ÷ 3x = 2x &nbsp; 9x ÷ 3x = 3</span><br>= 3x(2x + 3) <span class="note2">check: 3x·2x = 6x², 3x·3 = 9x ✓</span></div>`},
- {id:'g6',t:'fill',q:`Factor ${M('5x² + 15x')}. The GCF is 5x.`,parts:['5x² + 15x = 5x( x +',{n:true,w:60},')'],key:[3],hint:'15x ÷ 5x = ?'},
- {id:'g7',t:'fill',q:`Factor ${M('4x² − 10x')}.`,parts:['4x² − 10x =',{n:true,w:60},'x(',{n:true,w:60},'x −',{n:true,w:60},')'],key:[2,2,5],hint:'The GCF is 2x. Then 4x² ÷ 2x = 2x and 10x ÷ 2x = 5.'},
- {id:'g8',t:'fill',q:`Factor ${M('3x² + 12x + 18')}.`,parts:['3x² + 12x + 18 =',{n:true,w:60},'( x² +',{n:true,w:60},'x +',{n:true,w:60},')'],key:[3,4,6],hint:'18 has no x, so the GCF is just a number: 3. Divide each term by 3.'},
- {id:'g9',t:'mc',q:`Which shows ${M('12x² + 8x')} with the <b>greatest</b> common factor taken out?`,opts:['2x(6x + 4)','4(3x² + 2x)','4x(3x + 2)','x(12x + 8)'],key:2,hint:'Look inside the parentheses. If the terms inside still share a factor, the GCF wasn’t the greatest.',why:'4x is the GCF. In the other choices, the terms in the parentheses still share a factor.'},
- E('g10',`Now on your own. Factor ${M('7x² + 21x')}.`,[0,21,7],'7x(x + 3)',{opts:{gcf:true},hint:'GCF: biggest number dividing 7 and 21, and the smallest power of x.'}),
- E('g11',`Factor ${M('6x² − 4x')}.`,[0,-4,6],'2x(3x − 2)',{opts:{gcf:true},hint:'The GCF is 2x. Keep the minus sign inside.'}),
- E('g12',`Factor ${M('5x² + 20x − 10')}.`,[-10,20,5],'5(x² + 4x − 2)',{opts:{gcf:true},hint:'−10 has no x, so the GCF is only a number.'})
+/* ---------- PART 1: MULTIPLY <-> FACTOR ---------- */
+{id:'mult',title:'Part 1',short:'M',name:'Multiply ↔ Factor',items:[
+ {t:'learn',title:'Distributing',html:`<p>Multiply the outside by <b>each</b> term inside.</p><div class="work">2(x + 5) = 2·x + 2·5 = <b>2x + 10</b></div>`},
+ {id:'m1',t:'fill',q:`Distribute: ${M('2(x + 5)')}`,parts:['2(x + 5) =',{n:true,w:56},'x +',{n:true,w:56}],key:[2,10],hint:'2 · x = 2x. Then 2 · 5 = ?'},
+ {id:'m2',t:'fill',q:`Distribute: ${M('3(x − 4)')}`,parts:['3(x − 4) =',{n:true,w:56},'x −',{n:true,w:56}],key:[3,12],hint:'3 · x = 3x. Then 3 · 4 = ?'},
+ {id:'m3',t:'fill',q:`Distribute: ${M('x(x + 6)')}`,parts:['x(x + 6) = x² +',{n:true,w:56},'x'],key:[6],hint:'x · x = x². Then x · 6 = ?'},
+ {t:'learn',title:'When the outside has a number and an x',html:`<p>Multiply the numbers, then the x’s.</p>${AREA}<div class="work">3x(x + 2) = 3x·x + 3x·2 = <b>3x² + 6x</b></div>`},
+ {id:'m4',t:'fill',q:`Distribute: ${M('2x(x + 3)')}`,parts:['2x(x + 3) =',{n:true,w:56},'x² +',{n:true,w:56},'x'],key:[2,6],hint:'2x · x = 2x². Then 2x · 3 = ?'},
+ {id:'m5',t:'fill',q:`Distribute: ${M('4x(2x − 1)')}`,parts:['4x(2x − 1) =',{n:true,w:56},'x² −',{n:true,w:56},'x'],key:[8,4],hint:'4x · 2x = 8x². Then 4x · 1 = ?'},
+ {id:'m6',t:'fill',q:`Distribute: ${M('3(x² + 2x + 5)')}`,parts:['3(x² + 2x + 5) =',{n:true,w:56},'x² +',{n:true,w:56},'x +',{n:true,w:56}],key:[3,6,15],hint:'Multiply 3 by each of the three terms.'},
+ {t:'learn',title:'Factoring is distributing backward',html:`<div class="work">2(x + 5) &nbsp;<b>→ distribute →</b>&nbsp; 2x + 10<br>2x + 10 &nbsp;<b>→ factor →</b>&nbsp; 2(x + 5)</div><p>To factor, ask: <b>what was multiplied</b> to make this?</p>`},
+ {id:'m7',t:'fill',q:`Factor: ${M('2x + 10')}. What goes in the box?`,parts:['2x + 10 = 2( x +',{n:true,w:56},')'],key:[5],hint:'2 times what makes 10?'},
+ {id:'m8',t:'fill',q:`Factor: ${M('3x − 12')}`,parts:['3x − 12 = 3( x −',{n:true,w:56},')'],key:[4],hint:'3 times what makes 12?'},
+ {id:'m9',t:'fill',q:`Factor: ${M('x² + 6x')}`,parts:['x² + 6x = x( x +',{n:true,w:56},')'],key:[6],hint:'x times what makes 6x?'},
+ {id:'m10',t:'fill',q:`Factor: ${M('2x² + 6x')}`,parts:['2x² + 6x = 2x( x +',{n:true,w:56},')'],key:[3],hint:'2x times what makes 6x?'},
+ {id:'m11',t:'fill',q:`Factor: ${M('8x² − 4x')}`,parts:['8x² − 4x = 4x(',{n:true,w:56},'x −',{n:true,w:56},')'],key:[2,1],hint:'4x times what makes 8x²? 4x times what makes 4x?'},
+ {id:'m12',t:'fill',q:`Factor: ${M('3x² + 6x + 15')}`,parts:['3x² + 6x + 15 = 3( x² +',{n:true,w:56},'x +',{n:true,w:56},')'],key:[2,5],hint:'Divide each term by 3.'},
+ {id:'m13',t:'mc',q:`Check by multiplying. Is ${M('2(x + 6)')} the factored form of ${M('2x + 6')}?`,opts:['Yes','No'],key:1,hint:'Distribute 2(x + 6). Do you get 2x + 6?',why:'2(x + 6) = 2x + 12, not 2x + 6. The right answer is 2(x + 3).'},
+ {id:'m14',t:'mc',q:`Which is the factored form of ${M('5x + 15')}?`,opts:['5(x + 15)','5(x + 3)','5x(1 + 3)','x(5 + 15)'],key:1,hint:'Multiply each choice back out. Which one gives 5x + 15?',why:'5(x + 3) = 5x + 15.'}
+]},
+
+/* ---------- PART 2: FINDING THE GCF ---------- */
+{id:'gfind',title:'Part 2',short:'F',name:'Finding the GCF',items:[
+ {t:'learn',title:'GCF of numbers',html:`<p>The <b>greatest common factor</b> is the <b>biggest</b> number that divides into all of them.</p><div class="work">12 and 18: &nbsp;2 works, 3 works, <b>6</b> works, nothing bigger works → GCF = 6</div>`},
+ {id:'f1',t:'table',q:'Find the GCF of each pair.',cols:['Numbers','GCF'],rows:[['6 and 9',{w:70}],['8 and 12',{w:70}],['10 and 15',{w:70}],['14 and 21',{w:70}],['16 and 24',{w:70}],['6, 12 and 18',{w:70}]],
+  check:v=>{const k=[3,4,5,7,8,6],L=['6 and 9','8 and 12','10 and 15','14 and 21','16 and 24','6, 12 and 18'];const bad=k.map((x,i)=>U.near(num(v[i]),x)?null:L[i]).filter(Boolean);return bad.length?{ok:false,msg:'Check: '+bad.join('; ')+'. Try the biggest number that divides both.'}:{ok:true,msg:'All six are right.'}},
+  hint:'Start with the smaller number. Does it divide the bigger one? If not, try smaller numbers until one divides both.',show:'3, 4, 5, 7, 8, 6'},
+ {t:'learn',title:'GCF of the x’s',html:`<div class="work">x³ = x · x · x<br>x² = x · x<br>They share <b>x · x = x²</b></div><p>The GCF uses the <b>smallest</b> power of x. If a term has <b>no x</b>, the GCF has no x.</p>`},
+ {id:'f2',t:'fill',q:'Find the GCF of the x parts.',parts:['x² and x:',['no x','x','x²','x³'],'\n','x³ and x²:',['no x','x','x²','x³'],'\n','x⁴ and x²:',['no x','x','x²','x³'],'\n','x and 5:',['no x','x','x²','x³'],'\n','x² and x²:',['no x','x','x²','x³']],key:['x','x²','x²','no x','x²'],hint:'Pick the smaller power. If one has no x, pick “no x.”'},
+ {t:'learn',title:'Put them together',html:`<div class="work">6x² and 9x<br>numbers: GCF of 6 and 9 = <b>3</b><br>x’s: x² and x → <b>x</b><br>GCF = <b>3x</b></div>`},
+ {id:'f3',t:'fill',q:`GCF of ${M('4x²')} and ${M('6x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[2,'x'],hint:'GCF of 4 and 6, and the smaller power of x.'},
+ {id:'f4',t:'fill',q:`GCF of ${M('10x²')} and ${M('5x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[5,'x']},
+ {id:'f5',t:'fill',q:`GCF of ${M('9x²')} and ${M('12')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[3,'no x'],hint:'12 has no x.'},
+ {id:'f6',t:'fill',q:`GCF of ${M('12x³')} and ${M('8x²')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²','x³']],key:[4,'x²']},
+ {id:'f7',t:'fill',q:`GCF of all the terms in ${M('14x² − 21x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[7,'x'],hint:'Ignore the minus sign when finding the GCF.'},
+ {id:'f8',t:'fill',q:`GCF of all the terms in ${M('6x² + 9x + 3')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[3,'no x'],hint:'The last term, 3, has no x.'},
+ {id:'f9',t:'fill',q:`GCF of all the terms in ${M('15x² + 10x')}`,parts:['number:',{n:true,w:56},'x part:',['no x','x','x²']],key:[5,'x']},
+ {id:'f10',t:'mc',q:`Maya says the GCF of ${M('8x²')} and ${M('12x')} is ${M('2x')}. Is she right?`,opts:['Yes','No, it is 4x','No, it is 4x²','No, it is 2x²'],key:1,why:'2 divides 8 and 12, but 4 is bigger and still divides both. The smaller power of x is x. So the GCF is 4x.'}
+]},
+
+/* ---------- PART 3: FACTOR OUT THE GCF ---------- */
+{id:'gcf',title:'Part 3',short:'G',name:'Factor out the GCF',items:[
+ {t:'learn',title:'Factoring out the GCF',html:`<ol class="steps-list"><li>Find the GCF.</li><li>Divide <b>each</b> term by the GCF.</li><li>Write GCF( what is left ).</li><li>Check by multiplying.</li></ol><div class="work">6x² + 9x → GCF = 3x<br>6x² ÷ 3x = 2x, &nbsp; 9x ÷ 3x = 3<br>= <b>3x(2x + 3)</b></div>`},
+ {id:'g1',t:'fill',q:`Step by step: factor ${M('8x² + 12x')}.`,parts:['GCF: number',{n:true,w:56},'x part',['no x','x','x²'],'\n','8x² ÷ GCF =',{n:true,w:56},'x','\n','12x ÷ GCF =',{n:true,w:56}],key:[4,'x',2,3],hint:'The GCF is 4x. 8x² ÷ 4x = 2x and 12x ÷ 4x = 3.'},
+ E('g1b',`Now write the answer: ${M('8x² + 12x')} = ?`,[0,12,8],'4x(2x + 3)',{opts:{gcf:true},hint:'Put the GCF outside and what was left inside: 4x(2x + 3).'}),
+ {id:'g2',t:'fill',q:`Step by step: factor ${M('10x² − 15x')}.`,parts:['GCF: number',{n:true,w:56},'x part',['no x','x','x²'],'\n','10x² ÷ GCF =',{n:true,w:56},'x','\n','15x ÷ GCF =',{n:true,w:56}],key:[5,'x',2,3],hint:'The GCF is 5x.'},
+ E('g3',`Now write the answer: ${M('10x² − 15x')} = ?`,[0,-15,10],'5x(2x − 3)',{opts:{gcf:true},hint:'Use your numbers from the step above: 5x(2x − 3).'}),
+ {id:'g4',t:'fill',q:`Step by step: factor ${M('4x² + 8x + 12')}.`,parts:['GCF: number',{n:true,w:56},'x part',['no x','x','x²'],'\n','4x² + 8x + 12 = 4( x² +',{n:true,w:56},'x +',{n:true,w:56},')'],key:[4,'no x',2,3],hint:'12 has no x, so the GCF is just 4.'},
+ {id:'g5',t:'fill',q:`Factor ${M('5x² + 15x')}.`,parts:['5x² + 15x =',{n:true,w:56},'x( x +',{n:true,w:56},')'],key:[5,3]},
+ {id:'g6',t:'fill',q:`Factor ${M('4x² − 10x')}.`,parts:['4x² − 10x =',{n:true,w:56},'x(',{n:true,w:56},'x −',{n:true,w:56},')'],key:[2,2,5],hint:'The GCF is 2x.'},
+ {id:'g7',t:'mc',q:`Which shows ${M('12x² + 8x')} with the <b>greatest</b> common factor taken out?`,opts:['2x(6x + 4)','4(3x² + 2x)','4x(3x + 2)','x(12x + 8)'],key:2,hint:'If the terms inside the parentheses still share a factor, it wasn’t the greatest.',why:'4x is the GCF. In the other choices, the terms inside still share a factor.'},
+ E('g8',`On your own: factor ${M('7x² + 21x')}.`,[0,21,7],'7x(x + 3)',{opts:{gcf:true},hint:'GCF: biggest number dividing 7 and 21, and the smaller power of x.'}),
+ E('g9',`Factor ${M('x² − 7x')}.`,[0,-7,1],'x(x − 7)',{opts:{gcf:true},hint:'The numbers 1 and 7 only share 1, so the GCF is just x.'}),
+ E('g10',`Factor ${M('6x² − 4x')}.`,[0,-4,6],'2x(3x − 2)',{opts:{gcf:true}}),
+ E('g11',`Factor ${M('9x² + 6x')}.`,[0,6,9],'3x(3x + 2)',{opts:{gcf:true}}),
+ E('g12',`Factor ${M('12x² + 18x')}.`,[0,18,12],'6x(2x + 3)',{opts:{gcf:true},hint:'The GCF of 12 and 18 is 6.'}),
+ E('g13',`Factor ${M('5x² + 20x − 10')}.`,[-10,20,5],'5(x² + 4x − 2)',{opts:{gcf:true},hint:'−10 has no x, so the GCF is only a number.'}),
+ E('g14',`Factor ${M('6x² + 18x + 24')}.`,[24,18,6],'6(x² + 3x + 4)',{opts:{gcf:true},hint:'GCF of 6, 18 and 24.'}),
+ E('g15',`Factor ${M('16x² − 24x')}.`,[0,-24,16],'8x(2x − 3)',{opts:{gcf:true},hint:'GCF of 16 and 24 is 8.'})
 ]},
 
 /* ---------- PART 2: GROUPING ---------- */
-{id:'group',title:'Part 2',short:'R',name:'Factor by Grouping',items:[
+{id:'group',title:'Part 4',short:'R',name:'Factor by Grouping',items:[
  {t:'learn',title:'A whole group can be a common factor',html:`<p>Look at ${M('3(x + 2) + x(x + 2)')}. Both parts have <b>(x + 2)</b>.</p><p>It is like “3 apples + x apples = (3 + x) apples,” where the apple is (x + 2):</p><div class="work">3(x + 2) + x(x + 2) = (x + 2)(3 + x) = (x + 2)(x + 3)</div>`},
  {id:'r1',t:'mc',q:`What common factor do ${M('5(x + 4)')} and ${M('x(x + 4)')} share?`,opts:['5','x','(x + 4)','5x'],key:2,why:'Both parts have (x + 4).'},
  E('r2',`Factor out the common group: ${M('x(x + 4) + 5(x + 4)')}`,[20,9,1],'(x + 4)(x + 5)',{hint:'Take (x + 4) out. What is left from each part? x and + 5.',opts:{equalOnly:true}}),
@@ -79,7 +121,7 @@ const SECTIONS=[
 ]},
 
 /* ---------- PART 3: PRODUCT-SUM PUZZLES ---------- */
-{id:'puzzle',title:'Part 3',short:'D',name:'Multiply & Add Puzzles',items:[
+{id:'puzzle',title:'Part 5',short:'D',name:'Multiply & Add Puzzles',items:[
  {t:'learn',title:'The number puzzle',html:`<div class="split"><div><p>Find <b>two numbers</b> that <b>multiply</b> to the top number and <b>add</b> to the bottom number.</p><p><b>Example:</b> multiply to 12, add to 7.</p><p>3 × 4 = 12 ✓ and 3 + 4 = 7 ✓. The numbers are <b>3 and 4</b>.</p><p><b>Strategy:</b> list the factor pairs of the top number, then check which pair adds to the bottom number.</p></div>${DIAMOND_EX}</div>`},
  {id:'d1',t:'table',q:'List the sums of the factor pairs of 12.',cols:['Factor pair of 12','Sum'],rows:[['1 and 12',{w:70}],['2 and 6',{w:70}],['3 and 4',{w:70}]],check:v=>{const k=[13,8,7];const bad=k.map((x,i)=>U.near(num(v[i]),x)?0:i+1).filter(Boolean);return bad.length?{ok:false,msg:'Add the two numbers in each row.'}:{ok:true,msg:'Right. Only 3 and 4 add to 7.'}},show:'13, 8, 7'},
  D('d2',12,7,'Use your table: find two numbers that multiply to <b>12</b> and add to <b>7</b>. Type one number on each side.',{show:'3 and 4'}),
@@ -95,7 +137,7 @@ const SECTIONS=[
 ]},
 
 /* ---------- PART 4: AC METHOD ---------- */
-{id:'ac',title:'Part 4',short:'A',name:'The a·c Method',items:[
+{id:'ac',title:'Part 6',short:'A',name:'The a·c Method',items:[
  {t:'learn',title:'Factoring 3 terms: the a·c method',html:`<p>A trinomial looks like ${M('ax² + bx + c')}. To group, we need 4 terms, so we <b>split the middle term</b> into two pieces. The puzzle tells us how!</p><ol class="steps-list"><li>Find a, b, c, and <b>a·c</b>.</li><li>Find two numbers that <b>multiply to a·c</b> and <b>add to b</b>.</li><li>Use them to split the middle term: bx becomes two x terms.</li><li>Factor by grouping.</li><li>Check by multiplying.</li></ol><div class="work">2x² + 7x + 3 <span class="note2">a = 2, b = 7, c = 3, a·c = 6</span><br>numbers: 6 and 1 <span class="note2">6 × 1 = 6, 6 + 1 = 7</span><br>= 2x² + 6x + 1x + 3<br>= 2x(x + 3) + 1(x + 3)<br>= (x + 3)(2x + 1)</div>`},
  {t:'story',html:`<h2>Guided: ${M('x² + 7x + 10')}</h2>`},
  {id:'a1',t:'fill',q:'Step 1: find a, b, c and a·c.',parts:['a =',{n:true,w:52},'b =',{n:true,w:52},'c =',{n:true,w:52},'a·c =',{n:true,w:62}],check:abcCheck(1,7,10),show:'a = 1, b = 7, c = 10, a·c = 10',hint:'When nothing is written in front of x², a = 1.'},

@@ -159,4 +159,4 @@ Students type their first name, work through a warm-up, two activities, practice
 
 **https://marlokos.github.io/Math1-MK/unit7-factoring-intro/**
 
-A self-guided intro to factoring in four parts: GCF, factoring 4 terms by grouping, multiply-and-add number puzzles, and the a·c method for trinomials. Students sign in with a first name and get step-by-step checks, hints, and feedback on typed factored answers. Teacher view: add `#teacher` to the link (PIN 3109) to see students live and **Download CSV**. Full guide in `unit7-factoring-intro/README.md`.
+A self-guided intro to factoring: distributing vs. factoring, finding and factoring out the GCF, factoring 4 terms by grouping, multiply-and-add number puzzles, and the a·c method for trinomials. Students sign in with a first name and get step-by-step checks, hints, and feedback on typed factored answers. Teacher view: add `#teacher` to the link (PIN 3109) to see students live and **Download CSV**. Full guide in `unit7-factoring-intro/README.md`.
