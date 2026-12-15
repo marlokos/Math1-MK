@@ -160,3 +160,11 @@ Students type their first name, work through a warm-up, two activities, practice
 **https://marlokos.github.io/Math1-MK/unit7-factoring-intro/**
 
 A self-guided intro to factoring: distributing vs. factoring, finding and factoring out the GCF, factoring 4 terms by grouping, multiply-and-add number puzzles, and the a·c method for trinomials. Students sign in with a first name and get step-by-step checks, hints, and feedback on typed factored answers. Students tap their teacher and type a first name. Teacher view: add `#teacher` to the link, tap your name and enter your PIN to see students live and **Download CSV**. Full guide in `unit7-factoring-intro/README.md`.
+
+---
+
+# Unit 8: Quadratic Equations Review (self-guided)
+
+**https://marlokos.github.io/Math1-MK/unit8-review/**
+
+A self-paced review that follows the Unit 8 Quadratics Review deck question by question, with a strategy banner, hints, pictures and extra practice for each question. Q1 and Q2 have a DESMOS button for the NC testing calculator, and Q3 comes last as Part 2. Teacher view: add `#teacher` to the link. Full guide in `unit8-review/README.md`.
