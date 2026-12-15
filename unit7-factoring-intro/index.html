@@ -102,6 +102,9 @@ table{border-collapse:collapse}
 .good{border-color:var(--good)!important}.bad{border-color:var(--bad)!important}
 .up{color:var(--blue-ink)}.flat{color:var(--good)}.down{color:var(--orange-ink)}
 .example{background:var(--paper);border:1.5px dashed var(--blue);border-radius:10px;padding:10px 14px;margin:8px 0}
+.exbox{margin:4px 0 12px}.exbox .exh{font:700 13px var(--f-ui);color:var(--blue-ink);margin-bottom:4px}.exbox .work{border:0;padding:0 2px;font-size:1.05em;line-height:1.8}
+.exstep{margin:10px 0}.exstep .exh{font:700 14px var(--f-ui);color:var(--blue-ink);margin-bottom:4px}.exstep .sn{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:1px 8px;margin-right:8px;font-size:12px}
+.std{margin:10px 0}
 .example.inline{display:inline-block;padding:4px 10px;margin:4px 0}
 .tip{background:var(--orange-soft);color:var(--orange-ink);border-radius:9px;padding:8px 12px}
 .pic{width:100%;max-width:440px;height:auto;display:block;margin:8px auto;color:var(--ink)}
@@ -554,7 +557,7 @@ function renderItem(q,k){
   if(q.t==='learn')return `<section class="card learn"><div class="lhead"><span class="tagl learn">Learn</span><h3 style="margin:0">${q.title}</h3></div>${q.html}</section>`;
   if(q.t==='story')return `<section class="card story">${q.html}</section>`;
   const dn=complete(q)&&isAuto(q);
-  return `<section class="card${dn?' donecard':''}" id="c-${q.id}"><div class="qn"><span class="num">${k}</span><div style="flex:1">${q.q}${q.opt?' <span class="opt">(optional)</span>':''}</div>${dn?'<span class="ck">✓ Done</span>':''}</div>${body(q)}<div data-ctl="${q.id}">${controls(q)}</div></section>`;
+  return `<section class="card${dn?' donecard':''}" id="c-${q.id}"><div class="qn"><span class="num">${k}</span><div style="flex:1">${q.q}${q.opt?' <span class="opt">(optional)</span>':''}</div>${dn?'<span class="ck">✓ Done</span>':''}</div>${q.ex?`<div class="example exbox">${q.ex}</div>`:''}${body(q)}<div data-ctl="${q.id}">${controls(q)}</div></section>`;
 }
 function fillValues(q,root){
   const v=REC.answers[q.id];const els=[...root.querySelectorAll(`[data-q="${q.id}"]`)];
