@@ -7,7 +7,7 @@ Students work through this on their own, one step at a time, like the "Undo It!"
 - Students can jump to any part with the buttons at the top. Finished parts show ✓.
 - Inside a part, the next step appears only after the current one is right.
 - Choice questions are buttons that check right away, with feedback for each wrong choice.
-- Parts 1 and 3 use a fill-in **box (area) model**: distributing fills the boxes, and factoring fills the top and side.
+- Parts 1, 3 and 6 use a fill-in **box (area) model**: distributing fills the boxes, and factoring fills the top and side.
 
  Each part opens with a **Learn** box and a worked example, then builds from small fill-in steps to full problems. Every step has **Check**, most have a **Hint**, and after two tries **Show me** reveals the answer. When students type a factored answer, the page multiplies it back out and tells them what went wrong. For example: "your answer multiplies out to x² + 6x + 8," "(4x − 2) still has a common factor of 2," or "(2x² + 5x − 3) can still be factored."
 
@@ -21,7 +21,8 @@ Students work through this on their own, one step at a time, like the "Undo It!"
 | 3. Factor out the GCF | Problems worked in 3 steps: find the GCF (the side), divide in the box (the top), write GCF(top). Three with the box, one without, then eight on their own |
 | 4. Factor by Grouping | Splitting 4 terms into 2 terms + 2 terms (color-coded Group 1 / Group 2, shown on every problem, plus two "which split is right?" questions, one about keeping signs). A group as the common factor (three button questions). Then a color-coded lesson on what goes in the second parentheses: the terms outside the matching group, signs included, read down the side of a box. Students name the outside terms for two examples (one with a minus), do five quick "(x + 5)( ? )" questions, then type one and the warm-up problem. Then 5 problems that fade support: Problem 1 broken into every step (choose the groups, GCF of each group, take it out, check the parentheses match, what is left, write it). Problem 2 with fill-ins. Problem 3 with a negative GCF. Problems 4–5 with a number in front of x². Then 4 on their own |
 | 5. Multiply & Add Puzzles | Diamond puzzles: list factor pairs, a sign-rules table, then 8 puzzles with positive and negative products and sums |
-| 6. The a·c Method | A worked example beside every step of the first three problems (x² + 8x + 12, 2x² + 7x + 3, 2x² − 7x + 6), so students can copy the move. Two fully guided trinomials (find a, b, c, a·c → diamond → split the middle term → group), one with less help, the a = 1 shortcut, independent problems, GCF-first (4x² + 10x − 6), and an optional challenge |
+| 6. Factoring x² + bx + c | Builds on the Part 5 puzzle. Distribute (x + 2)(x + 3) in a 2×2 box and notice that 2 and 3 multiply to 6 and add to 5. Then reverse it: puzzle → numbers into (x + ▢)(x + ▢) → check with the box. Five guided problems (two with negative numbers and the sign table), four on their own, and an error-check question |
+| 7. The a·c Method | A worked example beside every step of the first three problems (x² + 8x + 12, 2x² + 7x + 3, 2x² − 7x + 6), so students can copy the move. Two fully guided trinomials (find a, b, c, a·c → diamond → split the middle term → group), one with less help, the a = 1 shortcut, independent problems, GCF-first (4x² + 10x − 6), and an optional challenge |
 | Wrap-up | Factoring flowchart, a final "factor completely" problem, a 1–4 self-rating on each of the four skills, an optional question |
 
 ## Teachers and classes

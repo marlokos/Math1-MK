@@ -18,9 +18,12 @@ const M=t=>`<span class="m">${t}</span>`;
 const E=(id,q,target,show,more={})=>Object.assign({id,t:'expr',q,check:factorCheck(target,more.opts||{}),show,ph:more.ph||'type the factored form'},more);
 const D=(id,prod,sum,q,more={})=>Object.assign({id,t:'diamond',prod,sum,q:q||`Find two numbers that multiply to <b>${prod}</b> and add to <b>${sum}</b>.`,check:diamondCheck(prod,sum)},more);
 const K=t=>({k:t});
-const AR=(id,q,area,more={})=>{const slots=[...area.inner,area.outer,...area.cells];const ins=slots.filter(x=>typeof x!=='string');
-  const plainS=x=>typeof x==='string'?x.replace(/<[^>]+>/g,''):x.k;
-  return Object.assign({id,t:'area',q,area,keys:ins.map(o=>poly(parse(o.k))),show:'Top: '+area.inner.map(plainS).join(', ')+' · Side: '+plainS(area.outer)+' · Boxes: '+area.cells.map(plainS).join(', ')},more)};
+const MC7=(id,q,opts,key,msgs,more={})=>Object.assign({id,t:'mc',q,opts,key,msgs},more);
+const AR=(id,q,area,more={})=>{const outs=Array.isArray(area.outer)?area.outer:[area.outer],n=area.inner.length;
+  const slots=[...area.inner];outs.forEach((o,r)=>{slots.push(o);slots.push(...area.cells.slice(r*n,r*n+n))});
+  const ins=slots.filter(x=>typeof x!=='string');
+  const plainS=x=>typeof x==='string'?x.replace(/<[^>]+>/g,''):x.k.replace(/\^2/g,'²').replace(/-/g,'−');
+  return Object.assign({id,t:'area',q,area,keys:ins.map(o=>poly(parse(o.k))),show:'Top: '+area.inner.map(plainS).join(', ')+' · Side: '+outs.map(plainS).join(', ')+' · Boxes: '+area.cells.map(plainS).join(', ')},more)};
 const TERMS=ts=>`<div class="terms4">${ts.map(t=>`<span class="t">${t}</span>`).join('')}</div>`;
 const SPLIT=(a,b)=>`<div class="split4"><div class="g g1"><small>Group 1</small><span class="t">${a[0]}</span><span class="t">${a[1]}</span></div><b class="plus">+</b><div class="g g2"><small>Group 2</small><span class="t">${b[0]}</span><span class="t">${b[1]}</span></div></div>`;
 const pairCheck=(prod,sum,i=0)=>v=>{const a=num(v[i]),b=num(v[i+1]);if(a===null||b===null)return{ok:false,msg:'Fill in both numbers.',blank:true};
@@ -36,6 +39,12 @@ const STD=`<div class="tip std"><b>Remember:</b> the standard form of a quadrati
 const XS=(n,title,html)=>`<div class="exstep"><div class="exh"><span class="sn">Step ${n}</span>${title}</div><div class="work">${html}</div></div>`;
 const N2=t=>`<span class="note2">${t}</span>`;
 
+/* pictures for Part 6 (x² + bx + c) */
+const DIA=(t,b,l,r)=>`<span class="dmini"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 10L90 90M90 10L10 90" stroke="currentColor" stroke-width="3"/></svg><span class="t">${t}</span><span class="b">${b}</span><span class="l">${l}</span><span class="r">${r}</span></span>`;
+const BOX2=(top,side,cells,tint)=>{const n=top.length;return `<div class="scroll"><table class="area area2"><tr><td class="corner">×</td>${top.map(x=>`<th class="top">${x}</th>`).join('')}</tr>${side.map((s,r)=>`<tr><th class="side">${s}</th>${cells.slice(r*n,r*n+n).map((c,j)=>`<td class="cell${tint&&tint[r*n+j]?' t'+tint[r*n+j]:''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`};
+const ARROWS=(f,s)=>`<div class="arrow2"><div class="big">${f}</div><div><div class="lab fw">distribute →</div><div style="font:700 26px var(--f-ui);color:var(--muted)">⇄</div><div class="lab bw">← factor</div></div><div class="big">${s}</div></div>`;
+const TINT=['','a','a','b'];
+
 /* pictures */
 const AREA=`<div class="scroll"><table class="tbl" style="margin:8px auto"><tr><th>×</th><th>x</th><th>+ 2</th></tr><tr><th>3x</th><td>3x²</td><td>6x</td></tr></table></div>`;
 const DIAMOND_EX=`<div class="diamond" style="width:200px;height:200px"><svg viewBox="0 0 240 240" aria-hidden="true"><path d="M20 20L220 220M220 20L20 220" stroke="currentColor" stroke-width="3"/></svg><div class="dtop"><small>multiply to</small><b>12</b></div><div class="dbot"><small>add to</small><b>7</b></div><div style="position:absolute;left:0;top:50%;transform:translateY(-50%);font:700 22px var(--f-ui);background:var(--paper);padding:4px 10px;border-radius:8px;color:var(--blue-ink)">3</div><div style="position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 22px var(--f-ui);background:var(--paper);padding:4px 10px;border-radius:8px;color:var(--blue-ink)">4</div></div>`;
@@ -46,7 +55,7 @@ const SECTIONS=[
 
 /* ---------- START ---------- */
 {id:'start',title:'Start here',short:'S',items:[
- {t:'learn',title:'What you will learn today',html:`<ul class="goals"><li>See factoring as distributing <b>backward</b>.</li><li>Find and factor out the <b>greatest common factor (GCF)</b>.</li><li>Factor <b>4 terms</b> by <b>grouping</b>.</li><li>Find <b>two numbers</b> that multiply to one number and add to another.</li><li>Factor <b>3 terms</b> (like ${M('2x² + 7x + 3')}) with the <b>a·c method</b>.</li></ul>
+ {t:'learn',title:'What you will learn today',html:`<ul class="goals"><li>See factoring as distributing <b>backward</b>.</li><li>Find and factor out the <b>greatest common factor (GCF)</b>.</li><li>Factor <b>4 terms</b> by <b>grouping</b>.</li><li>Find <b>two numbers</b> that multiply to one number and add to another.</li><li>Factor <b>3 terms</b> like ${M('x² + 5x + 6')} into <b>two binomials</b> by reversing distribution.</li><li>Factor <b>3 terms</b> (like ${M('2x² + 7x + 3')}) with the <b>a·c method</b>.</li></ul>
  <h3>How this works</h3><ol class="how"><li>Read each <span class="tagl learn">Learn</span> box first. It shows you how with an example.</li><li>Answer one step at a time, then press <b>Check</b>.</li><li>Stuck? Press <b>Hint</b>. After two tries you can press <b>Show me</b>.</li><li>Your work saves by itself. Use the same first name if you come back.</li></ol>
  <h3>Typing math</h3><p>Use the buttons under the answer box, or type: <b>x^2</b> for x², parentheses for groups, and <b>-</b> for minus. Examples: <code>3x(x+2)</code> and <code>(x-4)(2x+1)</code>.</p>`},
  {id:'s1',t:'expr',q:`Practice typing. Type ${M('x² + 3x')} in the box (use the <b>x²</b> button or type x^2).`,ph:'x^2 + 3x',check:v=>{try{return pstr(poly(parse(v)))==='x² + 3x'?{ok:true,msg:'Perfect. You are ready.'}:{ok:false,msg:'The box reads that as '+pstr(poly(parse(v)))+'. Try again.'}}catch(e){return{ok:false,msg:'Type x^2 + 3x, or press the x² button, then + 3x.'}}},show:'x^2 + 3x'}
@@ -208,8 +217,41 @@ const SECTIONS=[
  D('d10',24,-11,null,{hint:'Both negative. Which pair of 24 adds to 11?',show:'−3 and −8'})
 ]},
 
+/* ---------- PART 6: FACTORING x² + bx + c (a = 1) ---------- */
+{id:'tri',title:'Part 6',short:'T',name:'Factoring x² + bx + c',items:[
+ {t:'learn',title:'Distribute two binomials with a box',html:`${BOX2(['x','+3'],['x','+2'],['x²','3x','2x','6'],TINT)}<div class="big">(x + 2)(x + 3) = x² + <span style="color:var(--orange-ink)">3x + 2x</span> + <span style="color:var(--good)">6</span> = x² + 5x + 6</div><div class="trow">${DIA(6,5,2,3)}<div><b>Look!</b> 2 and 3 <b>multiply</b> to 6 and <b>add</b> to 5.<br>That’s the Part 5 puzzle!</div></div>`},
+ AR('t1',`Distribute ${M('(x + 4)(x + 1)')}. Fill the boxes.`,{inner:['x','+1'],outer:['x','+4'],cells:[K('x^2'),K('x'),K('4x'),K('4')],tint:TINT},{tip:'Multiply the side by the top for each box.',hint:'x · x = x², x · 1 = x, 4 · x = 4x, 4 · 1 = 4.'}),
+ {id:'t2',t:'fill',q:`So ${M('(x + 4)(x + 1) = x² + 5x + 4')}. Look at the numbers 4 and 1.`,parts:['4 × 1 =',{n:true,w:56},'(the last term)','\n','4 + 1 =',{n:true,w:56},'(the x term)'],key:[4,5],tip:'Multiply, then add.',good:'Yes! The two numbers multiply to the last term and add to the middle.'},
+ {t:'learn',title:'Now reverse it',html:`${ARROWS('(x + ?)(x + ?)','x² + bx + c')}<ol class="steps-list"><li>Puzzle: <b>multiply to c</b>, <b>add to b</b>.</li><li>Put the two numbers in: ${M('(x + ▢)(x + ▢)')}</li><li>Check with the box.</li></ol><div class="trow"><span class="big" style="margin:0">x² + 7x + 12</span><span style="font:700 22px var(--f-ui);color:var(--muted)">→</span>${DIA(12,7,3,4)}<span style="font:700 22px var(--f-ui);color:var(--muted)">→</span><span class="big" style="margin:0">(x + 3)(x + 4)</span></div>`},
+ {t:'story',html:`<h2>Problem 1: ${M('x² + 8x + 15')}</h2>`},
+ D('t3',15,8,'Step 1: multiply to <b>15</b>, add to <b>8</b>.',{hint:'Pairs of 15: 1 and 15, 3 and 5.',show:'3 and 5'}),
+ AR('t4','Step 2: the boxes are filled in. Put your numbers on the top and the side.',{inner:[K('x'),K('5')],outer:[K('x'),K('3')],cells:['x²','5x','3x','15'],tint:TINT},{tip:'What times x = 5x? What times x = 3x?',hint:'Top: x and 5. Side: x and 3.'}),
+ E('t5',`Step 3: write ${M('x² + 8x + 15')} as two binomials.`,[15,8,1],'(x + 3)(x + 5)',{hint:'(side)(top): (x + 3)(x + 5).'}),
+ {t:'story',html:`<h2>Problem 2: ${M('x² + 9x + 14')}</h2>`},
+ D('t6',14,9,null,{hint:'Pairs of 14: 1 and 14, 2 and 7.',show:'2 and 7'}),
+ {id:'t7',t:'fill',q:'Put the two numbers in.',parts:['x² + 9x + 14 = (x +',{n:true,w:56},')(x +',{n:true,w:56},')'],check:pairCheck(14,9),show:'(x + 2)(x + 7)',hint:'Use the numbers from your puzzle.'},
+ MC7('t8',`Check by distributing: ${M('(x + 2)(x + 7)')} = ?`,['x² + 9x + 14','x² + 14x + 9','x² + 14','x² + 9x + 9'],0,['Yes: 7x + 2x = 9x and 2 · 7 = 14. It checks!','Add the x boxes: 7x + 2x = 9x.','You lost the middle: 7x + 2x.','2 · 7 = 14.']),
+ {t:'learn',title:'Negative numbers',html:`<p>Use the <b>sign table</b> from Part 5. The signs go into the binomials.</p><div class="trow">${DIA(8,'−6','−2','−4')}<span class="big" style="margin:0">x² − 6x + 8 = (x − 2)(x − 4)</span></div><div class="trow">${DIA('−8',2,4,'−2')}<span class="big" style="margin:0">x² + 2x − 8 = (x + 4)(x − 2)</span></div>${BOX2(['x','−2'],['x','+4'],['x²','−2x','4x','−8'],TINT)}`},
+ {t:'story',html:`<h2>Problem 3: ${M('x² − 7x + 10')}</h2>`},
+ D('t9',10,-7,null,{hint:'Positive product, negative sum: both numbers are negative. Pairs of 10: 1 and 10, 2 and 5.',show:'−2 and −5'}),
+ E('t10',`Factor ${M('x² − 7x + 10')}.`,[10,-7,1],'(x − 2)(x − 5)',{hint:'Your numbers are −2 and −5: (x − 2)(x − 5).'}),
+ {t:'story',html:`<h2>Problem 4: ${M('x² + 3x − 10')}</h2>`},
+ D('t11',-10,3,null,{hint:'Negative product: one positive, one negative. The bigger one is positive.',show:'5 and −2'}),
+ AR('t12','Fill the top and side. Keep the signs!',{inner:[K('x'),K('5')],outer:[K('x'),K('-2')],cells:['x²','5x','−2x','−10'],tint:TINT},{tip:'What times x = −2x?',hint:'Top: x and 5. Side: x and −2.'}),
+ E('t13',`Factor ${M('x² + 3x − 10')}.`,[-10,3,1],'(x + 5)(x − 2)',{hint:'(x + 5)(x − 2).'}),
+ {t:'story',html:`<h2>Problem 5: ${M('x² − 4x − 21')}</h2>`},
+ D('t14',-21,-4,null,{hint:'One positive, one negative. The bigger one is negative. Pairs of 21: 1 and 21, 3 and 7.',show:'−7 and 3'}),
+ E('t15',`Factor ${M('x² − 4x − 21')}.`,[-21,-4,1],'(x − 7)(x + 3)'),
+ {t:'story',html:`<h2>On your own</h2><div class="trow">${DIA('c','b','?','?')}<span>→</span><span class="big" style="margin:0">(x + ?)(x + ?)</span></div>`},
+ E('t16',`Factor ${M('x² + 10x + 21')}.`,[21,10,1],'(x + 3)(x + 7)',{hint:'Multiply to 21, add to 10.'}),
+ E('t17',`Factor ${M('x² − 9x + 20')}.`,[20,-9,1],'(x − 4)(x − 5)',{hint:'Multiply to 20, add to −9: both negative.'}),
+ E('t18',`Factor ${M('x² + x − 12')}.`,[-12,1,1],'(x + 4)(x − 3)',{hint:'x means 1x, so b = 1. Multiply to −12, add to 1.'}),
+ E('t19',`Factor ${M('x² − 2x − 24')}.`,[-24,-2,1],'(x − 6)(x + 4)',{hint:'Multiply to −24, add to −2.'}),
+ MC7('t20',`Jordan factored ${M('x² + 5x − 6')} as ${M('(x + 2)(x + 3)')}. Is Jordan right?`,['Yes','No'],1,['Distribute: (x + 2)(x + 3) = x² + 5x + 6. The last sign is wrong.','Right. 2 · 3 = +6, not −6. It should be (x + 6)(x − 1).'],{hint:'Distribute Jordan’s answer. Does it match?'})
+]},
+
 /* ---------- PART 4: AC METHOD ---------- */
-{id:'ac',title:'Part 6',short:'A',name:'The a·c Method',items:[
+{id:'ac',title:'Part 7',short:'A',name:'The a·c Method',items:[
  {t:'learn',title:'Factoring 3 terms: the a·c method',html:`<p>A trinomial has 3 terms. To group, we need 4 terms, so we <b>split the middle term</b> into two pieces. The puzzle from Part 5 tells us how!</p>${STD}<p><b>Example:</b> factor ${M('2x² + 7x + 3')}. Each step below matches a step in the problems.</p>${XS(1,'Find a, b, c and a·c',`2x² + 7x + 3 matches ax² + bx + c<br>a = 2, b = 7, c = 3<br>a·c = 2 × 3 = <b>6</b>`)}${XS(2,'Find two numbers that multiply to a·c and add to b',`multiply to 6, add to 7<br>6 and 1 ${N2('6 × 1 = 6 and 6 + 1 = 7 ✓')}`)}${XS(3,'Split the middle term with those two numbers',`7x becomes 6x + 1x<br>2x² + <b>6x + 1x</b> + 3`)}${XS(4,'Group and factor',`2x(x + 3) + 1(x + 3) ${N2('GCF of each group')}<br>= (x + 3)(2x + 1) ${N2('take out (x + 3)')}`)}${XS(5,'Check by multiplying',`(x + 3)(2x + 1) = 2x² + x + 6x + 3 = 2x² + 7x + 3 ✓`)}`},
  {t:'story',html:`<h2>Guided: ${M('x² + 7x + 10')}</h2><p>Each step shows the same step done on ${M('x² + 8x + 12')}. Follow the example, then do your problem.</p>${STD}`},
  {id:'a1',t:'fill',q:'Step 1: find a, b, c and a·c.',parts:['a =',{n:true,w:52},'b =',{n:true,w:52},'c =',{n:true,w:52},'a·c =',{n:true,w:62}],check:abcCheck(1,7,10),ex:EX('Step 1','x² + 8x + 12',`x² + 8x + 12 is 1x² + 8x + 12 ${N2('compare to ax² + bx + c')}<br>a = 1 ${N2('nothing in front of x² means 1')}<br>b = 8, c = 12<br>a·c = 1 × 12 = <b>12</b>`),show:'a = 1, b = 7, c = 10, a·c = 10',hint:'When nothing is written in front of x², a = 1.'},
@@ -224,7 +266,7 @@ const SECTIONS=[
  {t:'story',html:`<h2>Your turn, with less help: ${M('3x² − 10x + 8')}</h2><p>This one has a minus sign. The example ${M('2x² − 7x + 6')} shows how to handle it. Keep the minus with b: here b = −10.</p>`},
  {id:'a9',t:'fill',q:'Find a·c, then two numbers that multiply to a·c and add to b.',parts:['a·c =',{n:true,w:62},'. The two numbers are',{n:true,w:56},'and',{n:true,w:56},'.'],check:v=>{if(num(v[0])!==24)return{ok:false,msg:'a = 3 and c = 8, so a·c = ?'};return pairCheck(24,-10,1)(v)},show:'a·c = 24; −4 and −6',ex:EX('Steps 1–2','2x² − 7x + 6',`a = 2, b = −7, c = 6 ${N2('b keeps its minus sign')}<br>a·c = 2 × 6 = <b>12</b><br>multiply to 12, add to −7 ${N2('both negative')}<br>−3 and −4 ${N2('(−3)(−4) = 12, −3 + (−4) = −7 ✓')}`),hint:'Multiply to 24, add to −10: both numbers are negative.'},
  E('a10',`Factor ${M('3x² − 10x + 8')}.`,[8,-10,3],'(3x − 4)(x − 2)',{hint:'Split: 3x² − 4x − 6x + 8 = x(3x − 4) − 2(3x − 4).',ex:EX('Steps 3–4','2x² − 7x + 6',`2x² − 3x − 4x + 6 ${N2('split −7x')}<br>= x(2x − 3) − 2(2x − 3) ${N2('take out −2 so the parentheses match')}<br>= (2x − 3)(x − 2)`)}),
- {t:'learn',title:'Shortcut when a = 1',html:`<p>When the trinomial starts with just ${M('x²')}, the two puzzle numbers go straight into the answer:</p><div class="work">x² − 2x − 15 <span class="note2">multiply to −15, add to −2: −5 and 3</span><br>= (x − 5)(x + 3)</div><p>You can always use grouping too. Both ways give the same answer.</p>`},
+ {t:'learn',title:'Shortcut when a = 1',html:`<p>Remember Part 6: when the trinomial starts with just ${M('x²')}, the two puzzle numbers go straight into the answer:</p><div class="work">x² − 2x − 15 <span class="note2">multiply to −15, add to −2: −5 and 3</span><br>= (x − 5)(x + 3)</div><p>You can always use grouping too. Both ways give the same answer.</p>`},
  E('a11',`Factor ${M('x² − 2x − 15')}.`,[-15,-2,1],'(x − 5)(x + 3)'),
  E('a12',`Factor ${M('x² + 9x + 14')}.`,[14,9,1],'(x + 2)(x + 7)',{hint:'Multiply to 14, add to 9.'}),
  E('a13',`Factor ${M('2x² + x − 6')}.`,[-6,1,2],'(2x − 3)(x + 2)',{hint:'a·c = −12. Two numbers: multiply to −12, add to 1 → 4 and −3. Split: 2x² + 4x − 3x − 6.'}),
