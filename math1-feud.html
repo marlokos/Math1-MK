@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* Same Firebase Realtime Database as Regression Jeopardy. Game state lives at sessions/FEUD<code>. */
+window.FEUD_FIREBASE = {
+  apiKey: "AIzaSyBx-di3zHX-CwOUih35YEWRKndIRJJZh54",
+  authDomain: "data-jeopardy.firebaseapp.com",
+  databaseURL: "https://data-jeopardy-default-rtdb.firebaseio.com",
+  projectId: "data-jeopardy",
+  storageBucket: "data-jeopardy.firebasestorage.app",
+  messagingSenderId: "1065653714728",
+  appId: "1:1065653714728:web:decb90858e0b2c98501a1d"
+};
+</script>
+</head><body>
+<title>Math 1 Feud</title>
+<meta name="claude:search" content="A Family Feud style review game for a 9th grade Math 1 class on linear functions, linear regression, one-variable statistics, function notation and graph interpretation. The teacher runs it from a control panel that reveals answers, gives strikes and awards points, while a projected game board with gold-trimmed answer tiles, team scores and a big red X updates live. Also called a survey-says or feud quiz show for classroom review.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#0b1022);--paper:light-dark(#fff,#151b33);--ink:light-dark(#141a2e,#eef1fb);--muted:light-dark(#5b6480,#9aa3c2);--line:light-dark(#d9deea,#2a3354);--blue:light-dark(#1d47c8,#6f95ff);--gold:#f6c33b;--red:#e2262d;--good:light-dark(#127a46,#4fd18c);--goodsoft:light-dark(#e3f6ec,#123a29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+
+/* ---------- start screen ---------- */
+.start{min-height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#1e3fae 0%,#0a1a5c 55%,#050b2e 100%);color:#fff;padding-block:24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.start .in{width:min(760px,100%);text-align:center}
+.logo{font-family:Bungee,Impact,sans-serif;font-size:clamp(40px,9vw,88px);line-height:1;color:var(--gold);text-shadow:0 4px 0 #9a6b00,0 8px 24px rgba(0,0,0,.5);margin:0}
+.logo small{display:block;font-size:.32em;color:#fff;text-shadow:none;letter-spacing:.04em;margin-top:10px}
+.bulbs{display:flex;justify-content:center;gap:12px;margin:18px 0 26px}
+.bulbs i{width:12px;height:12px;border-radius:50%;background:#ffe28a;box-shadow:0 0 12px #ffd23f}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.role{background:#fff;color:#0b1a5c;border:0;border-radius:18px;padding:20px 18px;text-align:left;box-shadow:0 6px 0 #0006}
+.role b{display:block;font-size:20px}
+.role span{display:block;color:#4a5680;font-size:14px;margin-top:4px}
+.role.main{background:var(--gold)}
+.codebox{display:inline-flex;gap:10px;align-items:center;background:#ffffff18;border:2px solid #ffffff40;border-radius:14px;padding:8px 12px;margin-top:6px}
+.codebox input{width:120px;background:transparent;border:0;color:#fff;font:700 26px Bungee,sans-serif;text-transform:uppercase;letter-spacing:.12em;text-align:center}
+.note{color:#c9d4ff;font-size:14px;margin-top:18px}
+
+/* ---------- board ---------- */
+.stage{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#2147c2 0%,#0c1d66 50%,#040a2a 100%);overflow:hidden;color:#fff}
+.bd{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:size}
+.q{position:absolute;top:1.6cqw;left:7cqw;right:7cqw;text-align:center;font:600 2.5cqw/1.25 Inter,sans-serif;background:#04103fcc;border:.3cqw solid #ffffff30;border-radius:1.4cqw;padding:1.1cqw 2cqw;min-height:6.4cqw;display:grid;place-items:center}
+.q .tp{display:block;font:400 1.3cqw Bungee,sans-serif;color:var(--gold);margin-bottom:.3cqw}
+.bank{position:absolute;top:10.2cqw;left:50%;transform:translateX(-50%);font:4.4cqw Bungee,sans-serif;background:linear-gradient(#123ab8,#0a2388);border:.45cqw solid var(--gold);border-radius:1.2cqw;padding:.2cqw 2.6cqw;min-width:13cqw;text-align:center;box-shadow:0 .6cqw 1.6cqw #0008}
+.mult{position:absolute;top:11.2cqw;left:calc(50% + 9.2cqw);font:1.6cqw Bungee,sans-serif;color:#111;background:var(--gold);border-radius:1cqw;padding:.3cqw 1cqw}
+.frame{position:absolute;top:21.6cqw;left:6cqw;right:6cqw;height:31.6cqw;border:.7cqw solid var(--gold);border-radius:4cqw;background:linear-gradient(#0e1f6e,#07134a);box-shadow:0 0 0 .5cqw #9a6b00,0 1.5cqw 3cqw #000a,inset 0 0 3cqw #0008;padding:2cqw 2.6cqw;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);gap:1.1cqw 1.6cqw}
+.tile{perspective:60cqw;border:0;padding:0;background:none;color:#fff;cursor:default}
+.tile .face{height:100%;border-radius:.8cqw;display:flex;align-items:center;justify-content:center;border:.3cqw solid #8fb0ff;background:linear-gradient(#3b6cf2,#1a3fb8);box-shadow:inset 0 .3cqw 0 #ffffff40,0 .3cqw 0 #00000060}
+.tile .num{font:3.2cqw Bungee,sans-serif;width:5.2cqw;height:5.2cqw;max-height:90%;border-radius:50%;display:grid;place-items:center;background:#0b2a8a;border:.25cqw solid #8fb0ff}
+.tile.on .face{justify-content:space-between;background:linear-gradient(#f4f7ff,#c7d6ff);color:#081a5e;border-color:#fff;padding-left:1.4cqw}
+.tile.on .ans{font:2.5cqw/1.05 Anton,Impact,sans-serif;text-transform:uppercase;text-align:left}
+.tile.on .pts{font:2.8cqw Bungee,sans-serif;background:#0b2a8a;color:#fff;align-self:stretch;display:grid;place-items:center;min-width:6.5cqw;border-radius:0 .5cqw .5cqw 0}
+.tile.empty .face{background:#0a1a5a;border-color:#22358a;box-shadow:none}
+.tile.flip .face{animation:flip .6s ease}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.solo .tile:not(.empty){cursor:pointer}
+.team{position:absolute;top:9.6cqw;width:24cqw;text-align:center;border-radius:1.4cqw;padding:.6cqw 1cqw;background:#04103fcc;border:.4cqw solid #ffffff30;transition:border-color .3s,box-shadow .3s}
+.team.a{left:4cqw}.team.b{right:4cqw}
+.team .nm{font:1.9cqw Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team .sc{font:4.4cqw Bungee,sans-serif;color:var(--gold);line-height:1.15}
+.team.ctl{border-color:var(--gold);box-shadow:0 0 2.4cqw #f6c33b88}
+.team .tag{display:none}
+.team.ctl .nm{color:var(--gold)}
+.team.ctl .nm::before{content:"▶ "}
+.strikes{position:absolute;top:17.4cqw;left:50%;transform:translateX(-50%);display:flex;gap:.8cqw}
+.strikes i{width:3.2cqw;height:3.2cqw;border-radius:.6cqw;border:.25cqw solid #ffffff30;display:grid;place-items:center;font:normal 2.6cqw/1 Anton,sans-serif;color:transparent}
+.strikes i.on{border-color:var(--red);color:var(--red);background:#2a0508}
+.bigx{position:absolute;inset:0;display:none;place-items:center;gap:2cqw;background:#00000055;z-index:5}
+.bigx.show{display:flex;justify-content:center;align-items:center;animation:pop .9s ease forwards}
+.bigx span{font:28cqw/1 Anton,Impact,sans-serif;color:var(--red);-webkit-text-stroke:.6cqw #fff;text-shadow:0 0 4cqw #f00a}
+@keyframes pop{0%{opacity:0;transform:scale(1.4)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:4;background:radial-gradient(ellipse at 50% 40%,#2147c2 0%,#0c1d66 55%,#040a2a 100%)}
+.cover .logo{font-size:11cqw}
+.cover .logo small{font-size:2.6cqw}
+.cover .sub{font:600 2cqw Inter,sans-serif;color:#c9d4ff;margin-top:2cqw}
+.cover .win{font:4cqw Bungee,sans-serif;color:#fff;margin-top:2cqw}
+.cover .win b{display:block;font:8cqw Anton,Impact,sans-serif;color:var(--gold);text-transform:uppercase}
+.marq{position:absolute;inset:1.5cqw;border-radius:3cqw;border:.5cqw dotted #ffe28a;opacity:.7;pointer-events:none}
+.tapgo{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#040a2aee;color:#fff;text-align:center;padding:24px}
+.tapgo button{background:var(--gold);color:#111;border:0;border-radius:16px;padding:16px 28px;font:22px Bungee,sans-serif;box-shadow:0 6px 0 #9a6b00}
+.tapgo p{color:#c9d4ff;max-width:520px}
+.status{position:fixed;left:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));font:600 12px Inter,sans-serif;color:#c9d4ffaa;z-index:6}
+.sbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;opacity:.25;transition:opacity .2s;max-width:96vw}
+.sbar:hover,.sbar:focus-within{opacity:1}
+.sbar button{background:#0b1a5ccc;color:#fff;border:1px solid #ffffff40;border-radius:10px;padding:8px 12px;min-height:40px;font:600 13px Inter,sans-serif}
+.help{position:fixed;right:10px;top:10px;z-index:7;background:#04103ff2;border:1px solid #ffffff40;border-radius:12px;padding:12px 16px;font:14px/1.7 Inter,sans-serif;color:#fff}
+.help kbd{background:#fff;color:#111;border-radius:5px;padding:0 6px;font-weight:700}
+
+/* ---------- teacher panel ---------- */
+.host header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px}
+.host h1{font:28px/1.05 Bungee,sans-serif;color:var(--blue);margin:0;flex:1 1 auto}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.chip b{font-family:Bungee,sans-serif;letter-spacing:.08em;color:var(--blue)}
+.dot{width:10px;height:10px;border-radius:50%;background:#c33}
+.dot.ok{background:#22b35e}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.card h2{font-size:13px;font-weight:800;color:var(--muted);margin:0 0 10px}
+.rnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rnav select{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 10px;font-size:16px}
+.btn{min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;font-weight:600}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.gold{background:var(--gold);border-color:#c99400;color:#111}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;font-size:18px}
+.btn.on{background:var(--goodsoft);border-color:var(--good);color:var(--good)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.qtxt{font-size:22px;font-weight:800;line-height:1.3;margin:10px 0 4px}
+.topic{display:inline-block;font:12px Bungee,sans-serif;background:var(--gold);color:#111;border-radius:8px;padding:2px 8px}
+.xm{font:12px Bungee,sans-serif;color:var(--red);margin-left:6px}
+.alist{display:grid;gap:8px;margin-top:12px}
+.arow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;min-height:56px}
+.arow .n{font:18px Bungee,sans-serif;color:var(--blue);text-align:center}
+.arow .t{font-weight:800;font-size:17px}
+.arow .acc{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.arow .p{font:18px Bungee,sans-serif}
+.arow.on{border-color:var(--good);background:var(--goodsoft)}
+.arow.on .n::after{content:" ✓";color:var(--good)}
+.arow.free .p{text-decoration:line-through;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.bankbig{font:34px Bungee,sans-serif;color:var(--blue)}
+.xs{display:flex;gap:6px}
+.xs i{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:normal 22px Anton,sans-serif;color:transparent}
+.xs i.on{border-color:var(--red);color:var(--red)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm{border:2px solid var(--line);border-radius:12px;padding:10px}
+.tm.ctl{border-color:#c99400;box-shadow:0 0 0 3px #f6c33b55}
+.tm input.nm{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px;font-weight:700}
+.tm .sc{font:30px Bungee,sans-serif;color:var(--blue);text-align:center;margin:6px 0}
+.tm .row{justify-content:center;margin-top:4px}
+.tm .row .btn{padding:6px 10px;min-width:44px}
+.small{font-size:13px;color:var(--muted)}
+.howto{font-size:14px;color:var(--muted)}
+.howto ol{padding-left:20px;margin:6px 0}
+.confirm{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="app"></div>
+
+<script>
+{
+/* ======================= ROUNDS ======================= */
+/* [answer, points, also accept] — points add to 100 in each round */
+const ROUNDS=[
+ {t:'Linear functions',q:'Name something the slope of a line tells you.',a:[['Rate of change',30,'how fast y changes'],['How steep it is',22,'steepness'],['Increasing or decreasing',18,'direction, positive or negative'],['Rise over run',14,'change in y ÷ change in x'],['Change in y for each 1 in x',10,'unit rate, per one'],['If two lines are parallel',6,'same slope']]},
+ {t:'Box plots',q:'Name something you can find just by looking at a box plot.',a:[['Median',30,'middle, Q2'],['Q1 and Q3',22,'quartiles, edges of the box'],['IQR',18,'interquartile range, width of the box'],['Minimum and maximum',16,'smallest or largest, ends of the whiskers'],['Range',10,'max − min'],['Skew or shape',4,'symmetric, skewed']]},
+ {t:'Function notation',q:'f(3) = 7. Name something this tells you.',a:[['When the input is 3, the output is 7',38,'x = 3 gives y = 7, plug in 3 get 7'],['The point (3, 7) is on the graph',30,'ordered pair (3, 7)'],['3 is in the domain',18,'3 is an input'],['7 is in the range',14,'7 is an output']]},
+ {t:'Graph interpretation',q:'Name a key feature you could be asked to describe on a graph.',a:[['Increasing or decreasing intervals',26,'where it goes up or down'],['Intercepts',24,'x-intercept, y-intercept, zeros'],['Maximum or minimum',18,'highest or lowest point, vertex'],['Domain and range',14,'inputs and outputs shown'],['Rate of change',12,'slope'],['Constant intervals',6,'where it is flat']]},
+ {t:'Linear regression',q:'Name something your calculator gives you when you run a linear regression.',a:[['Slope (a)',30,'a, m, rate of change'],['y-intercept (b)',26,'b, starting value'],['Correlation coefficient r',22,'r'],['r²',12,'coefficient of determination'],['The line of best fit equation',10,'y = ax + b, regression equation']]},
+ {t:'Linear functions',q:'In a real-world linear model, name something the y-intercept could stand for.',a:[['Starting amount',40,'initial value, value when x = 0'],['One-time fee',22,'sign-up, delivery, rental or flat fee'],['Starting height',16,'height at time 0'],['Starting distance',12,'distance at time 0'],['Base pay or base price',10,'pay before commission or tips']]},
+ {t:'Histograms',q:'A histogram is skewed right. Name something that is true.',a:[['The tail is on the right',32,'stretches right'],['Mean is bigger than the median',28,'mean > median, mean pulled right'],['Most of the data is on the left',20,'peak or bulk on the left'],['Use median and IQR to describe it',12,'resistant measures'],['There may be high outliers',8,'large values']]},
+ {t:'Function notation',q:'Name a word or symbol for the OUTPUT of a function.',a:[['y',32,'y-value'],['f(x)',28,'f of x'],['Dependent variable',20,''],['Range value',12,'range'],['Response variable',8,'']]},
+ {t:'Graph interpretation',q:'A graph shows a car’s distance from home over time. Name something one part of the graph could show.',m:2,a:[['Driving away from home',30,'graph going up, increasing'],['Stopped',28,'flat, constant, not moving, parked'],['Driving back home',22,'graph going down, decreasing'],['Going faster',12,'steeper section'],['Back at home',8,'distance is 0, touches the x-axis']]},
+ {t:'Linear regression',q:'r = −0.92. Name a word to describe this correlation.',m:2,a:[['Strong',34,'very strong'],['Negative',32,''],['Linear',14,'close to a line'],['Decreasing',12,'as x goes up, y goes down, downhill'],['Close to −1',8,'almost perfect']]},
+ {t:'Linear functions',q:'Name a way to show a linear function.',m:2,a:[['Equation y = mx + b',32,'slope-intercept form'],['Table',20,'table of values'],['Graph',18,'line on a coordinate plane'],['Standard form',12,'Ax + By = C'],['Point-slope form',10,'y − y₁ = m(x − x₁)'],['In words',8,'verbal description, story']]},
+ {t:'One-variable statistics',q:'Name a statistic that changes a lot when you add an outlier.',m:2,a:[['Mean',38,'average'],['Range',28,''],['Standard deviation',24,'spread'],['Maximum or minimum',10,'max or min']]},
+ {t:'Linear regression',q:'Name a sign that a linear model is a good fit.',m:3,a:[['r close to 1 or −1',34,'strong correlation'],['No pattern in the residual plot',24,'residuals scattered randomly'],['Points close to the line',18,'tight around the line'],['Small residuals',14,'predictions close to actual'],['r² close to 1',10,'']]},
+ {t:'Linear regression',q:'Name a mistake people make with a line of best fit.',m:3,a:[['Predicting too far outside the data',30,'extrapolating'],['Saying correlation means causation',28,'one causes the other'],['Mixing up x and y',16,'switched variables'],['Using a line for curved data',14,'nonlinear pattern'],['Rounding too early',12,'rounding a and b wrong']]},
+ {t:'One-variable statistics',q:'Name a measure of center or a measure of spread.',m:3,a:[['Mean',28,'average'],['Median',26,'middle'],['Standard deviation',18,'σ, s'],['IQR',14,'interquartile range'],['Range',10,''],['Mode',4,'most common']]}
+];
+
+/* ======================= STATE ======================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fresh=()=>({v:1,hid:Math.random().toString(36).slice(2,8),r:0,rev:0,free:0,x:0,s:[0,0],n:['Team 1','Team 2'],c:-1,aw:0,q:1,scr:'title',ev:{k:'',n:0}});
+let S=null, role=null, code='', lastEvN=null, prevKey='', prevRev=0;
+const R=()=>ROUNDS[S.r];
+const mult=()=>R().m||1;
+const bankRaw=()=>R().a.reduce((t,a,i)=>t+((S.rev>>i&1)&&!(S.free>>i&1)?a[1]:0),0);
+const bank=()=>S.aw?0:bankRaw()*mult();
+
+/* ======================= SOUND ======================= */
+let AC=null;
+function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,t0,d,type='sine',g=.25){const a=AC;if(!a)return;const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,a.currentTime+t0);v.gain.linearRampToValueAtTime(g,a.currentTime+t0+.02);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+d);o.connect(v).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}
+const SND={ding(){tone(880,0,.5);tone(1320,.08,.7)},buzz(){tone(130,0,.75,'sawtooth',.3);tone(138,0,.75,'square',.12)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.14,.5,'triangle'))},award(){[659,784,988].forEach((f,i)=>tone(f,i*.1,.35,'triangle'))}};
+function play(k){if(!SND[k]||!audio())return;try{SND[k]()}catch(e){}}
+
+/* ======================= SYNC ======================= */
+let room=null, bc=null, fb=null, fbBoards=0, boardSeen=0, boardPeers=0, hostSeen=0;
+const roomName=()=>'feud-'+code.toLowerCase();
+const fbPath=()=>'sessions/FEUD'+code;
+function fbConnect(){
+  /* Firebase sync, only where the page defines window.FEUD_FIREBASE and loads the Firebase scripts */
+  try{if(!window.FEUD_FIREBASE||!window.firebase)return;if(!firebase.apps.length)firebase.initializeApp(window.FEUD_FIREBASE);fb=firebase.database()}catch(e){fb=null;return}
+  if(role==='host'){fb.ref(fbPath()+'/boards').on('value',s=>{const v=s.val();fbBoards=v&&typeof v==='object'?Object.keys(v).length:0;statusUI()},()=>{})}
+  if(role==='board'){fb.ref(fbPath()+'/state').on('value',s=>{const v=s.val();if(v)onMsg({st:v})},()=>{});
+    const me=fb.ref(fbPath()+'/boards/'+Math.random().toString(36).slice(2,10));
+    fb.ref('.info/connected').on('value',s=>{if(s.val()===true){me.onDisconnect().remove();me.set(true).catch(()=>{})}})}
+}
+async function connect(){
+  try{bc=new BroadcastChannel(roomName());bc.onmessage=e=>onMsg(e.data)}catch(e){}
+  fbConnect();
+  try{
+    const lobby=await window.claude?.use?.('room');
+    if(lobby){room=await lobby.join(roomName());
+      room.onPeers(ch=>{
+        if(role==='host'){boardPeers=ch.peers.filter(p=>!p.sameTab&&p.presence?.role==='board').length;statusUI()}
+        if(role==='board'){const hosts=ch.peers.filter(p=>p.presence?.role==='host'&&p.presence.st).sort((a,b)=>b.updatedAt-a.updatedAt);if(hosts[0])onMsg({st:hosts[0].presence.st})}
+      });
+      room.presence(role==='host'?{role:'host',st:S}:{role:'board'}).catch(()=>{});
+    }
+  }catch(e){room=null}
+  if(role==='board'){const hi=()=>{try{bc?.postMessage({hello:1})}catch(e){}};hi();setInterval(hi,3000)}
+  if(role==='host')push();
+  setInterval(statusUI,2000);
+}
+function onMsg(d){
+  if(!d)return;
+  if(role==='host'&&d.hello){boardSeen=Date.now();statusUI();try{bc?.postMessage({st:S})}catch(e){}return}
+  if(role==='board'&&d.st&&typeof d.st==='object'){hostSeen=Date.now();applyRemote(d.st)}
+}
+function applyRemote(st){
+  if(!Array.isArray(st.s)||!Array.isArray(st.n)||typeof st.r!=='number'||!ROUNDS[st.r])return;
+  if(S&&S.hid===st.hid&&st.v<=S.v)return;
+  S=st;renderBoard();
+}
+function push(){
+  if(role!=='host')return;
+  LS.set('feud-state-'+code,S);
+  try{bc?.postMessage({st:S})}catch(e){}
+  room?.presence({role:'host',st:S}).catch(()=>{});
+  try{fb?.ref(fbPath()+'/state').set(S).catch(()=>{})}catch(e){}
+}
+/* every change goes through here */
+function change(fn,ev){
+  fn();S.v++;if(ev)S.ev={k:ev,n:S.ev.n+1};
+  if(role==='host'){push();renderHost()}else{if(ev)play(ev);renderBoard()}
+}
+
+/* ======================= ACTIONS ======================= */
+const A={
+  reveal(i){change(()=>{const b=1<<i;if(S.rev&b){S.rev&=~b;S.free&=~b}else{S.rev|=b;if(S.aw)S.free|=b}},S.rev>>i&1?null:'ding')},
+  revealRest(){change(()=>{R().a.forEach((_,i)=>{if(!(S.rev>>i&1)){S.rev|=1<<i;S.free|=1<<i}})},'ding')},
+  strike(){if(S.x<3)change(()=>{S.x++},'buzz')},
+  buzz(){change(()=>{},'buzz')},
+  clearX(){change(()=>{S.x=0})},
+  ctl(t){change(()=>{S.c=S.c===t?-1:t})},
+  award(t){const b=bank();if(!b)return;change(()=>{S.s[t]+=b;S.aw=1},'award')},
+  go(r){if(r<0||r>=ROUNDS.length)return;change(()=>{S.r=r;S.rev=0;S.free=0;S.x=0;S.c=-1;S.aw=0;S.q=1;S.scr='round'})},
+  q(){change(()=>{S.q=S.q?0:1})},
+  scr(s){change(()=>{S.scr=s},s==='win'?'win':null)},
+  score(t,d){change(()=>{S.s[t]=Math.max(0,S.s[t]+d)})},
+  setScore(t,v){const n=parseInt(v,10);if(!isNaN(n))change(()=>{S.s[t]=Math.max(0,n)})},
+  name(t,v){S.n[t]=String(v).slice(0,24);S.v++;push();const el=$('#nmA'+t);if(el)el.textContent=S.n[t]},
+  reset(){const n=S.n.slice();S=fresh();S.n=n;push();renderHost()}
+};
+
+/* ======================= BOARD ======================= */
+function boardShell(){
+  const solo=role==='solo';
+  $('#app').innerHTML=`<div class="stage${solo?' solo':''}"><div class="bd" id="bd">
+    <div class="q" id="bq"></div><div class="bank" id="bbank">0</div><div class="mult" id="bmult" hidden></div>
+    <div class="frame" id="bframe"></div>
+    <div class="team a" id="t0"><div class="tag">In control</div><div class="nm" id="n0"></div><div class="sc" id="s0">0</div></div>
+    <div class="team b" id="t1"><div class="tag">In control</div><div class="nm" id="n1"></div><div class="sc" id="s1">0</div></div>
+    <div class="strikes" id="bx"><i>✕</i><i>✕</i><i>✕</i></div>
+    <div class="bigx" id="bigx"></div>
+    <div class="cover" id="cover" hidden></div>
+  </div></div>
+  <div class="status" id="bstat"></div>
+  ${solo?`<div class="sbar"><button data-k="strike">✕ Strike</button><button data-k="clear">Clear ✕</button><button data-k="a0">Bank → ${'Team 1'}</button><button data-k="a1">Bank → ${'Team 2'}</button><button data-k="prev">◀ Round</button><button data-k="next">Round ▶</button><button data-k="help">Keys</button></div><div class="help" id="help" hidden></div>`:''}
+  <div class="tapgo" id="tapgo"><div><div class="logo" style="font-size:clamp(36px,8vw,72px)">Math 1 Feud</div><p>${solo?'One-screen mode: click a tile to reveal it, or use the keys.':'Game board for code <b style="font-family:Bungee;color:#f6c33b">'+esc(code)+'</b>. This screen follows the teacher’s controls.'} Click below to turn on sound and full screen.</p><button id="goBtn">Start the board</button></div></div>`;
+  $('#goBtn').onclick=()=>{audio();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}$('#tapgo').remove()};
+  if(solo){
+    document.querySelectorAll('.sbar button').forEach(b=>b.onclick=()=>soloKey(b.dataset.k));
+    $('#bframe').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t&&!t.classList.contains('empty'))A.reveal(+t.dataset.i)});
+    addEventListener('keydown',e=>{if(e.target.closest('input'))return;const k=e.key.toLowerCase();
+      if(/^[1-8]$/.test(k)&&+k<=R().a.length)A.reveal(+k-1);else if(k==='x')A.strike();else if(k==='c')A.clearX();else if(k==='a')A.award(0);else if(k==='b')A.award(1);else if(k==='arrowright'||k==='n')soloKey('next');else if(k==='arrowleft'||k==='p')soloKey('prev');else if(k==='q')A.q();else if(k==='t')A.scr(S.scr==='title'?'round':'title');else if(k==='w')A.scr(S.scr==='win'?'round':'win');else if(k==='r')A.revealRest();else if(k==='?'||k==='h')soloKey('help');else if(k==='[')A.ctl(0);else if(k===']')A.ctl(1)});
+  }
+  prevKey='';
+}
+function soloKey(k){
+  if(k==='strike')A.strike();else if(k==='clear')A.clearX();else if(k==='a0')A.award(0);else if(k==='a1')A.award(1);
+  else if(k==='next'){if(S.scr!=='round')A.scr('round');else A.go(S.r+1)}else if(k==='prev')A.go(S.r-1);
+  else if(k==='help'){const h=$('#help');h.hidden=!h.hidden;h.innerHTML=`<b>Keys</b><br><kbd>1</kbd>–<kbd>8</kbd> reveal answer<br><kbd>X</kbd> strike · <kbd>C</kbd> clear strikes<br><kbd>[</kbd> <kbd>]</kbd> team in control<br><kbd>A</kbd> / <kbd>B</kbd> give bank to team 1 / 2<br><kbd>R</kbd> reveal the rest (no points)<br><kbd>←</kbd> <kbd>→</kbd> round · <kbd>Q</kbd> hide question<br><kbd>T</kbd> title screen · <kbd>W</kbd> winner screen`}
+}
+function renderBoard(){
+  if(!$('#bd'))boardShell();
+  if(!S){$('#cover').hidden=false;$('#cover').innerHTML=`<div class="marq"></div><div><div class="logo">Math 1 Feud<small>Waiting for the teacher…</small></div><div class="sub">Game code ${esc(code)}</div></div>`;return}
+  const rd=R(),key=S.r+'|'+S.hid;
+  // question
+  $('#bq').innerHTML=S.q?`<div><span class="tp">${esc(rd.t)}</span>${esc(rd.q)}</div>`:`<div><span class="tp">Round ${S.r+1}</span>Listen for the question…</div>`;
+  $('#bbank').textContent=bank();
+  const m=mult();$('#bmult').hidden=m===1;$('#bmult').textContent=m===2?'Double':'Triple';
+  // tiles
+  if(key!==prevKey){prevRev=S.rev;$('#bframe').innerHTML=Array.from({length:8},(_,i)=>`<button class="tile${i<rd.a.length?'':' empty'}" data-i="${i}" ${i<rd.a.length&&role==='solo'?'':'tabindex="-1"'}><div class="face"></div></button>`).join('')}
+  [...$('#bframe').children].forEach((el,i)=>{const a=rd.a[i];if(!a){el.querySelector('.face').innerHTML='';return}
+    const on=!!(S.rev>>i&1),was=!!(prevRev>>i&1);
+    el.classList.toggle('on',on);
+    el.querySelector('.face').innerHTML=on?`<span class="ans">${esc(a[0])}</span><span class="pts">${a[1]}</span>`:`<span class="num">${i+1}</span>`;
+    if(on&&!was&&key===prevKey){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')}
+  });
+  prevRev=S.rev;prevKey=key;
+  for(const t of [0,1]){$('#n'+t).textContent=S.n[t];$('#s'+t).textContent=S.s[t];$('#t'+t).classList.toggle('ctl',S.c===t)}
+  [...$('#bx').children].forEach((el,i)=>el.classList.toggle('on',i<S.x));
+  // cover screens
+  const cv=$('#cover');
+  if(S.scr==='title'){cv.hidden=false;cv.innerHTML=`<div class="marq"></div><div><div class="logo">Math 1 Feud<small>Linear functions · Regression · Statistics · Function notation · Graphs</small></div><div class="sub">${esc(S.n[0])} vs ${esc(S.n[1])}</div></div>`}
+  else if(S.scr==='win'){const w=S.s[0]===S.s[1]?-1:(S.s[0]>S.s[1]?0:1);cv.hidden=false;cv.innerHTML=`<div class="marq"></div><div><div class="win">${w<0?'It’s a tie!':'The winner is'}<b>${w<0?esc(S.n[0])+' & '+esc(S.n[1]):esc(S.n[w])}</b></div><div class="sub">${esc(S.n[0])} ${S.s[0]} · ${esc(S.n[1])} ${S.s[1]}</div></div>`}
+  else cv.hidden=true;
+  // events
+  if(lastEvN===null)lastEvN=S.ev.n;
+  else if(S.ev.n!==lastEvN){lastEvN=S.ev.n;if(role==='board')play(S.ev.k);
+    if(S.ev.k==='buzz'){const bx=$('#bigx');const n=Math.max(1,S.x);bx.innerHTML='<span>✕</span>'.repeat(n);bx.classList.remove('show');void bx.offsetWidth;bx.classList.add('show')}}
+  if(role==='solo'){const b=document.querySelectorAll('.sbar button');b[2].textContent='Bank → '+S.n[0];b[3].textContent='Bank → '+S.n[1];LS.set('feud-solo',S)}
+  statusUI();
+}
+
+/* ======================= TEACHER ======================= */
+function renderHost(){
+  const rd=R(),b=bank(),raw=bankRaw(),m=mult();
+  const app=$('#app');
+  const keepNames=app.querySelector('#tm0');
+  app.innerHTML=`<div class="wrap host">
+  <header><h1>Math 1 Feud · Teacher</h1><span class="chip">Game code <b>${esc(code)}</b></span><span class="chip" id="hstat"><span class="dot"></span>Board not connected</span></header>
+  <div class="grid"><div>
+   <section class="card"><h2>Round ${S.r+1} of ${ROUNDS.length}</h2>
+    <div class="rnav"><button class="btn" data-a="prev" ${S.r?'':'disabled'} aria-label="Previous round">◀</button>
+     <select id="rsel" aria-label="Pick a round">${ROUNDS.map((x,i)=>`<option value="${i}" ${i===S.r?'selected':''}>${i+1}. ${esc(x.t)}${x.m?' (×'+x.m+')':''}: ${esc(x.q.length>48?x.q.slice(0,46)+'…':x.q)}</option>`).join('')}</select>
+     <button class="btn" data-a="next" ${S.r<ROUNDS.length-1?'':'disabled'} aria-label="Next round">▶</button></div>
+    <div style="margin-top:12px"><span class="topic">${esc(rd.t)}</span>${m>1?`<span class="xm">${m===2?'Double':'Triple'} points</span>`:''}</div>
+    <div class="qtxt">${esc(rd.q)}</div>
+    <div class="row"><button class="btn ${S.q?'on':''}" data-a="q">${S.q?'Question showing on board':'Question hidden on board'}</button>
+     <button class="btn ${S.scr==='round'?'on':''}" data-a="scrRound">Board: round</button><button class="btn ${S.scr==='title'?'on':''}" data-a="scrTitle">Board: title</button><button class="btn ${S.scr==='win'?'on':''}" data-a="scrWin">Board: winner</button></div>
+    <div class="alist">${rd.a.map((a,i)=>{const on=S.rev>>i&1,fr=S.free>>i&1;return `<button class="arow${on?' on':''}${fr?' free':''}" data-rev="${i}"><span class="n">${i+1}</span><span><span class="t">${esc(a[0])}</span>${a[2]?`<span class="acc">Also accept: ${esc(a[2])}</span>`:''}</span><span class="p">${a[1]}</span></button>`}).join('')}</div>
+    <div class="row"><button class="btn" data-a="rest">Reveal the rest (no points)</button><span class="small">Tap an answer to reveal it. Tap again to hide it.</span></div>
+   </section>
+  </div><div>
+   <section class="card"><h2>Strikes</h2>
+    <div class="row" style="margin-top:0"><button class="btn red" data-a="strike" ${S.x>=3?'disabled':''}>✕ Strike</button><div class="xs">${[0,1,2].map(i=>`<i class="${i<S.x?'on':''}">✕</i>`).join('')}</div><button class="btn" data-a="clearX">Clear</button><button class="btn" data-a="buzz" title="Buzzer for a wrong face-off answer, no strike">Buzzer only</button></div>
+   </section>
+   <section class="card"><h2>Round bank</h2>
+    <div class="bankbig">${b}</div><div class="small">${S.aw?'Points awarded this round.':m>1?`${raw} × ${m} = ${raw*m}`:'Points from revealed answers.'}</div>
+    <div class="row"><button class="btn gold" data-a="aw0" ${b?'':'disabled'}>Give to ${esc(S.n[0])}</button><button class="btn gold" data-a="aw1" ${b?'':'disabled'}>Give to ${esc(S.n[1])}</button></div>
+   </section>
+   <section class="card"><h2>Teams</h2><div class="teams">${[0,1].map(t=>`<div class="tm${S.c===t?' ctl':''}" id="tm${t}"><input class="nm" id="nm${t}" value="${esc(S.n[t])}" aria-label="Team ${t+1} name" maxlength="24"><div class="sc">${S.s[t]}</div><div class="row"><button class="btn" data-sc="${t},-5">−5</button><button class="btn" data-sc="${t},5">+5</button></div><div class="row"><button class="btn ${S.c===t?'on':''}" data-a="c${t}">${S.c===t?'In control':'Give control'}</button></div></div>`).join('')}</div>
+   </section>
+   <section class="card howto"><h2>How to play</h2><ol>
+    <li>Open this same page on the projector computer (or in a second window), choose <b>Game board</b>, and type code <b>${esc(code)}</b>.</li>
+    <li>Face-off: read the question aloud with it hidden, if you like. One player from each team answers; reveal what they hit.</li>
+    <li>Give control to the team that plays it. Each miss is a strike. After 3 strikes the other team gets one try to steal: if they hit, give them the bank.</li>
+    <li>Give the bank to the team that wins the round, then go to the next round. Later rounds count double or triple.</li></ol>
+    <div class="row"><span class="confirm" id="resetBox"><button class="btn" data-a="reset">New game</button></span><span class="small">Keeps team names, sets scores to 0.</span></div>
+   </section>
+  </div></div></div>`;
+  app.querySelectorAll('[data-rev]').forEach(el=>el.onclick=()=>A.reveal(+el.dataset.rev));
+  app.querySelectorAll('[data-sc]').forEach(el=>el.onclick=()=>{const [t,d]=el.dataset.sc.split(',').map(Number);A.score(t,d)});
+  $('#rsel').onchange=e=>A.go(+e.target.value);
+  for(const t of [0,1]){const inp=$('#nm'+t);inp.oninput=()=>{S.n[t]=inp.value.slice(0,24);S.v++;push()};inp.onchange=()=>renderHost()}
+  app.querySelectorAll('[data-a]').forEach(el=>el.onclick=()=>{const k=el.dataset.a;
+    ({prev:()=>A.go(S.r-1),next:()=>A.go(S.r+1),q:A.q,scrRound:()=>A.scr('round'),scrTitle:()=>A.scr('title'),scrWin:()=>A.scr('win'),rest:A.revealRest,strike:A.strike,clearX:A.clearX,buzz:A.buzz,aw0:()=>A.award(0),aw1:()=>A.award(1),c0:()=>A.ctl(0),c1:()=>A.ctl(1),
+      reset:()=>{$('#resetBox').innerHTML='Start over? <button class="btn red" id="yes" style="font-size:15px">Yes, new game</button><button class="btn" id="no">Cancel</button>';$('#yes').onclick=A.reset;$('#no').onclick=renderHost}}[k]||(()=>{}))()});
+  statusUI();
+}
+addEventListener('keydown',e=>{if(role!=='host'||e.target.closest('input,select'))return;const k=e.key.toLowerCase();
+  if(/^[1-8]$/.test(k)&&+k<=R().a.length)A.reveal(+k-1);else if(k==='x')A.strike();else if(k==='arrowright')A.go(S.r+1);else if(k==='arrowleft')A.go(S.r-1)});
+
+function statusUI(){
+  if(role==='host'){const el=$('#hstat');if(!el)return;const ok=boardPeers>0||fbBoards>0||Date.now()-boardSeen<7000;el.innerHTML=`<span class="dot${ok?' ok':''}"></span>${ok?'Board connected':'Board not connected'}`}
+  if(role==='board'){const el=$('#bstat');if(el)el.textContent=`Code ${code} · `+(S?'following the teacher':'waiting for the teacher')}
+}
+
+/* ======================= START ======================= */
+function newCode(){const L='ABCDEFGHJKMNPQRSTUVWXYZ';return Array.from({length:4},()=>L[Math.floor(Math.random()*L.length)]).join('')}
+function renderStart(){
+  role=null;
+  const last=LS.get('feud-code')||newCode();
+  $('#app').innerHTML=`<div class="start"><div class="in">
+   <h1 class="logo">Math 1 Feud<small>Linear functions · Regression · Statistics · Function notation · Graphs</small></h1>
+   <div class="bulbs">${'<i></i>'.repeat(9)}</div>
+   <label class="codebox">Game code <input id="code" value="${esc(last)}" maxlength="6" autocomplete="off" spellcheck="false"></label>
+   <div class="roles">
+    <button class="role main" data-r="host"><b>Teacher controls</b><span>Answer key, strikes and scoring. Keep this on your laptop or tablet.</span></button>
+    <button class="role" data-r="board"><b>Game board</b><span>Put this on the projector. Use the same game code.</span></button>
+    <button class="role" data-r="solo"><b>One screen</b><span>No second device: click tiles and use keys on the board.</span></button>
+   </div>
+   <p class="note">The board and the controls stay in step as long as both are open with the same code, on two devices or in two windows.</p>
+  </div></div>`;
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>begin(b.dataset.r,$('#code').value));
+}
+function begin(r,c){
+  code=(String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6))||newCode();LS.set('feud-code',code);role=r;
+  try{history.replaceState(null,'','#'+r)}catch(e){}
+  if(r==='host'){S=LS.get('feud-state-'+code);if(!S||!ROUNDS[S.r])S=fresh();renderHost();connect()}
+  else if(r==='board'){S=null;renderBoard();connect()}
+  else{S=LS.get('feud-solo');if(!S||!ROUNDS[S.r])S=fresh();renderBoard()}
+}
+function start(saved){
+  window.claude?.hot?.snapshot?.(()=>({role,code,S}));
+  if(saved&&saved.role&&saved.code){S=saved.S||null;code=saved.code;role=saved.role;if(role==='host'){renderHost();connect()}else if(role==='board'){renderBoard();connect()}else{if(!S)S=fresh();renderBoard()}return}
+  const h=location.hash.slice(1);
+  if(['host','board','solo'].includes(h)&&LS.get('feud-code'))begin(h,LS.get('feud-code'));else renderStart();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body></html>
