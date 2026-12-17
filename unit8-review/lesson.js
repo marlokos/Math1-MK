@@ -111,11 +111,10 @@ const SECTIONS=[
 
 /* ---------- Q2: READ THE GRAPH ---------- */
 {id:'q2',title:'Q2',short:'B',name:'How many real solutions?',tech:true,items:[
- ST('For y = x² + 8x + 17, set y = 0. Then graph it (use Desmos!) or complete the square.'),
+ ST('For y = x² + 8x + 17, set y = 0. Then graph it (use Desmos!) and see if it crosses the x-axis.'),
  {t:'learn',title:'Here is the graph of y = x² + 8x + 17',html:`${GRAPH(x=>x*x+8*x+17,{x0:-9,x1:1,y0:-2,y1:18,w:300,h:260,sy:2,ly:4,dots:[[-4,1,'(−4, 1)']],hi:1}).replace('<svg','<svg class="vis"')}<p style="text-align:center">Solutions to ${M('x² + 8x + 17 = 0')} are where <b>y = 0</b>: on the <b style="color:var(--orange-ink)">x-axis</b>.</p>`},
  MC('g1','Where are the solutions on a graph?',['Where it touches the x-axis','Where it crosses the y-axis','At the lowest point'],0,['Yes. On the x-axis, y = 0.','That is the y-intercept. There x = 0, not y = 0.','That is the vertex.']),
  MC('g2','Does this graph cross the x-axis?',['Yes, twice','Yes, once','No'],2,['Look at the orange line. The curve stays above it.','Look at the orange line. The lowest point is (−4, 1).','Right. The lowest point is (−4, 1), above the x-axis.'],{hint:'Graph y = x^2 + 8x + 17 in Desmos. Does it cross the x-axis?'}),
- {t:'learn',title:'Another way: complete the square',html:`<div class="work">x² + 8x + 16 + 1 = 0<br>(x + 4)² + 1 = 0<br>(x + 4)² = −1 <span class="note2">a square can’t be negative!</span></div>`},
  MC('g3',`<span class="parttag">Q2</span> Which is <b>true</b> about the solutions to ${M('x² + 8x + 17 = 0')}?`,['The equation has no real solutions.','The equation has one real solution: 17','The equation has two real solutions: −4 and 0','The equation has infinitely many real solutions.'],0,['Correct! It never crosses the x-axis, so there are no real solutions.','17 is the y-intercept (where x = 0), not a solution.','(−4, 1) is the vertex and 0 is where it crosses the y-axis. Neither is on the x-axis.','A parabola can cross the x-axis at most 2 times.'],{hint:'Does it cross the x-axis? Twice (2), once (1), never (0).'})
 ]},
 

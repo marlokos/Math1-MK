@@ -11,7 +11,7 @@ A self-paced review that follows the Unit 8 Quadratics Review deck, question by 
 | --- | --- |
 | Start | Strategy toolkit table ("If you see… / Try this"), typing practice |
 | Q1. How many solutions? | Pictures of 2, 1 and 0 x-intercepts. A **DESMOS** button opens the NC testing calculator: students graph y = x² − 1, y = x², y = x² + 4 and count x-intercepts, then check with square roots. Extra practice |
-| Q2. How many real solutions? | Graph of y = x² + 8x + 17 (Desmos available), complete the square, then the multiple-choice question |
+| Q2. How many real solutions? | Graph of y = x² + 8x + 17 (Desmos available), then the multiple-choice question |
 | Q4. Factoring | One toolkit card (multiply & add with a box model, difference of squares, sum of squares can't be factored), then Q4a–e directly, then a short extra-practice set |
 | Q5. The cow pen | Square → rectangle picture, (x + 5)(x − 5) = 200, x = 15 ft |
 | Q6. Solve | Zero product property card (with an a ≠ 1 tip), then Q6a–e each as one solve-for-x step. Hints and Show me carry the steps |
